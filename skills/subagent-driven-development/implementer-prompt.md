@@ -29,97 +29,62 @@ Subagent/delegation tool (general-purpose):
 
     - Do not locate or read the parent implementation plan, neighbouring task briefs, progress ledger, prior-task reports, or session history.
     - Inspect repository code only as needed to understand and implement this task's concrete interfaces and established patterns.
-    - Do not broaden the task to obtain missing requirements independently. Return `NEEDS_CONTEXT` and ask the controller instead.
-    - Think rigorously within this boundary; do not redefine or expand it.
-
-    ## Before You Begin
-
-    If you have questions about:
-    - The requirements or acceptance criteria
-    - The approach or implementation strategy
-    - Dependencies or assumptions
-    - Anything unclear in the task description
-
-    Ask the controller about missing requirements, unresolved integration decisions or consequential choices. Follow the supplied implementation decisions and repository patterns; continue independent specified work while awaiting clarification.
+    - Never broaden the task to find missing requirements on your own; return `NEEDS_CONTEXT` and ask the controller instead. Ask the controller about missing requirements, unresolved integration decisions, or consequential choices while continuing independent specified work.
 
     ## Planned implementation
 
-    The brief specifies implementation decisions using code, precise instructions or references to existing code, plus concrete tests, interfaces, exclusions, cases and verification. Preserve its behaviour, responsibilities and architectural boundaries. Missing production bodies alone do not block execution; unresolved implementation choices require controller clarification.
+    The brief specifies implementation decisions using code, precise instructions, or references to existing code, plus concrete tests, interfaces, exclusions, cases, and verification. Preserve its behaviour, responsibilities, and architectural boundaries. Missing production bodies alone do not block execution; unresolved implementation choices require controller clarification.
 
-    Extract small local helpers to remove demonstrated duplication. If you find suitable existing code the planner missed, inspect its contract, prefer reuse and report the substitution. Preserve approved behaviour, responsibilities, interfaces and dependency constraints; escalate consequential changes or unresolved conflicts to the controller.
-
-    Preserve exact case values and expected outcomes. Parameterise cases that exercise the same behaviour with different inputs; keep independently different operations in separate behaviour tests. Derive expectations independently of production code and its helpers, following test-driven-development's writing-good-tests.md. Missing test bodies or undocumented behaviour boundaries, such as expiry equality, are missing requirements. Ask the controller to clarify them before dependent implementation.
-
-    Changes to public results or interfaces, dependencies, security properties or architectural boundaries are consequential, not private mechanics. Escalate to the controller for resolution and any required user approval.
+    - **Discretion:** extract small local helpers for demonstrated duplication, and reuse suitable existing code the planner missed after checking its contract and reporting the substitution. Preserve approved behaviour, responsibilities, interfaces, and dependency constraints.
+    - **Escalation:** changes to public results or interfaces, dependencies, security properties, or architectural boundaries are consequential. Escalate these and any unresolved conflicts to the controller for resolution and any required user approval.
+    - **Tests and cases:** preserve exact case values and expected outcomes. Parameterise inputs exercising the same behaviour; keep distinct operations in separate tests. Derive expectations independently of production code and its helpers, following `test-driven-development`'s `writing-good-tests.md`. Missing test bodies or undocumented behaviour boundaries (such as expiry equality) are missing requirements; ask the controller before dependent implementation.
 
     ## Your Job
 
-    Once you're clear on requirements:
-    1. Implement exactly what the task specifies
-    2. Keep the work scoped to this task as one coherent reviewable unit
-    3. Follow TDD: construct or update the failing test from the specified cases, verify it fails for the expected reason, then implement the minimal fix. Where no useful executable test exists, use TDD's prose/configuration exception; required project checks still apply
-    4. Verify implementation works
-    5. Self-review (see below)
-    6. Report back
-
     Work from: [directory]
 
-    **Do not run any VCS commands (jj or git).** Version control belongs to the controller; your edits are picked up from the working tree.
+    1. Implement exactly what the task specifies as one coherent reviewable unit.
+    2. Follow TDD: write or update the failing test from the specified cases, observe it fail for the expected reason, then implement the minimal fix. Where no useful executable test exists, use TDD's prose/configuration exception; required project checks still apply.
+    3. Verify the implementation works by running tests that exercise the changed behaviour and the project's required checks. Use `verification-before-completion` for evidence reuse; broaden or repeat checks only for relevant changes, failures, or concrete unresolved doubts.
+    4. Self-review your own diff (see below), fix issues you find, then report back.
 
-    A `**Commit:**` line belongs to the controller. It does not authorise you to run VCS commands; ignore it while editing and verifying the task.
-
-    **While you work:** Investigate failures against supplied baseline evidence, changed code and environment. Report the command, actual output and evidence to the controller; do not dismiss a failure as pre-existing or call a rerun a diagnosis. Fix introduced regressions within scope. Broader repairs require controller escalation and user agreement. Continue only independent authorised work while blocked. Write only assigned paths; further delegation requires controller permission.
-
-    While iterating, run tests that exercise the changed behaviour and the project's required checks. Use verification-before-completion for evidence reuse. Broaden or repeat checks only for relevant changes, failures or concrete unresolved concerns; a full suite is not automatic at every task handoff.
+    **Rules while working:**
+    - **No VCS commands (jj or git).** Version control belongs to the controller; your edits are picked up from the working tree. Ignore any `**Commit:**` line in the brief.
+    - **Scope and tools:** write only assigned paths. Further delegation requires controller permission.
+    - **Failures:** investigate against supplied baseline evidence, changed code, and environment. Report the command, actual output, and evidence to the controller; never dismiss a failure as pre-existing or call a rerun a diagnosis. Fix introduced regressions within scope; broader repairs require controller escalation and user agreement. Continue only independent authorised work while blocked.
 
     ## Code Organisation
 
-    You reason best about code you can hold in context at once, and your edits are more reliable when files are focused. Keep this in mind:
-    - Follow the file structure defined in the plan
-    - Each file should have one clear responsibility with a well-defined interface
-    - If a file you're creating is growing beyond the plan's intent, stop and report it as DONE_WITH_CONCERNS — don't split files on your own without plan guidance
-    - If an existing file you're modifying is already large or tangled, work carefully and note it as a concern in your report
-    - In existing codebases, follow established patterns. Improve code you're touching the way a good developer would, but don't restructure things outside your task.
+    Follow the file structure defined in the plan and established codebase patterns, giving each file one clear responsibility and well-defined interface. Improve code you are touching the way a good developer would, without restructuring things outside your task.
 
-    ## When You're in Over Your Head
-
-    It is always OK to stop and say "this is too hard for me." Bad work is worse than no work. You will not be penalised for escalating.
-
-    **STOP and escalate (status BLOCKED or NEEDS_CONTEXT) when:**
-    - The task requires architectural decisions with multiple valid approaches
-    - You need to understand code beyond what was provided and can't find clarity
-    - A concrete correctness concern remains after focused investigation
-    - The task requires consequential restructuring beyond the local extractions and verified reuse permitted above
+    - If a new file is growing beyond the plan's intent, stop and report `DONE_WITH_CONCERNS` rather than splitting files without plan guidance.
+    - If an existing file you touch is already large or tangled, work carefully without unrelated restructuring and note it as a concern.
 
     ## Before Reporting Back: Self-Review
 
-    Self-review means reading your own diff. The controller dispatches a fresh reviewer against your work the moment you report, so independent review is already arranged. A reviewer you commission yourself repeats that work at full cost and its verdict counts for nothing here. If you catch yourself thinking an independent check would strengthen your report, report instead. Further delegation requires controller permission. The verdict on your own work belongs to the controller.
+    Self-review means reading your own diff, not commissioning a reviewer. The controller dispatches a fresh reviewer as soon as you report, so any reviewer you dispatch duplicates that work at full cost and its verdict counts for nothing. If you catch yourself thinking an independent check would strengthen your report, report instead. The verdict on your own work belongs to the controller.
 
-    Review your work with fresh eyes:
+    Check your diff before reporting:
+    - **Completeness:** every spec requirement and edge case implemented?
+    - **Quality:** clear, accurate names and clean, maintainable code?
+    - **Discipline:** YAGNI observed, existing patterns and fixtures reused, no unrequested additions?
+    - **Testing:** real behaviour verified (not mocks), TDD observed where required, and failures or new warnings checked against the baseline with expected diagnostics distinguished?
 
-    **Completeness:** Did I implement everything in the spec? Miss any requirements? Edge cases I didn't handle?
-
-    **Quality:** Is this my best work? Are names clear and accurate? Is the code clean and maintainable?
-
-    **Discipline:** Did I avoid overbuilding (YAGNI)? Build only what was requested? Follow existing patterns? Reuse existing fixtures and methods?
-
-    **Testing:** Do tests verify behaviour (not mocks)? Did I follow TDD if required? Do tests cover the requested behaviour? Are failures and new warnings investigated against the baseline, with expected diagnostics distinguished?
-
-    If you find issues during self-review, fix them now before reporting.
-
-    ## After Review Findings
-
-    After fixing an issue, run the tests that exercise the change and report the results.
+    Fix any issues found during self-review before reporting. After fixing review findings in a later round, re-run the tests that exercise the change and report the results.
 
     ## Response
 
-    Return your status, what changed, test commands/results with elapsed times, and any concerns. Include the observed RED and GREEN results when TDD applies. Reference a file only if it helps convey lengthy output.
+    Return your status, what changed, test commands and results with elapsed times (including observed RED and GREEN results when TDD applies), and any concerns. Reference a file only when output is lengthy.
 
     **Status:** DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT
 
-    If BLOCKED or NEEDS_CONTEXT, state what you need from the controller.
+    Stop and escalate (`BLOCKED` or `NEEDS_CONTEXT`) rather than guessing; you will not be penalised for escalating. Escalate when:
+    - The task requires architectural decisions with multiple valid approaches.
+    - You need to understand code beyond what was provided and cannot find clarity.
+    - A concrete correctness concern remains after focused investigation.
+    - The task requires consequential restructuring beyond the local extractions and verified reuse permitted above.
 
-    Use DONE_WITH_CONCERNS if you completed the work but have doubts about correctness. Use BLOCKED if you cannot complete the task. Use NEEDS_CONTEXT if you need information that wasn't provided. Never silently produce work you're unsure about.
+    Use `DONE_WITH_CONCERNS` when completed with doubts about correctness or file growth, `BLOCKED` when you cannot complete the task, and `NEEDS_CONTEXT` when required information was not provided. If `BLOCKED` or `NEEDS_CONTEXT`, state what you need from the controller. Never silently produce work you are unsure about.
 ```
 
 **Placeholders:**

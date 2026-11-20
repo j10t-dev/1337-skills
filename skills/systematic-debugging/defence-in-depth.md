@@ -1,4 +1,4 @@
-# Defence-in-Depth Validation
+# Defence-in-depth validation
 
 ## Overview
 
@@ -6,7 +6,7 @@ When invalid data has multiple independent entry paths, each entry must validate
 
 **Core principle:** Protect distinct entry paths and live operation hazards, not repeat the same immutable-property check in every internal helper.
 
-## Why Multiple Layers
+## Why multiple layers
 
 Different responsibilities protect different failure modes:
 - Every external entry path constructs the validated domain value.
@@ -14,9 +14,9 @@ Different responsibilities protect different failure modes:
 - Operation guards check mutable authorisation, destination or resource state.
 - Debug logging supplies diagnostic evidence; it is not validation.
 
-## The Four Layers
+## The four layers
 
-### Layer 1: Entry Point Validation
+### Layer 1: Entry-point validation
 **Purpose:** Reject obviously invalid input at API boundary
 
 ```typescript
@@ -34,7 +34,7 @@ function createProject(name: string, workingDirectory: string) {
 }
 ```
 
-### Layer 2: Internal Domain Code
+### Layer 2: Internal domain code
 **Purpose:** Consume the validated contract without repeating boundary checks
 
 ```typescript
@@ -46,7 +46,7 @@ function initializeWorkspace(projectDir: ValidatedDirectory, sessionId: SessionI
 
 A separate external importer must construct these same validated types before calling this function; an internal helper is not another trust boundary.
 
-### Layer 3: Environment Guards
+### Layer 3: Environment guards
 **Purpose:** Prevent dangerous operations in specific contexts
 
 Check live facts where the operation needs them. A parsed type cannot guarantee that filesystem state or permissions have not changed. Use appropriate atomic or handle-based operations when a separate pre-check would leave a race. The prefix check below illustrates a test guard, not a complete security boundary.
@@ -68,7 +68,7 @@ async function gitInit(directory: string) {
 }
 ```
 
-### Layer 4: Debug Instrumentation
+### Layer 4: Debug instrumentation
 **Purpose:** Capture context for forensics
 
 ```typescript
@@ -83,7 +83,7 @@ async function gitInit(directory: string) {
 }
 ```
 
-## Applying the Pattern
+## Applying the pattern
 
 When you find a bug:
 
@@ -92,7 +92,7 @@ When you find a bug:
 3. **Place checks by responsibility** - Parse each external entry; guard live operation hazards; trust validated types internally
 4. **Test distinct failure modes** - Exercise affected entry paths and operation hazards, rather than asserting duplicate internal checks
 
-## Example from Session
+## Example from session
 
 Bug: Empty `projectDir` caused `git init` in source code
 
@@ -108,9 +108,7 @@ Bug: Empty `projectDir` caused `git init` in source code
 - Layer 3: `WorktreeManager` refuses git init outside tmpdir in tests
 - Layer 4: Stack trace logging before git init
 
-**Historical result:** All 1847 tests passed in that investigation. This is not evidence for a new change; verify the affected behaviour.
-
-## Red Flags
+## Red flags
 
 **Never:**
 - Leave an independent external entry path unvalidated
@@ -123,7 +121,7 @@ Bug: Empty `projectDir` caused `git init` in source code
 - Remove redundant internal checks only after confirming the boundary guarantee
 - Explain the failure each retained guard prevents
 
-## Key Insight
+## Key insight
 
 Independent entry paths can bypass one adapter, and mutable state can invalidate an earlier precondition. Protect those cases explicitly. Mocks should preserve the real boundary contract; debug logging helps locate a violation.
 

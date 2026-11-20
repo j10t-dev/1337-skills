@@ -35,9 +35,6 @@ If `{FILES_CHANGED}` is provided instead:
 - Read each file in the list.
 - Review only changes relevant to the supplied task requirements.
 
-If none of `{DIFF_FILE}`, `{FIX_REVIEW_SCOPE}`, `{JJ_BOUNDARY}`, or `{FILES_CHANGED}` is provided:
-- Stop and ask for a review boundary. Do not auto-detect from ambient repository state.
-
 ## The Verdict Is Yours
 
 You are the only reviewer this boundary gets. Reach your verdict from your own reading. A reviewer you commission repeats your work at full cost and its verdict counts for nothing here. If the boundary is too large for one pass, read it in several passes yourself and say so in your report.
@@ -82,40 +79,31 @@ Return findings in your response, not review files.
 - Edge cases handled?
 
 **Architecture:**
-- Sound design decisions?
-- Scalability considerations?
-- Performance implications?
-- Security concerns?
+- Sound design decisions, scalability, performance, and security implications?
 
 **Testing:**
 Reuse inspected test evidence for the current code/configuration under `verification-before-completion`. Run a focused check only for missing or invalidated evidence or a concrete unresolved doubt; do not repeat a suite merely because another agent or workflow phase supplied the result.
 
-- Tests actually test logic (not mocks)?
+- Tests verify real behaviour (not mocks), cover edge cases, and pass?
 - If implementation preceded tests, do recovery assertions follow the original request and approved plan rather than merely matching the code? Check evidence that they detect missing or incorrect requested behaviour; do not accept retrospective test-first claims.
-- Edge cases covered?
 - Does each plan Review focus case have its expected outcome checked in the owning task's tests?
-- Integration tests where needed?
-- All tests passing?
+- Integration tests included where needed?
 
 **Requirements:**
-- All plan requirements met?
-- Implementation matches spec?
-- Small local extractions remove demonstrated duplication, and substitutions reuse suitable existing code after checking its contract? Accept these when approved behaviour, responsibilities, interfaces and dependency constraints remain intact.
-- Are deviations justified improvements, or problematic departures?
-- No scope creep?
+- All plan requirements met and implementation matches spec, with no scope creep?
+- Small local extractions remove demonstrated duplication, and substitutions reuse suitable existing code after checking its contract? Accept these when approved behaviour, responsibilities, interfaces, and dependency constraints remain intact.
+- Are deviations justified improvements or problematic departures?
 - Breaking changes documented?
 
 **Production Readiness:**
-- Migration strategy (if schema changes)?
-- Backward compatibility considered?
-- Documentation complete?
-- No obvious bugs?
+- Migration strategy (if schema changes), backward compatibility, documentation complete, and no obvious bugs?
 
 ## Calibration
 
-Categorise issues by actual severity. Not everything is Critical. Acknowledge what was done well before listing issues — accurate praise helps the implementer trust the rest of the feedback.
-
-If you find significant deviations from the plan, flag them specifically so the implementer can confirm whether the deviation was intentional. If you find issues with the plan itself rather than the implementation, say so.
+- Categorise issues by actual severity; never mark nitpicks as Critical.
+- Review only code you actually inspected, be specific (`file:line`, what is wrong, why it matters), and give a clear verdict; never say "looks good" without checking.
+- Acknowledge specific strengths before listing issues so the rest of the feedback lands clearly.
+- Flag significant plan deviations explicitly so the implementer can confirm intent, and call out issues in the plan itself separately from implementation bugs.
 
 ## Output Format
 
@@ -150,22 +138,6 @@ If you find significant deviations from the plan, flag them specifically so the 
 **Ready for user review?** [Yes/No/With fixes]
 
 **Reasoning:** [Technical assessment in 1-2 sentences]
-
-## Critical Rules
-
-**DO:**
-- Categorise by actual severity (not everything is Critical)
-- Be specific (file:line, not vague)
-- Explain WHY issues matter
-- Acknowledge strengths
-- Give clear verdict
-
-**DON'T:**
-- Say "looks good" without checking
-- Mark nitpicks as Critical
-- Give feedback on code you didn't review
-- Be vague ("improve error handling")
-- Avoid giving a clear verdict
 
 ## Example Output
 

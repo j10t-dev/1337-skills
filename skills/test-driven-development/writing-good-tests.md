@@ -1,4 +1,4 @@
-# Writing Good Tests
+# Writing good tests
 
 **Load this reference when:** writing, changing or reviewing tests, adding mocks, or adding cleanup/helper methods for tests.
 
@@ -14,18 +14,18 @@ A test exists to catch a specific break. Three principles govern everything here
 
 Strict TDD produces the first two naturally: a test written first and watched failing against real code has already proven it can fail, and only earns a mock when the real dependency proves slow or external.
 
-## Principle 1: Name the Break
+## Principle 1: Name the break
 
 Before writing the test body, answer: **what production change should make this test fail — and is that change a bug or a decision?** A test earns its place by catching a wrong branch, missing side effect, wrong argument, boundary case, or broken contract.
 
 **Derive expectations independently.** Use literals and hand-checked fixtures; table-driven tests with literal `want` values are the preferred shape. An expectation computed by the code under test — or its helpers — passes no matter what that code does:
 
 ```typescript
-// ❌ Mirror assertion: the same builder computes both sides — always true
+// Don't: mirror assertion. The same builder computes both sides, so it is always true
 const expected = buildSearchQuery({ tag: 'urgent' });
 expect(buildSearchQuery({ tag: 'urgent' })).toBe(expected);
 
-// ✅ Hand-derived literal
+// Do: hand-derived literal
 expect(buildSearchQuery({ tag: 'urgent' })).toBe('tag:"urgent"');
 ```
 
@@ -55,48 +55,30 @@ Keep independently different operations, such as invitation revocation, in separ
 
 **The schema is its own specification.** Add no tests that merely restate a schema's declared constraints with representative valid or invalid values: the schema library owns decoding, and the declaration itself specifies a straightforward brand, struct or union. Test schema behaviour only where the application owns it beyond the declaration (a transformation, normalisation, custom filter, compatibility contract, encoded and decoded round trip, or a previously regressed edge case), and test it through the boundary's public interface when parsing failures produce caller-visible outcomes.
 
-### Gate Function
+## Principle 2: Exercise the real thing
 
-```
-BEFORE writing the test body:
-  Name the production change that would make this test fail.
-
-  Cannot name one            → redesign around an observable behaviour
-  "The source text changed"  → run the artefact and assert its effects
-  Only intentional decisions → change detector; test the behaviour
-                               that depends on the decision
-
-  Confirm the expected value is derived without the code under test.
-  IF it reuses the code's logic or helpers:
-    Replace it with a literal or hand-checked fixture
-```
-
-## Principle 2: Exercise the Real Thing
-
-**The mock earns no assertions.** A mock assertion passes when the mock is present and fails when it is absent — it says nothing about the component. Assert the real component's behaviour; if the mock is what you are checking, unmock it or delete the assertion.
+**The mock earns no assertions.** A mock assertion passes when the mock is present and fails when it is absent; it says nothing about the component. Assert the real component's behaviour; if the mock is what you are checking, unmock it or delete the assertion.
 
 ```typescript
-// ✅ Real behaviour
+// Do: real behaviour
 expect(screen.getByRole('navigation')).toBeInTheDocument();
 
-// ❌ Mock existence
+// Don't: mock existence
 expect(screen.getByTestId('sidebar-mock')).toBeInTheDocument();
 ```
-
-**Your human partner's correction:** "Are we testing the behaviour of a mock?"
 
 **Faithful doubles.** A test double crosses the same interface as production with a complete, behaviourally honest implementation, usually in memory: no partial mocks, and no production behaviour weakened solely to make the double convenient. In Effect, the double is a test Layer of the whole service (see Fakes as Layers).
 
 **Mock at the right level.** Learn every side effect of the real method before replacing it; mock the slow or external operation and keep what the test depends on real. When unsure, run the test against the real implementation first and observe what actually needs to happen.
 
 ```typescript
-// ❌ Every method answers, but `save` keeps nothing and `findByTitle` always misses, so duplicate detection never fires
+// Don't: every method answers, but `save` keeps nothing and `findByTitle` always misses, so duplicate detection never fires
 const notes = Layer.succeed(Notes, Notes.of({
   save: (): Effect.Effect<void> => Effect.void,
   findByTitle: (): Effect.Effect<Option.Option<Note>> => Effect.succeed(Option.none()),
 }));
 
-// ✅ The whole service in memory: a saved note stays visible to `findByTitle` and to the test
+// Do: whole service in memory. A saved note stays visible to `findByTitle` and to the test
 const saved: Array<Note> = [];
 const notes = Layer.succeed(Notes, Notes.of({
   save: (note: Note): Effect.Effect<void> => Effect.sync((): void => {
@@ -107,30 +89,15 @@ const notes = Layer.succeed(Notes, Notes.of({
 }));
 ```
 
-**Make doubles specific.** When arguments, call counts, or ordering are part of the contract, assert them — a fake that accepts anything verifies nothing. Give each branch (success, error, malformed) its own fixture or spy, so the wrong branch cannot satisfy the expectation.
+**Make doubles specific.** When arguments, call counts, or ordering are part of the contract, assert them; a fake that accepts anything verifies nothing. Give each branch (success, error, malformed) its own fixture or spy, so the wrong branch cannot satisfy the expectation.
 
-**Mirror real data completely.** Mock the complete structure as it exists in reality — all documented fields — not just the ones your test reads. Partial mocks fail silently when downstream code reads an omitted field: the test passes while integration breaks.
+**Mirror real data completely.** Mock the complete structure as it exists in reality (all documented fields), not just the ones your test reads. Partial mocks fail silently when downstream code reads an omitted field: the test passes while integration breaks.
 
-**Production classes carry production methods only.** Cleanup that only tests need lives in test utilities, never as a `destroy()` on the production class. Ask: is this method called only from tests? Does this class own this resource's lifecycle? Wrong answers → test utility.
+**Production classes carry production methods only.** Cleanup that only tests need lives in test utilities, never as a `destroy()` on the production class. If a method is called only from tests or does not belong to the class's resource lifecycle, move it to a test utility.
 
-**Prefer real components over complex mocks.** When mock setup outgrows the test logic, mocks miss methods the real components have, or tests break when the mock changes, switch to an integration test with real components. **Your human partner's question:** "Do we need to be using a mock here?" Real I/O stays where I/O is the subject: a real database, real HTTP deadlines, subprocess tests.
+**Prefer real components over complex mocks.** When mock setup outgrows the test logic, mocks miss methods the real components have, or tests break when the mock changes, switch to an integration test with real components. Keep real I/O where I/O is the subject: real database, real HTTP deadlines, subprocess tests.
 
-### Gate Function
-
-```
-BEFORE adding a mock or test helper:
-  List the real method's side effects; keep the ones the test
-  depends on real — mock the slow/external level below them.
-
-  Mock responses mirror the complete real structure.
-
-  A method only tests call lives in test utilities, not production.
-
-  About to assert on the mock itself?
-    Unmock it or delete the assertion.
-```
-
-## Principle 3: Tests Read as Specifications
+## Principle 3: Tests read as specifications
 
 A reader opens a test file to learn what the code promises. The file reads as that promise: the function under test, an area of its behaviour, then one scenario stating its starting state, action and outcome.
 
@@ -183,12 +150,12 @@ describe("shipParcel", (): void => {
 ```typescript
 const parcel = buildParcel({ weightKg: 80 });
 
-// ❌ Check the outcome, then narrow: the field assertion hides inside an `if`
+// Don't: check the outcome, then narrow. The field assertion hides inside an `if`
 const exit = await Effect.runPromiseExit(quoteShipping(parcel));
 expect(Exit.isFailure(exit)).toBe(true);
 if (Exit.isFailure(exit)) expect(String(exit.cause)).toContain("80");
 
-// ✅ One whole-value assertion on the flipped failure
+// Do: one whole-value assertion on the flipped failure
 const failure = await Effect.runPromise(Effect.flip(quoteShipping(parcel)));
 expect(failure.toJSON()).toEqual({ _tag: "ParcelTooHeavy", weightKg: 80, limitKg: 70 });
 ```
@@ -229,38 +196,11 @@ export function inMemoryMailer(refusedAddresses: ReadonlyArray<string> = []): { 
 
 **Use the idioms production code uses.** For example, `yield*` inside `Effect.gen` instead of a hand-rolled fold, `using` instead of a manual `.close()`, the project's shared helper (such as `required()`) instead of a local non-null assertion.
 
-### Gate Function
+## Tests ship with the implementation
 
-```
-BEFORE finishing a test file:
-  The outer group (describe) names the function under test; inner groups
-  name areas of behaviour in short plain phrases.
+The TDD cycle (failing test, minimal implementation, refactor) is what "complete" means. Ship the tests the behaviour needs and only those: trivial code and human prose earn none, and a test written solely for coverage or process costs maintenance forever.
 
-  Each test name reads GIVEN … WHEN … THEN …, WHEN is the user-visible
-  action, and the name matches what the test asserts.
-
-  An assertion shows within the first screen.
-    Setup crowding it out → move shared defaults to the fixtures file
-
-  Scenario data stays local, in the test or its parameterised table; the
-  expected value is a literal or an independent oracle's result, beside
-  the test. Fixtures hold defaults only, and never assert.
-
-  An outcome is compared whole; a failure through Effect.flip and
-  toJSON(), never narrowed first.
-
-  Each service the code yields is one in-memory fake Layer, from the
-  fixtures file, or from a test-support/ module named for the fake when
-  several test files share it; mock wraps a fake's method only where
-  arguments, call count or order are the contract. Order is asserted
-  only for safety invariants.
-```
-
-## Tests Ship With the Implementation
-
-The TDD cycle — failing test, minimal implementation, refactor — is what "complete" means. Ship the tests the behaviour needs and only those: trivial code and human prose earn none, and a test written to satisfy process costs maintenance forever.
-
-## The Mutation and Refactor Checks
+## The mutation and refactor checks
 
 Before finishing, mentally mutate the production code; at least one test should fail for each realistic mutation:
 
@@ -270,42 +210,27 @@ Before finishing, mentally mutate the production code; at least one test should 
 - Empty or default return
 - Missing validation for zero, empty, nil, unauthorised, or malformed input
 
-A mutation nothing catches marks the behaviour as unprotected — or the test as tautological.
+A mutation nothing catches marks the behaviour as unprotected, or the test as tautological.
 
-Then apply the reverse edit: change the internals while every observable result stays the same. Rename or inline a private helper, reorder independent internal calls, or reshape intermediate data. Every test should still pass. A test that fails is pinned to the implementation: rewrite it to drive the public interface and assert what callers observe, or delete it. What an external service receives is observable; a call to an internal helper is not.
+Then apply the reverse edit: change the internals while every observable result stays the same (rename or inline a private helper, reorder independent internal calls, or reshape intermediate data). Every test should still pass. A test that fails is pinned to the implementation: rewrite it to drive the public interface and assert what callers observe, or delete it. What an external service receives is observable; a call to an internal helper is not.
 
-## Quick Reference
+## Quick reference
 
 | When you... | Do |
 |-------------|-----|
-| Write any test | Name the break it catches — a bug, not a decision |
-| Build an expected value | Derive it by hand; never with the code under test or its helpers |
+| Write any test | Name the break it catches (a bug, not an intentional decision); never write a test that only fails on a panic, crash, or missing selector, or exists only for coverage |
+| Build an expected value | Derive it by hand (literal or independent oracle); never hide it behind loops, builders, or helpers, or reuse the code under test or a shared setup object |
+| Assert an absence | Pair it with a sibling case where the effect does happen |
 | Vary inputs for one behaviour | Parameterise concrete cases and expected effects; keep distinct behaviours separate |
-| Test a script or document | Run it / pressure-test its consumer; never grep its text |
-| Reach for a dependency test | Test your boundary contract, not their documented mechanics |
+| Test a script or document | Run it or pressure-test its consumer; never grep source text or assert a removed symbol stays removed |
+| Reach for a dependency test | Test your boundary contract, not upstream mechanics (drop any test that would still matter if only the framework remained) |
 | Want to assert on a mocked element | Test the real component, or unmock it |
-| Are about to mock a method | Learn its side effects; mock the slow/external level |
-| Build a mock response | Mirror the real structure completely |
-| Need cleanup only tests use | Put it in test utilities |
+| Are about to mock a method | Learn its side effects; mock only the slow or external level, never "just to be safe" |
+| Build a mock response | Mirror the complete real structure |
+| Need cleanup only tests use | Put it in test utilities, never on production classes |
 | Watch mock setup balloon | Switch to an integration test with real components |
-| Name a test | Nested `describe`s, function outside and area inside; `GIVEN … WHEN … THEN …` with WHEN the user's action |
-| Share setup across tests | Builder with defaults in a fixtures file (`*.fixtures.ts`); scenario data stays in the test or its parameterised table, expected values literal or from an independent oracle |
-| Stand in for a service | One in-memory fake of the whole service, provided as a Layer from the fixtures file, or from a `test-support/` module named for it when shared; `mock` wraps its method only where calls are the contract |
-| Assert on a result value | Compare the whole value; failures through `Effect.flip` and `toJSON()`; never narrow first |
+| Name a test | Nested `describe`s (function outside, behaviour area inside); `GIVEN … WHEN … THEN …` with `WHEN` as the user's action, matching what the test asserts |
+| Share setup across tests | Put default builders in `*.fixtures.ts` (never asserting); keep scenario data and expected values local, with an assertion visible in the first screen |
+| Stand in for a service | One in-memory fake Layer of the whole service (in `*.fixtures.ts`, or a named `test-support/` module when shared); wrap a method with `mock` only when arguments, count, or safety-invariant order are the contract |
+| Assert on a result value | Compare the whole value; failures through `Effect.flip` and `toJSON()`, never narrowed first |
 | Finish a test file | Run the mutation and refactor checks |
-
-## Warning Signs
-
-- Setup and assertion share the same object, guaranteeing equality
-- The test can fail only through a panic, crash, or missing selector
-- The test fails on every intentional change, never on accidental breakage
-- Expected values are hidden behind loops, builders, or helpers
-- The test greps source text, or asserts a removed symbol stays removed
-- The test would still matter if only the framework remained
-- The test exists for coverage, checking no side effect or outcome
-- An assertion checks a `*-mock` test ID, or fails if you remove the mock
-- A method is called only from test files
-- Mock setup is more than half the test, or you can't explain why the mock is needed
-- Mocking "just to be safe"
-- An assertion that something never happens has no sibling case where it does
-- A behaviour-preserving refactor of the internals would fail the test

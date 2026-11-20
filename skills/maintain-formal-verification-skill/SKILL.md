@@ -34,7 +34,15 @@ Edit only the verification: models, harnesses, property files, and the verify sk
 
 2. **Run it as it is.** Record each check's baseline before changing its verification, reusing applicable results or running the check when evidence is missing or invalidated. A pass here does not tell you that the code is correct. It tells you that the old description still holds. A failure here can be drift or a bug. Do not decide which until step 5.
 
-3. **Read every change to covered code.** Diff the covered files from the sync commit to the current commit, and read each commit message. Use `jj diff --from <sync commit> root:"<file>"` and `jj log -p -r '<sync commit>::@ & files(root:"<file>")'`; find moved code with `jj log -r 'diff_lines(substring:"<covered name>")'`, since jj has no --follow. Also look for code that moved: a covered function that is renamed, split, or moved to another file is still covered code. Also look for new code that touches the state that a check guards, such as a new function that writes the same fields. For each change, decide which of these it is:
+3. **Read every change to covered code.** Diff the covered files from the sync commit to `@` and read each commit message, checking for renamed, split, or moved code and for new code touching guarded state (such as a new writer of the same fields):
+
+   ```bash
+   jj diff --from <sync commit> root:"<file>"
+   jj log -p -r '<sync commit>::@ & files(root:"<file>")'
+   jj log -r 'diff_lines(substring:"<covered name>")' # finds moved code, since jj has no --follow
+   ```
+
+   Classify each change:
    - **No effect.** The change does not alter anything the verification describes, such as formatting, comments, or code paths that the verification does not cover. Check this against the model or harness, not against the commit message.
    - **The verification no longer describes the code.** A step that was one indivisible action is now two, a branch was added or removed, a check moved, a new path reaches the guarded state, or a value now has a different range. The model or harness must change.
    - **The promise changed on purpose.** The change alters what the code promises, and evidence in the change says that this is intended: the doc comment, the tests, the changelog, or the commit message. The property must change, and you must cite that evidence.
@@ -44,7 +52,9 @@ Edit only the verification: models, harnesses, property files, and the verify sk
 
 5. **Rerun and judge each result.**
    - **Pass:** the check can now pass on a description that has lost the ability to fail. Break the new code the way the property guards against, such as removing a new check or reordering a new step, and confirm that the check catches it. Then drop the break.
-   - **Fail:** replay the counterexample against the real code, step by step. If a step cannot happen in the code, the verification is wrong. Fix the verification, and say what was wrong. If every step can happen, it is a bug. Name the commit that introduced it, tell the counterexample as a sequence of steps in the code's own words, and state the harm in one sentence. If a cheap test or reproduction against the real code shows the bug, add it to the report as evidence. Do not commit it to the product code.
+   - **Fail:** replay the counterexample against the real code, step by step.
+     - If a step cannot happen in the code, the verification is wrong: fix the verification and state what was wrong.
+     - If every step can happen, it is a bug: name the introducing commit, narrate the counterexample as steps in the code's own words, and state the harm in one sentence. If a cheap test or reproduction against real code demonstrates it, include it in the report as evidence without committing it to product code.
 
 6. **Update the verify skill.** Update the code that each check covers, the commands, the bounds, the assumptions, and the sync commit. Set the sync commit to the jj commit ID you checked. Do not move the sync commit for a blocked check, and say so in the report. Then follow the verify skill once as the next agent would, so that you know its steps still run.
 

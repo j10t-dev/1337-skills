@@ -3,25 +3,25 @@ name: requesting-code-review
 description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
 ---
 
-# Requesting Code Review
+# Requesting code review
 
-Dispatch code-reviewer subagent to catch issues before they cascade.
+Dispatch a code-reviewer subagent to catch issues before they cascade.
 
 **Core principle:** Review early, review often.
 
-## When to Request Review
+## When to request review
 
 **Mandatory:**
 - After each task in subagent-driven development
-- After completing major feature
+- After completing a major feature
 - Before asking the user to advance the target bookmark or submit externally
 
 **Optional but valuable:**
 - When stuck (fresh perspective)
 - Before refactoring (baseline check)
-- After fixing complex bug
+- After fixing a complex bug
 
-## How to Request
+## How to request
 
 **1. Bound the review scope:**
 
@@ -89,34 +89,13 @@ You: [Have the implementer add progress indicators]
 [Continue to Task 3]
 ```
 
-## Integration with Workflows
+## Integration with workflows
 
-**Subagent-Driven Development:**
-- Review after EACH task
-- Catch issues before they compound
-- Follow SDD's task-acceptance rules
+- **`subagent-driven-development`:** review after each task and follow SDD task-acceptance rules.
+- **`finishing-development`:** owns final review after inline execution and before asking the user to advance the target bookmark or submit externally.
+- **Ad-hoc work:** review before asking the user to advance the target bookmark or submit externally, or when stuck.
 
-**Finishing a Development Branch:**
-- Owns final review after inline execution completes
-- Final check before asking the user to advance the target bookmark or submit externally
+## Red flags
 
-**Ad-Hoc Development:**
-- Review before asking the user to advance the target bookmark or submit externally
-- Review when stuck
-
-## Red Flags
-
-**Never:**
-- Skip review because "it's simple"
-- Skip re-review after fixing issues
-- Ignore Critical issues
-- Bypass the task or final acceptance rules above
-- Proceed without verifying fixes worked
-- Argue with valid technical feedback
-
-**If reviewer wrong:**
-- Push back with technical reasoning
-- Show code/tests that prove it works
-- Explain the disagreement directly; ask for clarification when evidence remains insufficient
-
-See template at: requesting-code-review/code-reviewer.md
+- Never skip review because "it's simple", skip re-review after fixes, ignore Critical issues, bypass task or final acceptance rules, or proceed without verifying fixes worked.
+- Never argue with valid technical feedback. If a reviewer is wrong, push back with technical reasoning, code, or tests; ask for clarification when evidence remains insufficient.

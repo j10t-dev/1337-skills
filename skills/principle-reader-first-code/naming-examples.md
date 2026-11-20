@@ -14,7 +14,6 @@ Less frequently relevant naming rules and before/after cases showing what the re
 - **Shapes.** Name a data shape by its pipeline stage rather than a `Dto`, `Entity` or `PersistenceObject` suffix. `Row` names an exact SQL column shape.
 - **Declarations.** Judge a name by how its declaration reads to a human, parameter names included.
 - **Test scaffolding.** Test scaffolding uses standard testing vocabulary: `testDependencies`, `mockResults`.
-- **Callback parameters.** A callback parameter gets a plain noun the reader understands, such as `operation`, rather than jargon (`thunk`), an adjective (`fallible`), a sequence word (`step`) or a word that echoes the helper's name (`attempt` inside `tryX`). A local helper that runs caller code and turns throws into a result value is named `tryX`, after the result library's own `try`.
 - **Adapter directories.** Name an adapter directory for the external system it adapts (`index/`, `sqlite/`, `config/`), and nest a facet of that system under it (`adapters/index/content/`). The path names only systems the code touches.
 
 | Before | After | Lesson |

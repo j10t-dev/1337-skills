@@ -1,48 +1,32 @@
-# Root Cause Tracing
+# Root-cause tracing
 
 ## Overview
 
-Bugs often manifest deep in the call stack (git init in wrong directory, file created in wrong location, database opened with wrong path). Your instinct is to fix where the error appears, but that's treating a symptom.
+Bugs often manifest deep in the call stack (git init in the wrong directory, file created in the wrong location, database opened with the wrong path). Fixing where the error appears only treats a symptom.
 
-**Core principle:** Trace backward through the call chain until you find the original trigger, then fix at the source.
+**Core principle:** Trace backward through the call chain to the original trigger, fix at the source, and protect independent boundaries and live hazards.
 
-## When to Use
+## When to use
 
-```dot
-digraph when_to_use {
-    "Bug appears deep in stack?" [shape=diamond];
-    "Can trace backwards?" [shape=diamond];
-    "Fix at symptom point" [shape=box];
-    "Trace to original trigger" [shape=box];
-    "BETTER: Also add defence-in-depth" [shape=box];
-
-    "Bug appears deep in stack?" -> "Can trace backwards?" [label="yes"];
-    "Can trace backwards?" -> "Trace to original trigger" [label="yes"];
-    "Can trace backwards?" -> "Fix at symptom point" [label="no - dead end"];
-    "Trace to original trigger" -> "BETTER: Also add defence-in-depth";
-}
-```
-
-**Use when:**
-- Error happens deep in execution (not at entry point)
-- Stack trace shows long call chain
+- Error happens deep in execution (not at an entry point)
+- Stack trace shows a long call chain
 - Unclear where invalid data originated
-- Need to find which test/code triggers the problem
+- Need to find which test or code triggers the problem
 
-## The Tracing Process
+## The tracing process
 
-### 1. Observe the Symptom
+### 1. Observe the symptom
 ```
 Error: git init failed in /Users/j10t/project/packages/core
 ```
 
-### 2. Find Immediate Cause
+### 2. Find immediate cause
 **What code directly causes this?**
 ```typescript
 await execFileAsync('git', ['init'], { cwd: projectDir });
 ```
 
-### 3. Ask: What Called This?
+### 3. Ask: what called this?
 ```typescript
 WorktreeManager.createSessionWorktree(projectDir, sessionId)
   → called by Session.initializeWorkspace()
@@ -50,20 +34,28 @@ WorktreeManager.createSessionWorktree(projectDir, sessionId)
   → called by test at Project.create()
 ```
 
-### 4. Keep Tracing Up
+### 4. Keep tracing up
 **What value was passed?**
 - `projectDir = ''` (empty string!)
 - Empty string as `cwd` resolves to `process.cwd()`
 - That's the source code directory!
 
-### 5. Find Original Trigger
+### 5. Find original trigger
 **Where did empty string come from?**
 ```typescript
 const context = setupCoreTest(); // Returns { tempDir: '' }
 Project.create('name', context.tempDir); // Accessed before beforeEach!
 ```
 
-## Adding Stack Traces
+**Root cause and fix:** Top-level variable initialisation accessed `tempDir` before `beforeEach`. Fix at the source by making `tempDir` a getter that throws if accessed before `beforeEach`.
+
+**Boundary-discipline follow-up for this example:**
+- Layer 1: `Project.create()` validates directory at the entry boundary.
+- Layer 2: `WorkspaceManager` consumes the boundary-validated directory.
+- Layer 3: `NODE_ENV` guard refuses `git init` outside `tmpdir`.
+- Layer 4: Stack-trace logging before `git init`.
+
+## Adding stack traces
 
 When you can't trace manually, add instrumentation:
 
@@ -94,7 +86,7 @@ npm test 2>&1 | grep 'DEBUG git init'
 - Find the line number triggering the call
 - Identify the pattern (same test? same parameter?)
 
-## Finding Which Test Causes Pollution
+## Finding which test causes pollution
 
 If something appears during tests but you don't know which test:
 
@@ -106,68 +98,13 @@ bash <skill dir>/find-polluter.sh '.git' 'src/**/*.test.ts'
 
 Runs tests one-by-one, stops at first polluter. See script for usage.
 
-## Real Example: Empty projectDir
+## Discipline
 
-**Symptom:** `.git` created in `packages/core/` (source code)
+- Never assume you know the root cause without investigation, fix only where the error appears, stop tracing after one level ("close enough"), or add workarounds at the symptom location.
+- Trace back through the full call chain to the original trigger, fix at the source, and verify the regression.
+- Follow `principle-boundary-discipline` and `defence-in-depth.md`: validate independent external entries, trust validated types internally, and guard mutable facts at the operation that needs them.
 
-**Trace chain:**
-1. `git init` runs in `process.cwd()` ← empty cwd parameter
-2. WorktreeManager called with empty projectDir
-3. Session.create() passed empty string
-4. Test accessed `context.tempDir` before beforeEach
-5. setupCoreTest() returns `{ tempDir: '' }` initially
-
-**Root cause:** Top-level variable initialisation accessing empty value
-
-**Fix:** Made tempDir a getter that throws if accessed before beforeEach
-
-**Boundary-discipline application to this example:**
-- Layer 1: Project.create() validates directory
-- Layer 2: WorkspaceManager consumes the boundary-validated directory
-- Layer 3: NODE_ENV guard refuses git init outside tmpdir
-- Layer 4: Stack trace logging before git init
-
-## Key Principle
-
-```dot
-digraph principle {
-    "Found immediate cause" [shape=ellipse];
-    "Can trace one level up?" [shape=diamond];
-    "Trace backwards" [shape=box];
-    "Is this the source?" [shape=diamond];
-    "Fix at source" [shape=box];
-    "Protect independent boundaries and live hazards" [shape=box];
-    "Verify the regression" [shape=doublecircle];
-    "NEVER fix just the symptom" [shape=octagon, style=filled, fillcolor=red, fontcolor=white];
-
-    "Found immediate cause" -> "Can trace one level up?";
-    "Can trace one level up?" -> "Trace backwards" [label="yes"];
-    "Can trace one level up?" -> "NEVER fix just the symptom" [label="no"];
-    "Trace backwards" -> "Is this the source?";
-    "Is this the source?" -> "Trace backwards" [label="no - keeps going"];
-    "Is this the source?" -> "Fix at source" [label="yes"];
-    "Fix at source" -> "Protect independent boundaries and live hazards";
-    "Protect independent boundaries and live hazards" -> "Verify the regression";
-}
-```
-
-**NEVER fix just where the error appears.** Trace back to find the original trigger.
-
-## Red Flags
-
-**Never:**
-- Fix where the error appears without tracing back
-- Assume you know the root cause without investigation
-- Stop tracing after one level ("close enough")
-- Add workarounds at the symptom location
-
-**Always:**
-- Trace back through full call chain
-- Find the original trigger
-- Fix at the source, not the symptom
-- Follow `principle-boundary-discipline` and `defence-in-depth.md`: validate independent external entries, trust validated types internally, and guard mutable facts at the operation that needs them
-
-## Stack Trace Tips
+## Stack-trace tips
 
 **In tests:** Use `console.error()` not logger - logger may be suppressed
 **Before operation:** Log before the dangerous operation, not after it fails

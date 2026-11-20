@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-description: "Keep a reviewable decision trail for long-running, unattended or multi-phase work and for every formal plan run: a TSV log with one row per decision (what, why, evidence, result), each row naming its run and scope. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away."
+description: "Keep a reviewable TSV decision trail for long-running, unattended, or multi-phase work and for every formal plan run. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away."
 ---
 
 # Show me your work
@@ -54,40 +54,59 @@ By default the log is `<repo>/.agents/sdd/decisions.tsv`, ignored by `<repo>/.ag
 
 ## Rules
 
-- Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history.
-- Prefer evidence produced by committed scripts over hand-made one-offs.
+- **Append-only.** Never edit or delete history; a wrong call gets a new row that supersedes it.
+- **Scripted evidence.** Prefer evidence produced by committed scripts over hand-made one-offs.
 
-- Supersession: a row that corrects an earlier row keeps the earlier row's `scope`, `phase` and `decision` text and begins its `why` with `supersedes row <line>`, where `<line>` is the 1-based line number of the row it replaces, which may itself be a superseding row (the header is line 1; rows are never deleted, so line numbers are stable). Supersession is explicit only. Rows linked by such references form a chain; the operative row of a chain is its latest row in the file, and every other member is dropped. Rows that merely repeat text are independent events. Rows are identified by line number everywhere, including reviewer flags, not by timestamp, which `log.sh` records only to the second. `stop` rows are never superseded; an audit that finds one wrong reports it in the `Attention` block.
+### Supersession
+
+- A correcting row keeps the earlier row's `scope`, `phase`, and `decision` text, and starts its `why` with `supersedes row <line>`, where `<line>` is the 1-based line number of the replaced row (header is line 1; line numbers stay stable because rows are never deleted). The target may itself be a superseding row.
+- Supersession is explicit only. Linked rows form a chain whose operative row is its latest row in the file; every earlier member is dropped. Rows that merely repeat text are independent events.
+- Identify rows by line number everywhere, including reviewer flags, not by timestamp (`log.sh` records only to the second).
+- `stop` rows are never superseded; an audit that finds a wrong stop row reports it in the `Attention` block.
 
 ## Stopping and resuming
 
-A stop is any end of the run's turn that awaits the user: delivery, a blocker or fix-cap question, an open design question, or a deliberate pause. On any stop the run's last row has phase `stop`. Under a formal run its decision is the verified-state claim and its evidence the key paths; the next action stays in `progress.md`. Its `why` is `delivery`, `blocker`, `fix cap`, `design question` or `pause`. Its result is `reviewed: <n> flags` after a successful review; `unreviewed: <reason>` when the review was skipped or failed (`no transcript`, `review failed twice`, `no cross-family reviewer`, `reviewer provider unknown`); `awaiting: <blocker | fix cap | design question | pause>` for a non-delivery stop, which runs no audit and no review. At delivery the order is: audit, cross-model review, then the `stop` row. Under an ad-hoc run the `stop` row also names the next action, since no `progress.md` exists. On resume under a formal run, `recovery.md` applies. On resume with no `progress.md`, take the request the user names, otherwise the scope of the newest ad-hoc `stop` row; redo nothing a row in that scope records as done, and check any inherited "verified" claim against the real artefact before building on it.
+A stop is any end of a turn that awaits the user: delivery, a blocker or fix-cap question, an open design question, or a deliberate pause. End every stop with a `stop` row:
+
+- **`decision`:** verified-state claim. Under a formal run, the next action stays in `progress.md`; under an ad-hoc run, the `stop` row also names the next action since no `progress.md` exists.
+- **`why`:** `delivery`, `blocker`, `fix cap`, `design question`, or `pause`.
+- **`evidence`:** key artefact paths.
+- **`result`:**
+  - `reviewed: <n> flags` after a successful review;
+  - `unreviewed: <reason>` when review was skipped or failed (`no transcript`, `review failed twice`, `no cross-family reviewer`, `reviewer provider unknown`);
+  - `awaiting: <reason>` for non-delivery stops, where `<reason>` is `blocker`, `fix cap`, `design question`, or `pause`.
+
+- **Order at stop.** Non-delivery stops run no audit and no review. At delivery, run in order: audit, cross-model review, then log the `stop` row.
+- **Resuming.** Under a formal run, follow `recovery.md`. Without `progress.md`, resume the request the user names, or the scope of the newest ad-hoc `stop` row. Redo nothing already recorded as done in that scope, and verify any inherited "verified" claim against the real artefact before building on it.
 
 ## Audit the log against the transcript
 
-At the end of the run, before handing back, check the log told the truth. Find this run's transcript through [../shared/transcripts.md](../shared/transcripts.md); read only its first line, its last 200 lines or 64 KB, whichever is smaller, and search hits for each in-scope row's decision text. Walk this run's rows against what actually happened. This run's rows are those whose run cell is this run's id.
+At the end of the run, before handing back, check the log told the truth. Find this run's transcript through [../shared/transcripts.md](../shared/transcripts.md); read only its first line, its last 200 lines or 64 KB (whichever is smaller), and search hits for each in-scope row's decision text. Walk this run's rows (those whose `run` cell is this run's id) against what actually happened:
 
-- Check that every row maps to a real decision or action.
-- Check that each row's evidence resolves and shows what the row claims.
-- A fork, pivot, or abandoned approach that shaped the work but isn't logged is a gap. Add it.
+- Every row maps to a real decision or action.
+- Every row's evidence resolves and shows what the row claims.
+- Any fork, pivot, or abandoned approach that shaped the work is logged; add missing events as ordinary rows under their original scope.
 
-Correct the log, not the story. The audit never edits or removes a row, even an invented one. When a row records neither a real decision nor a real action, or its claim or evidence is wrong, add a row that supersedes it with what actually happened and a pointer that resolves. A missing event you recover is an ordinary row carrying the scope it belongs to. If this run's own work shows one of them is wrong, supersede it like any wrong call.
+Correct the log, not the story. Never edit or remove a row, even an invented one: supersede any row whose decision, claim, or evidence is wrong with what actually happened and a resolving pointer. If this run's own work shows an event is wrong, supersede it like any wrong call.
 
 Whenever `finishing-development` runs for the work, its Step 3 owns this audit and the review below, audit first; run them yourself only when the run ends without it.
 
 ## Cross-model review of the trail
 
-Before handing back, have a strongest-tier subagent of a different model family review the trail, through an external-reviewer adapter where the harness provides one, otherwise under `working-with-subagents`. A different family is a different provider from the model that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+Before handing back, have a strongest-tier subagent of a different model family review the trail through an external-reviewer adapter where the harness provides one, otherwise under `working-with-subagents`. A different family means a different provider from the model that did the work; self-review is not a substitute. The subagent reads the trail and transcript and flags what the user should notice, without redoing the work.
 
-The reviewer receives [references/trail-reviewer-prompt.md](references/trail-reviewer-prompt.md), the log, its path, the transcript path and the run id, and reviews only rows whose run is that id. The `reviewed by` line has the form `reviewed by <provider>/<model>`; an adapter prints it, otherwise write it from the dispatch you made. Compare the provider with the one the running harness reports for its own model: different means reviewed; the same adds `(same family)` and the stop result `unreviewed: no cross-family reviewer`; unknown on either side adds `(provider unknown)` and `unreviewed: reviewer provider unknown`. A review succeeds when the invocation exits zero and the body after the `reviewed by` line begins with the `Attention` heading; otherwise retry once, then record the failure in the block. When no such reviewer exists, the block records `reviewed by none` and the reason. When no transcript was found, skip the audit and review and record `reviewed by none` with `no transcript found`.
+Pass [references/trail-reviewer-prompt.md](references/trail-reviewer-prompt.md), the log, its path, the transcript path, and the run id; the reviewer checks only rows matching that run id.
 
+- **Provider check.** Start the `Attention` section with `reviewed by <provider>/<model>` (printed by the adapter, or written from your dispatch). Compare the reviewer's provider with the running harness's reported provider:
 
-- Decisions logged with weak or absent evidence.
-- Verification steps skipped or claimed without proof in the transcript.
-- Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
-- Gaps the user would otherwise miss on a casual skim.
+  | Provider match | `reviewed by` suffix | `stop` row `result` |
+  |---|---|---|
+  | Different provider | none | `reviewed: <n> flags` |
+  | Same provider | `(same family)` | `unreviewed: no cross-family reviewer` |
+  | Either side unknown | `(provider unknown)` | `unreviewed: reviewer provider unknown` |
 
-The hand-back for a run that produced a trail ends with an `Attention` section: the delivery report under `finishing-development`, or the final reply of a run that ends without it. Lead with the `reviewed by <provider>/<model>` line, then list each flag pointing at a row by line number or a transcript moment. `No flags` is a valid value. Intermediate replies carry none.
+- **Success and fallback.** A review succeeds when the command exits zero and the body after `reviewed by` starts with `Attention`. Otherwise retry once, then record the failure in the block (`unreviewed: review failed twice`). If no suitable reviewer exists, write `reviewed by none` with the reason. If no transcript was found, skip both audit and review and write `reviewed by none` with `no transcript found`.
+- **Hand-back format.** End the delivery report (under `finishing-development`) or final reply (without it) with `Attention`, leading with the `reviewed by ...` line followed by bullets pointing at `row <line>` or a transcript moment (`No flags` is valid). Intermediate replies carry no `Attention` section.
 
 ## Reviewing the trail
 

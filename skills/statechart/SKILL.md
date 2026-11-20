@@ -1,6 +1,6 @@
 ---
 name: statechart
-description: "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states."
+description: "Model-check a TLA+ state machine with TLC and render it as a Mermaid statechart with shortest bug paths."
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,7 @@ Work in a scratch folder outside the repo. Write a TLA+ spec and its config. The
 sh <skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-`scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript.
+The wrapper runs `scripts/statechart.ts` using a runtime that executes TypeScript.
 
 The first run downloads the latest stable `tla2tools.jar` into `$XDG_CACHE_HOME/1337-skills/tla2tools/`, which defaults to `~/.cache`, and needs the network, `curl` and `jq`. TLC runs on the system `java`, Java 11 or later. Set `TLA2TOOLS` to use another jar.
 
@@ -61,13 +61,13 @@ Aim for about 20 arrows or fewer, because a busier chart is hard to read. First 
 
 ## Read the report
 
-- In the chart, a state that breaks a rule has the class `breaks`. When only some model states behind it break the rule, it has the class `mayBreak`. The Legend names the rules of each mark. When two rules break, it names both on one mark, so say in the hand-off which state breaks which rule. In a regions chart, a state gets a mark when each combination of region states that includes it can break a rule. When a combination can break a rule and none of its states has a mark, each state in that combination gets a mark.
-- TLC goes past a state that breaks a rule, so the chart shows the states after a bug.
-- Because TLC goes past bugs, a model with no limit on its states can run without end. Keep the constants small, or add a CONSTRAINT.
-- With a VIEW or a SYMMETRY, TLC counts states that it treats as the same as one state, and the chart draws that one state. An arrow can lead to it rather than to the state that the step reaches, and the report says so.
-- TLC checks the rules in each state past a CONSTRAINT or an ACTION_CONSTRAINT, but it does not explore that state or check it for deadlock. When TLC's shortest path for a rule ends in such a state, the chart draws that state, and the report gives that path. The chart does not draw the other states past the bound. A deadlock in such a state does not show. TLC also checks the rules after each step that an ACTION_CONSTRAINT excludes, also when it reaches the next state another way. When TLC's shortest path for a rule ends with such a step, the chart draws that step.
-- The command checks the rules with TLC on the config as written, with one worker. When a rule breaks, the command removes that rule and runs TLC again, until no rule breaks. After the first break, each run stops at 100,000 distinct states, so that a large model does not run without end. When a run reaches that bound or stops on an error, the report lists the rules that it did not check under "Rules not checked", and the chart does not mark them. A rule that is not checked can hold or break. To check it, remove the rules that break from the config, or make the model smaller. The bound adds a module that changes TLC's order of the variables, so for a property TLC can find a different counterexample than a run without the bound.
-- `tlc.out` is what TLC printed on the config as written. When the chart does not show the bug path of a rule that breaks, `tlc-RULE.out` is what TLC printed for the run that found it. When TLC repeats its first warning, plain TLC prints it twice, but `tlc.out` shows it once, because TLC leaves the second copy out of the output that this command reads. That happens only when Java runs with `-XX:+UseParallelGC`, since otherwise TLC's first warning is its advice to pass that flag, which it prints once.
+- **Marks and legend.** A state breaking a rule gets class `breaks`; when only some underlying model states break it, the class is `mayBreak`. The legend names each mark's rules; if two rules share one mark, state in the hand-off which state breaks which rule. In a regions chart, a state gets marked when every region combination including it can break a rule, or when a breaking combination has no individually marked state (marking all states in that combination).
+- **States after a bug.** TLC explores past a rule-breaking state, so the chart includes states after a bug.
+- **Bounding state space.** Because TLC continues past bugs, an unbounded model can run indefinitely; keep constants small or add a `CONSTRAINT`.
+- **`VIEW` and `SYMMETRY`.** TLC collapses equivalent states into one; an arrow can lead to that collapsed state rather than the step's direct target, and the report notes this.
+- **`CONSTRAINT` and `ACTION_CONSTRAINT`.** TLC checks rules in states past a `CONSTRAINT` or `ACTION_CONSTRAINT` without exploring them or checking them for deadlock. When the shortest bug path ends in such a state, the chart draws it and the report gives the path, while omitting other states past the bound (deadlocks there do not show). TLC also checks rules after steps excluded by `ACTION_CONSTRAINT` (even when reached another way), drawing such a step when it ends a shortest bug path.
+- **Multi-rule runs and the 100,000-state bound.** The command runs TLC on the config as written with one worker, removing each broken rule and re-running until none break. After the first break, each run caps at 100,000 distinct states. If a run hits that bound or errors, unchecked rules appear under "Rules not checked" (unmarked in the chart, able to hold or break); remove broken rules from the config or shrink the model to check them. The bound adds a module that changes TLC's variable order, which can yield a different property counterexample than an unbounded run.
+- **`tlc.out` and warnings.** `tlc.out` holds TLC's output on the config as written; when the chart omits a broken rule's bug path, `tlc-RULE.out` holds that run's output. When TLC repeats its first warning, plain TLC prints it twice, while `tlc.out` shows it once because TLC omits the second copy from the output this command reads. That happens only when Java runs with `-XX:+UseParallelGC`; otherwise TLC's first warning is its advice to pass that flag, which it prints once.
 
 ## Show the chart
 

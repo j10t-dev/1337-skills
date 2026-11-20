@@ -1,51 +1,31 @@
-# Condition-Based Waiting
+# Condition-based waiting
 
 ## Overview
 
-Flaky tests often guess at timing with arbitrary delays. This creates race conditions where tests pass on fast machines but fail under load or in CI.
+Flaky tests often guess at timing with arbitrary delays, creating race conditions where tests pass locally but fail under load or in CI.
 
 **Core principle:** Wait for the actual condition you care about, not a guess about how long it takes.
 
-## When to Use
+## When to use
 
-```dot
-digraph when_to_use {
-    "Test uses setTimeout/sleep?" [shape=diamond];
-    "Testing timing behaviour?" [shape=diamond];
-    "Document WHY timeout needed" [shape=box];
-    "Use condition-based waiting" [shape=box];
+- **Use when:** tests have arbitrary delays (`setTimeout`, `sleep`, `time.sleep()`), flake under load, time out in parallel runs, or wait for async operations to complete.
+- **Do not use when:** testing actual timing behaviour (debounce, throttle intervals); always document why an arbitrary timeout is needed.
 
-    "Test uses setTimeout/sleep?" -> "Testing timing behaviour?" [label="yes"];
-    "Testing timing behaviour?" -> "Document WHY timeout needed" [label="yes"];
-    "Testing timing behaviour?" -> "Use condition-based waiting" [label="no"];
-}
-```
-
-**Use when:**
-- Tests have arbitrary delays (`setTimeout`, `sleep`, `time.sleep()`)
-- Tests are flaky (pass sometimes, fail under load)
-- Tests timeout when run in parallel
-- Waiting for async operations to complete
-
-**Don't use when:**
-- Testing actual timing behaviour (debounce, throttle intervals)
-- Always document WHY if using arbitrary timeout
-
-## Core Pattern
+## Core pattern
 
 ```typescript
-// ❌ BEFORE: Guessing at timing
+// Don't: guessing at timing
 await new Promise(r => setTimeout(r, 50));
 const result = getResult();
 expect(result).toBeDefined();
 
-// ✅ AFTER: Waiting for condition
+// Do: waiting for condition
 await waitFor(() => getResult() !== undefined);
 const result = getResult();
 expect(result).toBeDefined();
 ```
 
-## Quick Patterns
+## Quick patterns
 
 | Scenario | Pattern |
 |----------|---------|
@@ -81,18 +61,13 @@ async function waitFor<T>(
 
 See `./condition-based-waiting-example.ts` for complete implementation with domain-specific helpers (`waitForEvent`, `waitForEventCount`, `waitForEventMatch`) from actual debugging session.
 
-## Common Mistakes
+## Common mistakes
 
-**❌ Polling too fast:** `setTimeout(check, 1)` - wastes CPU
-**✅ Fix:** Poll every 10ms
+- **Polling too fast:** `setTimeout(check, 1)` wastes CPU. Poll every 10ms.
+- **No timeout:** loops forever if the condition is never met. Always include a timeout with a clear error.
+- **Stale data:** caching state before the loop hides updates. Call the getter inside the loop.
 
-**❌ No timeout:** Loop forever if condition never met
-**✅ Fix:** Always include timeout with clear error
-
-**❌ Stale data:** Cache state before loop
-**✅ Fix:** Call getter inside loop for fresh data
-
-## When Arbitrary Timeout IS Correct
+## When an arbitrary timeout is correct
 
 ```typescript
 // Tool ticks every 100ms - need 2 ticks to verify partial output
@@ -101,20 +76,4 @@ await new Promise(r => setTimeout(r, 200));   // Then: wait for timed behaviour
 // 200ms = 2 ticks at 100ms intervals - documented and justified
 ```
 
-**Requirements:**
-1. First wait for triggering condition
-2. Based on known timing (not guessing)
-3. Comment explaining WHY
-
-## Red Flags
-
-**Never:**
-- Use `sleep()` or `setTimeout()` without checking a condition first
-- Guess at timeout durations ("1000ms should be enough")
-- Add arbitrary delays to "fix" flaky tests
-- Wait for time when you should wait for state
-
-**Always:**
-- Poll for the condition you're actually waiting for
-- Document why timing-based waits are needed (if unavoidable)
-- Use condition checks as primary strategy
+Requirements: wait for the triggering condition first, base the duration on known timing (never guess), and comment why it is needed.

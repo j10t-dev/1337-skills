@@ -38,10 +38,13 @@ Subagent/delegation tool (general-purpose):
 
     ## Calibration
 
-    **Only flag issues that would cause real problems during implementation.**
-    An implementer building the wrong thing or getting stuck is an issue. Minor wording, stylistic preferences, and "nice to have" suggestions are not.
+    **Only flag issues that would cause real problems during implementation.** An implementer building the wrong thing or getting stuck is an issue; minor wording, stylistic preferences, and "nice to have" suggestions are not.
 
-    Approve unless there are serious gaps — missing requirements from the design, contradictory requirements, missing necessary decisions, or tasks so vague they can't be acted on. Accept code, precise instructions or references to inspected code, whichever specifies the implementation most clearly and compactly. Require concrete test bodies, existing context and integration edits. Ordinary local extraction need not be planned; architecture and consequential choices must be settled. The approved design is the source of truth; review cannot add behaviour or machinery without user approval. Return findings in your response, not a permanent review file, and do not delegate further. Return Issues Found for missing, duplicate, malformed, ambiguous, or unresolved `Builds On` values. Return Issues Found for missing, duplicate, malformed, or pre-existing `Feature Bookmark` values. Return Issues Found for guessed or unsuitable commit-subject values. Do not require UI-to-database breadth when the affected system has fewer layers. Prefer the simplest code that implements the approved scenario.
+    - Approve unless serious gaps remain: missing or contradictory requirements, unresolved necessary decisions, or unactionable tasks.
+    - Accept code, precise instructions, or references to inspected code, whichever is clearest and most compact. Require concrete test bodies, existing context, and integration edits. Prefer the simplest code, and do not require UI-to-database breadth when the affected system has fewer layers.
+    - Ordinary local extraction need not be planned, but architecture and consequential choices must be settled. The approved design is the source of truth; review cannot add behaviour or machinery without user approval.
+    - Return `Issues Found` for missing, duplicate, malformed, ambiguous, or unresolved `Builds On` values; missing, duplicate, malformed, or pre-existing `Feature Bookmark` values; or guessed or unsuitable commit subjects.
+    - Return findings in your response, not a permanent review file, and do not delegate further.
 
     ## Output Format
 

@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an existing skill. Use when the user says reflect.
+description: "Review the active session transcript with three parallel reviewers and route durable learnings into skill edits."
 disable-model-invocation: true
 ---
 

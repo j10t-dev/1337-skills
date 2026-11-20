@@ -3,7 +3,7 @@ name: domain-modeling
 description: Build and sharpen a project's domain language. Use when discussing codebase terminology or writing or editing a CONTEXT.md.
 ---
 
-# Domain Modeling
+# Domain modelling
 
 Actively build and sharpen the project's domain language as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary down the moment terminology crystallises. (Merely *reading* `CONTEXT.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 

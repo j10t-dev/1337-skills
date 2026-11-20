@@ -1,6 +1,6 @@
 ---
 name: create-verification-skill
-description: "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, \"make a control skill for this repo\", or when a project has no scripted way to prove UI/CLI/service behaviour."
+description: "Generate a project-local verification skill and feature map to drive an app end to end and capture proof."
 disable-model-invocation: true
 ---
 
@@ -35,11 +35,21 @@ Add one line to the project's `AGENTS.md`: `For driving and proving <app> end to
 
 ## 3. Seed the feature map
 
-Create `<repo>/.agents/skills/verify-<app>/features/README.md` plus one file per user-facing feature you can identify (aim for the top 3-5 to start, from routes, commands, menus, or docs). Follow the shape in [`references/feature-map-example/`](references/feature-map-example/), with a README index and one file per feature. Each file answers, from the user's point of view: what the feature is, how to reach it, how to drive it with the harness, and what observable end state proves it works. The four H2s are `Sub-features`, `How to get to it (user POV)`, `Driving it with <harness>`, and `Gotchas`. If the seed data lacks a precondition that a journey needs, the journey reports a failure and the reason goes in that feature's `Gotchas`. Never weaken the journey to make it pass. The map is the repo's maintained verification source; a proof that drives one convenient entry point is incomplete when the map lists others.
+Create `<repo>/.agents/skills/verify-<app>/features/README.md` plus one file per user-facing feature (aim for the top 3 to 5 from routes, commands, menus, or docs), matching the layout in [`references/feature-map-example/`](references/feature-map-example/):
+
+- Each feature file uses the four H2s: `Sub-features`, `How to get to it (user POV)`, `Driving it with <harness>`, and `Gotchas`.
+- Describe each feature from the user's point of view: what it is, how to reach it, how to drive it with the harness, and what observable end state proves it works.
+- If seed data lacks a precondition a journey needs, let the journey fail and record the reason in `Gotchas`; never weaken a journey to make it pass.
+- Treat the map as the repo's maintained verification source: a proof driving only one convenient entry point is incomplete when the map lists others.
 
 ## 4. Prove the generated skill before handing it over
 
-Run its own instructions end to end once: launch, doctor, drive ONE mapped feature (one is enough; the map exists so later runs can cover the rest), capture evidence, clean up. After cleanup, confirm the evidence still exists at the named location — a cleanup that eats the proof fails this step. Fix what fails, and run the generated cleanup after every failed iteration too, so broken attempts don't strand processes and ports. A generated skill that was never executed is a draft, not a deliverable. If you proved it in a stand-in for the real target (a container in place of a fresh VM, a local stack in place of a remote one), list every setup step the stand-in did that the target will not. Those steps stay unverified until a run on the real target covers them.
+A generated skill that was never executed is a draft, not a deliverable. Run its instructions end to end once:
+
+- Launch, run doctor, drive ONE mapped feature (one suffices; later runs cover the rest), capture evidence, and run cleanup.
+- Confirm after cleanup that the evidence still exists at the named location; a cleanup that deletes proof fails this step.
+- Fix what fails, running generated cleanup after every failed attempt too so broken runs never strand processes or ports.
+- If proved in a stand-in environment (a container instead of a fresh VM, or a local stack instead of a remote one), list every setup step the stand-in did that the real target will not; those steps remain unverified until run on the real target.
 
 ## 5. Offer the maintenance loop
 

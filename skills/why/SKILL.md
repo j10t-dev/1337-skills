@@ -9,21 +9,31 @@ Investigate the motivation and intent behind code. The companion `how` skill ans
 
 Investigators are standard-tier subagents and the synthesiser a strongest-tier subagent, selected under `working-with-subagents`. Investigators remain read-only.
 
-## Operating Posture
+## Operating posture
 
-Operate as a **careful, cautious, and precise investigator**. Be honest about what you know vs what you're inferring. Read `references/epistemics.md` for the full confidence framework and phrasing guide. The synthesiser must follow it.
+Operate as a **careful, cautious, and precise investigator**. Be honest about what you know versus what you are inferring, and avoid recency bias: the most recent commit is rarely authoritative because the current shape is often the accretion of earlier decisions. Read `references/epistemics.md` for the full confidence framework and phrasing guide; the synthesiser must follow it.
 
-## Step 1. Understand the Target and the Question
+## Step 1. Understand the target and the question
 
 The **target** is usually a chunk of code, a pattern, a feature, or a named design decision. The **question** is usually a design rationale, a tradeoff, a motivating edge case, an external constraint, dead code, or a broad history sweep.
 
-If the target is vague ("why do we do it this way?" with no clear referent), make your best guess from conversation context (open files, recent edits, cursor location, what was just discussed). State your interpretation briefly so the user can redirect if you're off, then proceed.
+If the target is vague ("why do we do it this way?" with no clear referent), make your best guess from conversation context (open files, recent edits, cursor location, what was just discussed). State your interpretation briefly so the user can redirect if you are off, then proceed.
 
-## Step 2. Establish the Code Anchor
+## Step 2. Establish the code anchor
 
-Before spawning investigators, build the seed context inline: file paths and line ranges, key symbols (functions, classes, constants), the last few commits touching the target, PR numbers from merge commits (pattern `(#1234)` in the subject line), and any linked ticket IDs. Run `jj file annotate <file>` for last-touch commits, `jj log -p -r 'files(root:"<file>")'` for file history with patches, `jj log -r 'files(root:"<file>")' -n 20` for recent commits with PR numbers visible, and `jj log -r <commit> --no-graph -T description` to extract PR numbers. For a GitHub repository with `gh` available, read relevant PR bodies and discussion with `gh pr view <number> --json title,body,author,createdAt,mergedAt,labels,closingIssuesReferences,comments,reviews`. Otherwise use the repository's existing host tools when available. This anchor goes to every investigator and to the synthesiser.
+Before spawning investigators, build the seed context inline: file paths and line ranges, key symbols (functions, classes, constants), recent commits touching the target, PR numbers from merge commits (pattern `(#1234)` in the subject line), and linked ticket IDs. Pass this anchor to every investigator and to the synthesiser.
 
-## Step 3. Investigate Relevant Sources
+```bash
+jj file annotate <file>                                    # last-touch commits
+jj log -p -r 'files(root:"<file>")'                        # file history with patches
+jj log -r 'files(root:"<file>")' -n 20                     # recent commits with PR numbers
+jj log -r <commit> --no-graph -T description               # extract PR numbers from description
+
+# GitHub repositories when gh is available (otherwise use the repo's existing host tools)
+gh pr view <number> --json title,body,author,createdAt,mergedAt,labels,closingIssuesReferences,comments,reviews
+```
+
+## Step 3. Investigate relevant sources
 
 Start with repository history, code comments, tests and project documents. Follow the project's documented locations for designs and plans, including an external docs repository when configured. Read linked PRs and issues where they bear on the question.
 
@@ -48,12 +58,8 @@ After parallel investigation, spawn one synthesiser. For an inline investigation
 
 Present the synthesiser's output to the user. You may lightly edit for clarity or add context from the conversation, but **do not rewrite the confidence language**.
 
-## Output Format
+## Output format
 
 The structure is the one in `references/synthesizer-prompt.md`: The Question, The Code in Question, What We Found, What We Can Reasonably Infer, Competing Hypotheses, What We Don't Know, Sources Consulted, Confidence Summary. Adapt as needed, but keep the confidence separation intact, and keep Sources Consulted as one line per source searched, including empty searches and relevant retrieval failures, with the reason.
 
 After Sources Consulted, if the user's `why` question is a precursor to changing this code, convert the lineage findings into a Preserve / Change / Avoid / Risk constraint set for planning the change.
-
-## Common Failure Modes to Avoid
-
-- **Recency bias**. Assuming the most recent commit is authoritative. The current shape is often the accretion of many earlier decisions. Trace back.

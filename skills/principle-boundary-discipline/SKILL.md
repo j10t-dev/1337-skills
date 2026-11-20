@@ -4,18 +4,19 @@ description: "Use when changing or reviewing parsing, validation, error handling
 user-invocable: false
 ---
 
-# Boundary Discipline
+# Boundary discipline
 
 Place validation, type narrowing, and error handling at system boundaries. Trust validated domain types inside the system. Business logic lives in pure functions; the shell is thin and mechanical.
 
-**Why:** Scattered validation is noisy, redundant, and gives a false sense of safety. Validate data once at the boundary. Keep logic out of framework wiring so it can be tested without the framework.
+**Why:** Scattered validation is noisy, redundant, and gives a false sense of safety. Validate data once at the boundary, and keep logic out of framework wiring so it can be tested without the framework.
 
-**The pattern:**
-- **At boundaries** (CLI args, config files, external APIs, network protocols): validate, return errors, handle defensively.
-- **Inside the system:** typed data, error propagation, no re-validation. Trust the types. Trust covers one-line "just in case" guards too: when the port type guarantees a fact, core branches on it. A known value keeps its type: never widen it to `unknown`, `object` or a generic record to suit a downstream implementation, except inside a private store behind a typed API, under the cast protocol in `principle-type-system-discipline`. Parameters and returns state what a function actually accepts and produces. Use the library's or domain's own type, never a local hand-written approximation of it.
-- **Across the boundary.** Expose domain concepts, not the boundary's private representation. Keep general-purpose mechanism inside and special-purpose policy at the edge. The adapter keeps its decoder private and exposes a domain-named parser over the input type callers actually hold: `unknown` for an untyped body or row, the encoded type only when a runtime step established it, such as a `string` read from a file or a value an API returned with a type the caller did not supply as a type argument. A parsed JSON body or a database row is `unknown` however it is annotated.
+## The pattern
 
-**Provenance decides validation.** Choose the handling from where the value came from:
+- **At boundaries** (CLI args, config files, external APIs, network protocols): validate, return errors, and handle defensively.
+- **Inside the system:** pass typed data, propagate errors, and skip re-validation, including one-line "just in case" guards when the port type already guarantees the fact. Never widen a known value to `unknown`, `object`, or a generic record to suit a downstream implementation, except inside a private store behind a typed API under the cast protocol in `principle-type-system-discipline`. Parameters and returns state what a function actually accepts and produces using the library's or domain's own type, never a hand-written local approximation.
+- **Across the boundary:** expose domain concepts rather than private boundary representations, keeping general mechanism inside and special-purpose policy at the edge. Keep each decoder private to its adapter and expose a domain-named parser over the input type callers actually hold (see provenance below).
+
+## Provenance decides validation
 
 | Origin | Handling |
 | --- | --- |

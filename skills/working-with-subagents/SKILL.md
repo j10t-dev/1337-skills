@@ -2,7 +2,7 @@
 name: working-with-subagents
 description: Use when delegating to a subagent, selecting a child model, composing a child assignment, or collecting delegated results
 ---
-# Working with Subagents
+# Working with subagents
 
 Delegate independent work when it saves time or adds useful coverage. Keep shared-copy implementers serial; run independent research in parallel.
 
@@ -10,8 +10,8 @@ Delegate independent work when it saves time or adds useful coverage. Keep share
    - Use the active catalogue and supported reasoning settings.
    - Set model and reasoning effort together on every dispatch; a model override alone can reset effort to that model's default.
    - If only a known inherited model is exposed, use inheritance. Astra should only use low thinking.
-   - Claude harness should use opus for planning and review, sonnet for impl.
-   - Pi and Codex should use astra for planning and review and gpt5.6 sol/luna as appropriate
+   - Claude harness should use opus for planning and review, sonnet for implementation.
+   - Pi and Codex should use astra for planning and review and gpt5.6 sol/luna as appropriate.
 2. Use smaller models for lookups and mechanical edits, standard models for implementation, debugging and review, and the strongest for design and high-risk review. Briefly state why.
 3. Allow only required tools; enforce writable paths where supported.
 4. Assign scope, writable paths, exclusions, required context and checks. For code implementation and review, supply applicable principle skill paths and the decisions they bear on. Further delegation requires controller permission. Start children with a clean context, not a copy of the controller's transcript, where the harness offers the choice.

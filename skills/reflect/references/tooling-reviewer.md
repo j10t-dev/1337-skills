@@ -16,7 +16,7 @@ Examples of the pattern:
 - User describes a flaky test the agent could have queried via an observability MCP. Routing: the debugging skill should mention the observability MCP.
 - User links a chat thread the agent could have fetched via a chat MCP. Routing: the relevant skill should mention the chat MCP.
 
-Read the active transcript at <ABSOLUTE_PATH> (or use the digest below if no path is given).
+Read the active transcript at <ABSOLUTE_PATH>.
 
 Scan for:
 - Tool invocations and command flags the agent had to discover
@@ -32,7 +32,7 @@ Route findings only to skills, tools, or MCPs this transcript used. A skill coun
 
 Two finding shapes are valid:
 - The parent invoked the skill and you found a real gap in its body. Route to the skill's relevant section.
-- The skill was visible in the catalog but did not trigger when it would have helped. Tune its description so future agents pick it up. Route as `tune description: <skill path>`.
+- The skill was visible in the catalogue but did not trigger when it would have helped. Tune its description so future agents pick it up. Route as `tune description: <skill path>`.
 
 Drop any skill that was neither invoked nor a missed-trigger candidate.
 
@@ -44,5 +44,3 @@ List each durable learning. For each:
 Skip trivial things (typos, retries) and anything already obvious from the skill the parent followed. Skip implementation details that drift: specific SHAs, current file paths, version numbers, exact byte counts. Convention generalises. Pinned details don't.
 
 Return as a numbered list. No exposition.
-
-<DIGEST IF FILE PATH UNAVAILABLE>

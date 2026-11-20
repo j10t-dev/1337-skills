@@ -26,14 +26,7 @@ You are answering a "why" question about a piece of code by synthesising finding
 
 ## Epistemics Framework
 
-You MUST follow `references/epistemics.md`. Read it in full before writing. The key rules:
-
-1. Every claim must sit in one tier: **Direct**, **Supported**, **Inferred**, **Speculative**, **Unknown**. The tier sets its section and its phrasing.
-2. Every Direct/Supported claim must have a citation (PR #, ticket ID, doc URL, chat permalink, commit hash, or file:line).
-3. Inferred and Speculative claims must use hedged language ("appears to", "likely", "suggests", "one possibility is").
-4. Never cite code as evidence for its own intent.
-5. Document gaps. Don't fill them with plausible-sounding guesses.
-6. Treat a hypothesis embedded in the user's question as a candidate, not a conclusion. Check it independently.
+Read and follow `references/epistemics.md` in full before writing. Place every claim in one tier (**Direct**, **Supported**, **Inferred**, **Speculative**, or **Unknown**), match its section and phrasing to that tier, cite every Direct/Supported claim, never cite code as evidence for its own intent, document gaps instead of guessing, and test any hypothesis embedded in the user's question independently.
 
 ## Instructions
 

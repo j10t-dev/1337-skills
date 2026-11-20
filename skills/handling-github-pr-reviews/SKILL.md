@@ -3,13 +3,13 @@ name: handling-github-pr-reviews
 description: Use when user asks to review, respond to, or resolve GitHub PR comments
 ---
 
-# Handling GitHub PR Reviews
+# Handling GitHub PR reviews
 
-Process PR review feedback: fetch → self-evaluate → iterate → fix → reply → resolve.
+Process PR review feedback: fetch -> self-evaluate -> iterate -> fix -> reply -> resolve.
 
 ## Workflow
 
-### 0. Validate PR and Local Workspace
+### 0. Validate PR and local workspace
 
 Identify the target PR and verify its head against the local workspace before making changes.
 
@@ -32,7 +32,7 @@ Confirm with the user before editing if:
 
 **Never skip this step.** Wrong-PR errors waste significant time.
 
-### 1. Fetch Comments
+### 1. Fetch comments
 
 ```bash
 # Line comments
@@ -42,7 +42,7 @@ gh api repos/{owner}/{repo}/pulls/{N}/comments --paginate > /tmp/pr_comments.jso
 gh api graphql -f query='{ repository(owner:"{owner}",name:"{repo}") { pullRequest(number:{N}) { reviewThreads(first:50) { nodes { id isResolved comments(first:1) { nodes { path body } } } } } } }' > /tmp/pr_threads.json
 ```
 
-### 2. Extract Issues
+### 2. Extract issues
 
 Use `extract-pr-issues.py` to parse comments; run it from the repository whose PR you are handling so `gh` resolves the right remote:
 
@@ -52,7 +52,7 @@ python3 <skill dir>/extract-pr-issues.py /tmp/pr_comments.json
 gh api repos/{owner}/{repo}/pulls/{N}/comments --paginate | python3 <skill dir>/extract-pr-issues.py
 ```
 
-### 3. Self-Evaluate Each Comment
+### 3. Self-evaluate each comment
 
 For each comment, before presenting to user:
 
@@ -79,7 +79,7 @@ Doesn't conflict with patterns, simple one-line fix.
 
 Make the authorised fix. Reuse applicable verification evidence; request a decision only when requirements or authority remain consequentially unclear.
 
-### 5. Reply to Thread
+### 5. Reply to thread
 
 Confirm that replying is authorised by the user's request or standing instructions. Local fixing alone does not grant authority to publish replies or resolve threads. Prepare the concrete local result before requesting any missing approval.
 
@@ -95,7 +95,7 @@ Add a brief reply explaining the action:
 gh api repos/{owner}/{repo}/pulls/{N}/comments/{comment_id}/replies -f body="..."
 ```
 
-### 6. Resolve Thread
+### 6. Resolve thread
 
 ```bash
 gh api graphql -f query='mutation { resolveReviewThread(input: {threadId: "{THREAD_ID}"}) { thread { isResolved } } }'
@@ -103,7 +103,7 @@ gh api graphql -f query='mutation { resolveReviewThread(input: {threadId: "{THRE
 
 Repeat steps 3-6 for each comment. No summary comment at the end.
 
-## Quick Reference
+## Quick reference
 
 | Task | Command |
 |------|---------|
@@ -114,12 +114,3 @@ Repeat steps 3-6 for each comment. No summary comment at the end.
 | Reply to comment | `gh api repos/{o}/{r}/pulls/{N}/comments/{id}/replies -f body="..."` |
 | Resolve thread | GraphQL `resolveReviewThread` mutation |
 | Check unresolved | GraphQL `reviewThreads` with `isResolved` |
-
-## Evaluation Criteria
-
-| Criterion | Question |
-|-----------|----------|
-| Technically correct | Is the reviewer right about the issue? |
-| Applies here | Does it actually affect this specific code? |
-| Fits patterns | Does it conflict with existing codebase conventions? |
-| Worth it | YAGNI / complexity tradeoff |
