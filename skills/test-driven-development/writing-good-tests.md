@@ -45,7 +45,9 @@ Example contract: one acceptance operation rejects expiry at or before `now`. Pa
 
 Keep independently different operations, such as invitation revocation, in separate behaviour tests rather than forcing them into an artificial shared table. If a required boundary is undocumented, clarify it before implementing the dependent behaviour; do not derive its expected result from existing code.
 
-**No change detectors.** If only intentional decisions can fail a test — a constant's value, exact message wording, private structure — it fires on redesign and sleeps through bugs. Test the behaviour that depends on the decision: not `expect(MAX_RETRIES).toBe(5)` but "a failing call is retried 5 times and the 6th attempt never happens." Skip tests that pin the state a refactor replaces; the existing suite plus the type checker is the regression net, and a refactor that removes code does not grow the suite.
+**No change detectors.** If only intentional decisions can fail a test — a constant's value, exact message wording, private structure — it fires on redesign and sleeps through bugs. Test the behaviour that depends on the decision: not `expect(MAX_RETRIES).toBe(5)` but "a failing call is retried 5 times and the 6th attempt never happens." For a failure, that behaviour is the error type or tag callers branch on and the fields they read; the message text is a decision. Skip tests that pin the state a refactor replaces; the existing suite plus the type checker is the regression net, and a refactor that removes code does not grow the suite.
+
+**Pair every absence with a presence.** An assertion that something never happens, such as no write, no retry or no email, also passes when the code path is dead or the setup is wrong. Give it a sibling case where the same effect does happen, ideally a row in the same parameterised table. The expiry table above has this shape: two rows expect no writes and the third expects them.
 
 **Behaviour, not text.** Asserting that a script, skill, or config contains an exact line proves only that the source is the source. Run scripts against controlled inputs and assert outputs, side effects, or exit codes. Documents that instruct agents are tested by the consuming agent's behaviour (`writing-for-agents`); prose for humans earns no test at all.
 
@@ -258,7 +260,7 @@ BEFORE finishing a test file:
 
 The TDD cycle — failing test, minimal implementation, refactor — is what "complete" means. Ship the tests the behaviour needs and only those: trivial code and human prose earn none, and a test written to satisfy process costs maintenance forever.
 
-## The Mutation Check
+## The Mutation and Refactor Checks
 
 Before finishing, mentally mutate the production code; at least one test should fail for each realistic mutation:
 
@@ -269,6 +271,8 @@ Before finishing, mentally mutate the production code; at least one test should 
 - Missing validation for zero, empty, nil, unauthorised, or malformed input
 
 A mutation nothing catches marks the behaviour as unprotected — or the test as tautological.
+
+Then apply the reverse edit: change the internals while every observable result stays the same. Rename or inline a private helper, reorder independent internal calls, or reshape intermediate data. Every test should still pass. A test that fails is pinned to the implementation: rewrite it to drive the public interface and assert what callers observe, or delete it. What an external service receives is observable; a call to an internal helper is not.
 
 ## Quick Reference
 
@@ -288,7 +292,7 @@ A mutation nothing catches marks the behaviour as unprotected — or the test as
 | Share setup across tests | Builder with defaults in a fixtures file (`*.fixtures.ts`); scenario data stays in the test or its parameterised table, expected values literal or from an independent oracle |
 | Stand in for a service | One in-memory fake of the whole service, provided as a Layer from the fixtures file, or from a `test-support/` module named for it when shared; `mock` wraps its method only where calls are the contract |
 | Assert on a result value | Compare the whole value; failures through `Effect.flip` and `toJSON()`; never narrow first |
-| Finish a test file | Run the mutation check |
+| Finish a test file | Run the mutation and refactor checks |
 
 ## Warning Signs
 
@@ -303,3 +307,5 @@ A mutation nothing catches marks the behaviour as unprotected — or the test as
 - A method is called only from test files
 - Mock setup is more than half the test, or you can't explain why the mock is needed
 - Mocking "just to be safe"
+- An assertion that something never happens has no sibling case where it does
+- A behaviour-preserving refactor of the internals would fail the test
