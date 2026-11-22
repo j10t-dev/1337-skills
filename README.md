@@ -145,7 +145,7 @@ Deliberate deltas from obra/superpowers. Anything not listed here that differs f
   - The `SKILL.md` prose is in UK English, and identifiers keep upstream's spelling.
   - `scripts/statechart` runs `tla2tools` through `sh`, and `SKILL.md` invokes `statechart` and `render` through `sh`, so neither depends on executable bits.
 
-  Upstream's scripts are not type-checked here. At the pinned commit, `tsc` reports four errors in upstream code: `run.ts:455` and `:471`, `test/cli.test.ts:430` and `:453`.
+  Upstream's scripts are not type-checked here.
 
 - **Applicable verification evidence.** Test and review evidence carries across messages, agents and completion handoffs while its relevant code, configuration and environment remain unchanged. Required project checks still apply; broaden or repeat only for changes, failures or concrete unresolved concerns. This follows the [OpenAI model guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra) on unnecessary pauses, conflicting instructions and proportionate verification. Detailed workflows and review gates remain explicit.
 
