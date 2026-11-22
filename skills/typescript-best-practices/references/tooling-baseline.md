@@ -82,9 +82,9 @@ Type check with `bun check`, which reports the same errors as `tsc --noEmit`; pa
 
 Run `knip`, with an empty report as a required check.
 
-## CI
+## No CI by default
 
-Pin tool versions, including Bun in `oven-sh/setup-bun`. A workflow runs `typecheck`, `lint`, `format:check` and tests.
+The required checks run locally through the `typecheck`, `lint`, `format:check` and test scripts. Do not add CI workflows unless the user asks for them.
 
 ## Recipe
 

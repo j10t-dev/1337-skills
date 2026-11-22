@@ -54,6 +54,6 @@ Before writing Effect code, read `node_modules/effect/AGENTS.md` completely and 
 - **Collections.** Use array methods (`filter`, `map`, `find`, `some`, `reduce`) to build, filter, project, search, and aggregate: `filter` then `map`, using `flatMap` only when one input yields several outputs; no lazy `values().filter().map().toArray()` chains. Use explicit loops for awaited I/O, transactions, early-exit parsing, pagination, stateful grouping, and linked traversal. Eager passes are fine at ordinary sizes. When `find` replaces a loop, the first match still decides; lookups that may miss return `Option` (`Array.findFirst`).
 - **Branch choice.** Use `switch` for multi-state unions (slightly preferred for other two-state unions too), and `if` for `Option` and tagged-outcome guards.
 
-When creating or changing lint, format, compiler, or CI settings, read `references/tooling-baseline.md`.
+When creating or changing lint, format or compiler settings, read `references/tooling-baseline.md`.
 
 Worked code examples for these rules live in `references/patterns.md`.
