@@ -3,9 +3,9 @@ name: subagent-driven-development
 description: Use when executing implementation plans with independent tasks in the current session
 ---
 
-@../working-with-subagents/SKILL.md
-
 # Subagent-driven development
+
+Follow `working-with-subagents` for all model selection, tool bounds and delegation mechanics.
 
 Dispatch a fresh implementer and task reviewer for each task, then a final whole-branch reviewer after implementation.
 

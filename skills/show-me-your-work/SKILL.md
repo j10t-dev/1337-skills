@@ -93,11 +93,11 @@ Whenever `finishing-development` runs for the work, its Step 3 owns this audit a
 
 ## Cross-model review of the trail
 
-Before handing back, have a strongest-tier subagent of a different model family review the trail through an external-reviewer adapter where the harness provides one, otherwise under `working-with-subagents`. A different family means a different provider from the model that did the work; self-review is not a substitute. The subagent reads the trail and transcript and flags what the user should notice, without redoing the work.
+Before handing back, dispatch a strongest-tier subagent from a different model family under `working-with-subagents` to review the trail. A different family means a different model provider from the model that did the work; self-review is not a substitute. The subagent reads the trail and transcript and flags what the user should notice, without redoing the work.
 
 Pass [references/trail-reviewer-prompt.md](references/trail-reviewer-prompt.md), the log, its path, the transcript path, and the run id; the reviewer checks only rows matching that run id.
 
-- **Provider check.** Start the `Attention` section with `reviewed by <provider>/<model>` (printed by the adapter, or written from your dispatch). Compare the reviewer's provider with the running harness's reported provider:
+- **Provider check.** Start the `Attention` section with `reviewed by <provider>/<model>` from the dispatched reviewer. Compare the reviewer's provider with the running model's provider:
 
   | Provider match | `reviewed by` suffix | `stop` row `result` |
   |---|---|---|

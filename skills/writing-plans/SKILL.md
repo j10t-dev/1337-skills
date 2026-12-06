@@ -9,7 +9,7 @@ description: Use when design is complete and you need detailed implementation ta
 
 Write implementation plans for an engineer with no session history. Specify the simplest implementation that satisfies the approved design using whichever form is clearest and most compact: code, precise instructions, or references to inspected existing code. Settle implementation choices during planning. Supply exact files, interfaces, concrete tests, and verification for each reviewable task. DRY, YAGNI, TDD.
 
-@../shared/docs-root.md
+Read `../shared/docs-root.md` for document locations and naming before writing the plan.
 
 **Before writing:**
 - Read the design file to understand architecture and design decisions.

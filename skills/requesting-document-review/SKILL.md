@@ -39,11 +39,11 @@ Dispatch mechanics (role, model, and result inspection) follow `working-with-sub
 
 5. **Report:** rounds run, fixes applied (with a diff summary), minor calls settled without the user (one line each), findings rejected and why, and final reviewer status. If issues remain at the cap, say so plainly; never report a false "done".
 
-## Substituting an external reviewer
+## Cross-model document review
 
-When the user explicitly asks for a cross-harness check and this harness provides an external-reviewer adapter skill, load that skill and use it as the reviewer for every round. Only the dispatch mechanism changes; triage, bounds, convergence, and reporting stay identical.
+When the user explicitly asks for a cross-model check, dispatch the reviewer on a strongest-tier model from a different model family under `working-with-subagents` (or invoke `council` when the user wants feedback from multiple model families synthesised together). Only the dispatch target changes; triage, bounds, convergence, and reporting stay identical.
 
-Never substitute an external reviewer on your own initiative; the automatic path is always a native subagent.
+Never substitute an external model family on your own initiative; the automatic path is always a native subagent.
 
 ## Common mistakes
 

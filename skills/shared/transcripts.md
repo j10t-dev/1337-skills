@@ -11,14 +11,12 @@ A skill reads the section for the harness it is running in; no canonical skill n
 - Session id: basename without `.jsonl`.
 - Id to path: `<root>/<project directory>/<id>.jsonl`.
 
-## pi
+## Antigravity
 
-- Root: `~/.pi/agent/sessions`.
-- Project directory: `--`, the working directory's path components joined with single `-`, then `--`. Keep dots. `/home/haxkie/dev/index-sync` becomes `--home-haxkie-dev-index-sync--`; `/home/haxkie` becomes `--home-haxkie--`; `/home/haxkie/.agents/1337-skills` becomes `--home-haxkie-.agents-1337-skills--`.
-- Candidates: top-level `<timestamp>_<id>.jsonl` only. Exclude subdirectories such as `slavish/<id>/`. The first line is a `session` record whose `cwd` identifies the working directory.
-- Opening prompt: the first `message` event whose message role is `user`.
-- Session id: the `<id>` after the timestamp's underscore.
-- Id to path: `<root>/<project directory>/*_<id>.jsonl`.
+- Root: `$ANTIGRAVITY_APP_DATA_DIR/brain/<conversation-id>/.system_generated/logs/`.
+- Candidates: `transcript.jsonl` (compact) and `transcript_full.jsonl` inside the active conversation directory (`$ANTIGRAVITY_CONVERSATION_ID` when exposed).
+- Session id: the conversation UUID directory name.
+- Id to path: `$ANTIGRAVITY_APP_DATA_DIR/brain/<id>/.system_generated/logs/transcript.jsonl`.
 
 ## Codex
 
