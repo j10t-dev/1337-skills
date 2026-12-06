@@ -41,16 +41,7 @@ Stop affected delivery unless the user explicitly accepts the stated limitation.
 
 Complete the [verification maintenance gate](../shared/verification-maintenance.md) before dispatching the final reviewer, including when execution enters directly at this step. Pass its result and maintenance edits with the review.
 
-Select the most capable available model explicitly for the whole-feature review, with its reasoning effort, under `working-with-subagents`. Reuse a completed review of unchanged code; otherwise review the whole feature from its run base, including uncommitted fixes. For other work, perform required review or ask about optional review:
-
-```
-Question: "Tests pass. Want code review before finishing?"
-Options:
-  - "Yes, review changes" -> Dispatch code-reviewer
-  - "No, skip review" -> Proceed to Step 3
-```
-
-**When review is required or requested:**
+Select the most capable available model explicitly for the whole-feature review, with its reasoning effort, under `working-with-subagents`. Reuse a completed review of unchanged code; otherwise review the whole feature from its run base, including uncommitted fixes. Independent review is mandatory before delivery unless the user explicitly waives it.
 
 Dispatch code-reviewer with an explicit jj boundary:
 ```

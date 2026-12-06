@@ -7,11 +7,9 @@ description: Use when starting any conversation
 
 If dispatched as a task-scoped subagent, follow the assignment and its named skills without restarting global skill routing.
 
-Before responding or acting, invoke skills requested by the user, matching the current action, or required by the active workflow. This includes conversational prose guidance such as `unslop`. Reuse current guidance already loaded. Reading a skill as review material does not activate its workflow; set aside a skill that proves inapplicable.
+Before responding or acting, invoke skills requested by the user, matching the current action, or required by the active workflow. If a skill's body is already in this session's visible context, reuse it without re-reading; re-read only if earlier tool outputs were dropped or summarised. Reading a skill as review material does not activate its workflow; set aside a skill that proves inapplicable.
 
 Use process skills before implementation skills. Invoke `brainstorming` before entering plan mode if brainstorming has not already occurred. Follow skills without announcing invocation. Track applicable checklists in the harness, or briefly in chat if no tracker exists, unless the active skill specifies a durable progress file.
-
-Route "how does X work" and placement questions to `how`, "why is it like this" to `why`, and "teach me" or "help me understand" to `teach`.
 
 ## Code principles
 

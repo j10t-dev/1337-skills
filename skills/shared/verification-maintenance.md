@@ -16,7 +16,7 @@ The agent returns each selected project skill and journey or property, the chang
 
 ## Maintain the affected scope
 
-For each affected application skill, invoke `maintain-verification-skill` with its absolute path, the selected journeys, new or removed behaviour, the change boundary and reusable evidence. For affected formal coverage, invoke `maintain-formal-verification-skill` with its absolute path and selected properties and covered code. These are scoped completion passes; an explicit full audit retains the maintainer's complete coverage pass.
+For each affected application skill, invoke `maintain-verification-skill` with its absolute path, the selected journeys, new or removed behaviour, the change boundary and reusable evidence. For affected formal coverage, read `../maintain-formal-verification-skill/SKILL.md` and run it with the target skill's absolute path, selected properties and covered code. These are scoped completion passes; an explicit full audit retains the maintainer's complete coverage pass.
 
 The controller owns maintenance and live driving. Reuse assessment/source-reader findings when they supply the evidence the maintainer requires. Add missing journeys to an existing map when source establishes the intended behaviour. For a selected formal check, inspect every change to its covered code since its sync commit, including working-copy edits. Changes to shared launch code, harnesses or assumptions can affect several journeys or properties; expand the scope when the evidence requires it.
 

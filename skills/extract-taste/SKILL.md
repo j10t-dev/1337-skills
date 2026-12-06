@@ -1,6 +1,7 @@
 ---
 name: extract-taste
-description: 'Turn any visual reference (a website, image, video or app) into a canvas of its taste in real code: palette, fonts, type scale, signature moment and key elements, for an agent to build from. Use when asked to extract, capture or study a style, to build "in the style of" something, or when building with a canvas already in taste/.'
+description: Extract a visual reference (website, image, video or app) into a live HTML/CSS taste canvas for agents to build from.
+disable-model-invocation: true
 ---
 
 # Extract taste
@@ -18,7 +19,7 @@ taste/<source-slug>/canvas.js    copied from canvas/, never edited
 `taste/` at the repo root unless the user names a folder. A canvas that exists for the source is
 updated in place: keep its ids, names and positions.
 
-`M` = `node <this folder>/measure.mjs`: Node 18+ and any Chromium (Chrome, Edge, Brave, Chromium,
+`M` = `node <skill dir>/measure.mjs`: Node 18+ and any Chromium (Chrome, Edge, Brave, Chromium,
 or `CHROME_PATH`). **Without them, still do the job** (see "Without Chrome") and say which values
 were read by eye.
 

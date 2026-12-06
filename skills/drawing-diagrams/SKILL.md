@@ -1,6 +1,7 @@
 ---
 name: drawing-diagrams
-description: Use when a diagram would show structure, flow, states, sequence or relationships more clearly than prose, or when the user asks for a diagram, chart or visual. Writes Mermaid and renders it to a themed SVG with Pele.
+description: Render Mermaid diagrams to dark blueprint SVGs using Pele.
+disable-model-invocation: true
 ---
 
 # Drawing diagrams
