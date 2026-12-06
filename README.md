@@ -72,6 +72,7 @@ The pstack additions keep their upstream names. In Claude Code, use the `/1337-s
 - `brainstorming`
 - `grill-me`
 - `grill-with-docs`
+- `deeper-task` (user-invoked: `/deeper-task [task]`)
 - `grilling`
 - `domain-modeling`
 - `writing-plans`
