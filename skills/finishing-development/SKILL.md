@@ -41,14 +41,12 @@ Stop affected delivery unless the user explicitly accepts the stated limitation.
 
 Complete the [verification maintenance gate](../shared/verification-maintenance.md) before dispatching the final reviewer, including when execution enters directly at this step. Pass its result and maintenance edits with the review.
 
-Select the most capable available model explicitly for the whole-feature review, with its reasoning effort, under `working-with-subagents`. Reuse a completed review of unchanged code; otherwise review the whole feature from its run base, including uncommitted fixes. Independent review is mandatory before delivery unless the user explicitly waives it.
+Reuse a completed review of unchanged code; otherwise fan out the whole-feature review from its run base (including uncommitted fixes) through `council` (all three default providers, read-only, fresh context, in parallel) and synthesise the findings into one round verdict. Use a single strongest-tier reviewer under `working-with-subagents` only if the user explicitly asks for one or accepts proceeding when fewer providers are available. Independent review is mandatory before delivery unless the user explicitly waives it.
 
-Dispatch code-reviewer with an explicit jj boundary:
+Dispatch `council` with the `requesting-code-review/code-reviewer.md` template and an explicit jj boundary:
 ```
-Subagent/delegation tool (code-reviewer):
-  description: "Review completion boundary"
-  model: [most capable available model, selected under working-with-subagents]
-  reasoning effort: [set together with the model]
+Council review (code-reviewer template):
+  roster: default council providers (high reasoning effort)
   prompt: |
     Use the template at requesting-code-review/code-reviewer.md.
 

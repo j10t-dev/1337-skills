@@ -34,7 +34,7 @@ ts	run	scope	phase	decision	why	evidence	result
 
 ## Logging a row
 
-Write each entry the way you'd tell a teammate what you did. Plain words, concrete actions, no AI speak or abstract jargon (the **unslop** skill applies to log text too).
+Write each entry the way you'd tell a teammate what you did. Plain words, concrete actions, no AI speak or abstract jargon.
 
 Use the helper `bash <skill dir>/scripts/log.sh <absolute logfile> <run> <scope> <phase> <decision> <why> <evidence> <result>` from any directory; paths are absolute. It requires `bash` and `flock`, and serialises initialisation and appends through a lock on the log file. It stamps `ts`, writes the header on first use, strips stray tabs/newlines, and prefixes any cell starting with `=`, `+`, `-`, or `@` with a single quote. A bare `printf` appending a row works too, but mind those same bytes if cells come from generated or user-supplied text.
 
@@ -105,7 +105,7 @@ Pass [references/trail-reviewer-prompt.md](references/trail-reviewer-prompt.md),
   | Same provider | `(same family)` | `unreviewed: no cross-family reviewer` |
   | Either side unknown | `(provider unknown)` | `unreviewed: reviewer provider unknown` |
 
-- **Success and fallback.** A review succeeds when the command exits zero and the body after `reviewed by` starts with `Attention`. Otherwise retry once, then record the failure in the block (`unreviewed: review failed twice`). If no suitable reviewer exists, write `reviewed by none` with the reason. If no transcript was found, skip both audit and review and write `reviewed by none` with `no transcript found`.
+- **Success and fallback.** A review succeeds when the delegate completes and its response starts with `Attention`; the controller prepends the `reviewed by <provider>/<model>` line from dispatch metadata. Otherwise retry once, then record the failure in the block (`unreviewed: review failed twice`). If no suitable reviewer exists, write `reviewed by none` with the reason. If no transcript was found, skip both audit and review and write `reviewed by none` with `no transcript found`.
 - **Hand-back format.** End the delivery report (under `finishing-development`) or final reply (without it) with `Attention`, leading with the `reviewed by ...` line followed by bullets pointing at `row <line>` or a transcript moment (`No flags` is valid). Intermediate replies carry no `Attention` section.
 
 ## Reviewing the trail

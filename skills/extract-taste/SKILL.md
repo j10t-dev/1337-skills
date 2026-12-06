@@ -13,7 +13,7 @@ a video, an app, a PDF, a photo of an object, code you have.
 
 ```
 taste/<source-slug>/index.html   values (:root) + rules (header) + one <template> per piece
-taste/<source-slug>/canvas.js    copied from canvas/, never edited
+taste/<source-slug>/canvas.js    copied from <skill dir>/canvas/, never edited
 ```
 
 `taste/` at the repo root unless the user names a folder. A canvas that exists for the source is
@@ -124,7 +124,7 @@ element sits on the dark ground the way the source sets it.
 
 ## 4. Build
 
-Copy `canvas/` into the output folder; replace the example templates; fill the values, the
+Copy `<skill dir>/canvas/` into the output folder; replace the example templates; fill the values, the
 header and `<title>`.
 
 ```html

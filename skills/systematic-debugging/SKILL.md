@@ -7,7 +7,7 @@ description: Use when encountering any bug, test failure, or unexpected behaviou
 
 Investigate root cause before proposing fixes, including under time pressure and for apparently simple bugs, performance, build or integration failures. Complete the four phases in order within the assigned scope and tool permissions.
 
-Investigation is not repair authority. Compare failures with the recorded baseline, changed code and environment. Report commands, actual output and attribution evidence to the controller; never dismiss a failure as pre-existing or call a passing rerun a diagnosis. Fix introduced regressions within scope. Repairs beyond approved scope need user agreement before dispatch. Continue only independent authorised work while blocked. Standalone execution carries controller responsibility.
+Investigation is not repair authority beyond your assigned paths. Follow `../shared/verification.md`: compare failures with the recorded baseline, changed code and environment, and report commands, actual output and attribution evidence to the controller; never dismiss a failure as pre-existing or call a passing rerun a diagnosis. Failing project tests must be fixed regardless of cause unless blocked by an external dependency, missing environment or destructive scope (stop and report those); escalate out-of-path test repairs to the controller for assignment, and require user agreement before unrelated refactoring or feature expansion. Continue only independent authorised work while blocked. Standalone execution carries controller responsibility.
 
 ## 1. Root-cause investigation
 

@@ -1,38 +1,43 @@
 ---
 name: council
-description: Use when the user says 'council', asks for a council review, or wants feedback from multiple models or providers on an idea, design, plan or diff.
+description: Use when the user asks for a council review, asks what multiple models or providers think, or a review workflow dispatches a multi-provider review.
 ---
 
 # Council
 
-Before an audit, address outstanding PR comments, fix known issues, and run relevant checks. Give council the updated implementation; do not defer known fixes until reviews return. If the user wants to discard the implementation and explore new ideas, skip fixes to code being replaced.
+Fan out a review or feedback request to three providers in parallel, verify what comes back against the real files, and synthesise one report.
 
-Bring in three delegates to help with the user's request, usually for review or feedback. Use one strong model from each of three different providers, at high reasoning effort. If the user's instructions name council members, use those. Otherwise default to **Claude Fable 5.2**, **GPT 6.2 Astra**, and **Gemini 4 Neon**.
+## Roster and dispatch
 
-Resolve the models from the active catalogue and start one delegate per model in parallel using the harness's delegation tools. If you cannot reach three providers, or a named member is unavailable, report it instead of substituting.
+1. Default roster: **Claude Fable 5.2**, **GPT 6.2 Astra**, and **Gemini 4 Neon**, each at high reasoning effort. If the user names different members, use those.
+2. Resolve the models from the active catalogue and dispatch one fresh, read-only subagent per model in parallel, giving every delegate the same scope and prompt. If fewer than the requested providers are exposed, or a named member is unavailable, report that instead of silently dropping or substituting.
+3. Verify each result against the actual files as it returns. Never edit files while another delegate is still reading the same checkout. If the user marks a delegate as non-blocking, treat a late result as feedback without holding synthesis or recording its score.
 
-Give each delegate the request and relevant context. For review or feedback, keep their work read-only. Collect their responses and summarise the useful findings, disagreements, and recommended next steps.
+## Synthesis
 
-Do not wait idle. When a result arrives, check its findings against the code at once and decide what to fix while the other delegates run. Do not edit files while a delegate still reviews the same checkout. If the user's instructions mark a delegate as non-blocking, do not wait for it; treat a late result as feedback and do not record its score.
+Once all blocking delegates finish, combine their responses into one structured synthesis:
 
-For a code review, ask each delegate for a score out of 10. Tell code-review delegates not to deduct points for missing permanent tests on narrow fixes, UI polish, or exotic edges when the author provides verification proof, and to flag low-value or redundant new tests in the diff. Count each full review pass as one round. A fresh review after fixes starts a new round.
+- **Consensus findings:** issues flagged by multiple delegates and verified against the files.
+- **Verified solo catches:** real defects caught by one delegate.
+- **Disagreements and rejected nits:** where delegates conflict or push scope creep. Fight scope creep; never invent work or chase a score once real defects are settled.
 
-If the work ends in a pull request, put the results in the PR description. Put this section before the model and harness line at the end:
+For standalone or ad-hoc code and document reviews, ask each delegate for a score out of 10 and include a scorecard table (`no score` if omitted; never invent one):
 
 ```markdown
 ## Council review
 
-Rounds: 2
+Rounds: 1
 
-| Delegate | Round 1 | Round 2 |
-| --- | --- | --- |
-| Claude Fable 5.2 | 7/10 | 9/10 |
-| GPT 6.2 Astra | 8/10 | 10/10 |
-| Gemini 4 Neon | 7/10 | 9/10 |
+| Delegate | Round 1 |
+| --- | --- |
+| Claude Fable 5.2 | 8/10 |
+| GPT 6.2 Astra | 8/10 |
+| Gemini 4 Neon | 7/10 |
 ```
 
-If a delegate gives no score, write `no score`. Do not invent one. If the PR is open, edit the description. Do not post a comment for this. If there is no PR, put the same results in the final reply only.
+Only add or update a `## Council review` section in a PR description when the user explicitly asks to create or update the PR; never mutate a PR unasked, and never post a PR comment for the scorecard.
 
-If you agree with their recommendations, make the changes and request a fresh review after. Continue this process until all delegates are satisfied with the outcome.
+## Authority and calling workflows
 
-Do not let repeated reviews result in scope creep. It is your job to fight to keep scope limited. Never add tests or extract helpers solely to satisfy optional nits or chase a higher score once real bugs are fixed.
+- **Standalone invocation** (the user asks what the council or usual gang thinks): report the synthesis and stop. Do not edit files, start another round, or touch VCS/PR state unless the user asks.
+- **Workflow invocation** (`requesting-document-review`, `requesting-code-review`, `finishing-development`): pass the calling workflow's prompt template and boundary unchanged to every delegate, then return the synthesised findings to that workflow. The calling workflow owns triage (`receiving-code-review`), fix rounds, round caps, convergence, rulings, and VCS/PR rules.
