@@ -3,11 +3,11 @@ name: subagent-driven-development
 description: Use when executing implementation plans with independent tasks in the current session
 ---
 
-@../working-with-subagents/SKILL.md
-
 # Subagent-driven development
 
-Dispatch a fresh implementer and task reviewer for each task, then a final whole-branch reviewer after implementation.
+Follow `working-with-subagents` for all model selection, tool bounds and delegation mechanics.
+
+Dispatch a fresh implementer and task reviewer for each task, then a final whole-branch council review through `finishing-development` after implementation.
 
 The approved design is the source of truth. Follow the plan; ask before adding behaviour or architecture. Execute authorised tasks without routine continuation prompts.
 
@@ -15,7 +15,7 @@ Rule on conflicts, ambiguities and reviewer findings that the approved design se
 
 ## Dispatch
 
-Every implementer, fixer, and task-reviewer dispatch explicitly supplies a model and reasoning effort selected under `working-with-subagents`. Every final-review dispatch does the same. Use known inheritance when no explicit model is exposed. The final whole-branch reviewer handles architecture and high-risk judgement, so use the most capable available model.
+Every implementer, fixer, and task-reviewer dispatch explicitly supplies a model and reasoning effort selected under `working-with-subagents`. Use known inheritance when no explicit model is exposed. Final whole-branch review routes through `finishing-development` (`council`).
 
 Keep implementation serial in a shared working copy. Independent read-only work may run concurrently. Only the controller performs VCS operations.
 

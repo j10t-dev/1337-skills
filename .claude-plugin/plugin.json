@@ -1,6 +1,6 @@
 {
   "name": "1337-skills",
-  "description": "Harness-neutral skills library with Claude Code adapter: TDD, debugging, collaboration patterns, and proven techniques",
+  "description": "Harness-neutral skills library: TDD, debugging, collaboration patterns, multi-model review, and proven techniques",
   "version": "2.0.0",
   "author": {
     "name": "j10t-dev"

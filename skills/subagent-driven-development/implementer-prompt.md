@@ -51,7 +51,7 @@ Subagent/delegation tool (general-purpose):
     **Rules while working:**
     - **No VCS commands (jj or git).** Version control belongs to the controller; your edits are picked up from the working tree. Ignore any `**Commit:**` line in the brief.
     - **Scope and tools:** write only assigned paths. Further delegation requires controller permission.
-    - **Failures:** investigate against supplied baseline evidence, changed code, and environment. Report the command, actual output, and evidence to the controller; never dismiss a failure as pre-existing or call a rerun a diagnosis. Fix introduced regressions within scope; broader repairs require controller escalation and user agreement. Continue only independent authorised work while blocked.
+    - **Failures:** investigate against supplied baseline evidence, changed code, and environment. Report the command, actual output, and evidence to the controller; never dismiss a failure as pre-existing or call a rerun a diagnosis. Fix failing tests within your assigned paths regardless of cause; report failures outside your assigned paths to the controller for repair assignment under `../shared/verification.md` (stopping on external dependencies, missing environments or destructive scope). Unrelated refactoring or feature expansion requires user agreement. Continue only independent authorised work while blocked.
 
     ## Code Organisation
 

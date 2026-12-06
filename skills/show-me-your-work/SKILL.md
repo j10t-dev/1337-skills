@@ -34,7 +34,7 @@ ts	run	scope	phase	decision	why	evidence	result
 
 ## Logging a row
 
-Write each entry the way you'd tell a teammate what you did. Plain words, concrete actions, no AI speak or abstract jargon (the **unslop** skill applies to log text too).
+Write each entry the way you'd tell a teammate what you did. Plain words, concrete actions, no AI speak or abstract jargon.
 
 Use the helper `bash <skill dir>/scripts/log.sh <absolute logfile> <run> <scope> <phase> <decision> <why> <evidence> <result>` from any directory; paths are absolute. It requires `bash` and `flock`, and serialises initialisation and appends through a lock on the log file. It stamps `ts`, writes the header on first use, strips stray tabs/newlines, and prefixes any cell starting with `=`, `+`, `-`, or `@` with a single quote. A bare `printf` appending a row works too, but mind those same bytes if cells come from generated or user-supplied text.
 
@@ -93,11 +93,11 @@ Whenever `finishing-development` runs for the work, its Step 3 owns this audit a
 
 ## Cross-model review of the trail
 
-Before handing back, have a strongest-tier subagent of a different model family review the trail through an external-reviewer adapter where the harness provides one, otherwise under `working-with-subagents`. A different family means a different provider from the model that did the work; self-review is not a substitute. The subagent reads the trail and transcript and flags what the user should notice, without redoing the work.
+Before handing back, dispatch a strongest-tier subagent from a different model family under `working-with-subagents` to review the trail. A different family means a different model provider from the model that did the work; self-review is not a substitute. The subagent reads the trail and transcript and flags what the user should notice, without redoing the work.
 
 Pass [references/trail-reviewer-prompt.md](references/trail-reviewer-prompt.md), the log, its path, the transcript path, and the run id; the reviewer checks only rows matching that run id.
 
-- **Provider check.** Start the `Attention` section with `reviewed by <provider>/<model>` (printed by the adapter, or written from your dispatch). Compare the reviewer's provider with the running harness's reported provider:
+- **Provider check.** Start the `Attention` section with `reviewed by <provider>/<model>` from the dispatched reviewer. Compare the reviewer's provider with the running model's provider:
 
   | Provider match | `reviewed by` suffix | `stop` row `result` |
   |---|---|---|
@@ -105,7 +105,7 @@ Pass [references/trail-reviewer-prompt.md](references/trail-reviewer-prompt.md),
   | Same provider | `(same family)` | `unreviewed: no cross-family reviewer` |
   | Either side unknown | `(provider unknown)` | `unreviewed: reviewer provider unknown` |
 
-- **Success and fallback.** A review succeeds when the command exits zero and the body after `reviewed by` starts with `Attention`. Otherwise retry once, then record the failure in the block (`unreviewed: review failed twice`). If no suitable reviewer exists, write `reviewed by none` with the reason. If no transcript was found, skip both audit and review and write `reviewed by none` with `no transcript found`.
+- **Success and fallback.** A review succeeds when the delegate completes and its response starts with `Attention`; the controller prepends the `reviewed by <provider>/<model>` line from dispatch metadata. Otherwise retry once, then record the failure in the block (`unreviewed: review failed twice`). If no suitable reviewer exists, write `reviewed by none` with the reason. If no transcript was found, skip both audit and review and write `reviewed by none` with `no transcript found`.
 - **Hand-back format.** End the delivery report (under `finishing-development`) or final reply (without it) with `Attention`, leading with the `reviewed by ...` line followed by bullets pointing at `row <line>` or a transcript moment (`No flags` is valid). Intermediate replies carry no `Attention` section.
 
 ## Reviewing the trail

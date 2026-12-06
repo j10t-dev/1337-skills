@@ -50,7 +50,7 @@ Verification is the execution gate. Do not commission plan, task, repair or fina
 
 ## Failures and blockers
 
-Investigate verification failures against the baseline, changed code and environment. Fix introduced regressions within scope. Report commands, actual output and attribution evidence; do not dismiss failures as pre-existing or treat a passing rerun as a diagnosis. Escalate repairs beyond approved scope to the controller, or the user when standalone. Continue only independent authorised work while blocked.
+Investigate verification failures against the baseline, changed code and environment, following `../shared/verification.md`. Report commands, actual output and attribution evidence; never dismiss failures as pre-existing or treat a passing rerun as a diagnosis. Failing project tests must be fixed regardless of cause unless blocked by an external dependency, missing environment or destructive scope (stop and report those); escalate unrelated refactoring or feature expansion to the controller, or the user when standalone. Continue only independent authorised work while blocked.
 
 Preserve the task's edits when fixing an agreed blocker, verify both scopes, and update the unaccepted plan entry if the repair changes its instructions or commit subject.
 

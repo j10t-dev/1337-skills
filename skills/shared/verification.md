@@ -24,7 +24,7 @@ Before final review and delivery, follow [verification-maintenance.md](verificat
 
 ## Failures and unavailable checks
 
-Investigate failed or unavailable baseline checks. Continue only authorised work whose implementation and verification do not depend on the unresolved check. Record the limitation and its consequences before design approval; do not present a dependent design or task as verified. Fix introduced regressions within scope. Ask before broader repairs. Unresolved verification limitations still require explicit user acceptance before delivery.
+Investigate failed or unavailable baseline checks. Failing tests in the project suite must be fixed before claiming work ready, regardless of whether the current change caused them; stop and report only when a failure is genuinely blocked by an external dependency, missing environment or destructive scope. Continue only authorised work whose implementation and verification do not depend on an unresolved blocker. Record any accepted limitation and its consequences before design approval; do not present a dependent design or task as verified. Keep repairs focused on the demonstrated defect and failing checks; ask before unrelated refactoring or feature expansion. Unresolved verification limitations still require explicit user acceptance before delivery.
 
 Investigate subsequent failures against the baseline, changed code and environment. A pre-existing claim needs evidence; a passing rerun alone does not explain an intermittent failure. Scoped agents report the command, actual output and attribution evidence to the controller. Resolve failures before delivery unless the user explicitly accepts a stated limitation.
 
