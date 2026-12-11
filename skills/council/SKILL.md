@@ -9,7 +9,7 @@ Fan out a review or feedback request to three providers in parallel, verify what
 
 ## Roster and dispatch
 
-1. Default roster: **Claude Fable 5.2**, **GPT 6.2 Astra**, and **Gemini 4 Neon**, each at high reasoning effort. If the user names different members, use those.
+1. Default roster: **Claude Fable 5.2**, **GPT 6.3 Astra**, and **Gemini 4 Neon**, each at high reasoning effort. If the user names different members, use those.
 2. Resolve the models from the active catalogue and dispatch one fresh, read-only subagent per model in parallel, giving every delegate the same scope and prompt. If fewer than the requested providers are exposed, or a named member is unavailable, report that instead of silently dropping or substituting.
 3. Verify each result against the actual files as it returns. Never edit files while another delegate is still reading the same checkout. If the user marks a delegate as non-blocking, treat a late result as feedback without holding synthesis or recording its score.
 
@@ -31,7 +31,7 @@ Rounds: 1
 | Delegate | Round 1 |
 | --- | --- |
 | Claude Fable 5.2 | 8/10 |
-| GPT 6.2 Astra | 8/10 |
+| GPT 6.3 Astra | 8/10 |
 | Gemini 4 Neon | 7/10 |
 ```
 
