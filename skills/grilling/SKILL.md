@@ -28,6 +28,6 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
 
 Look up available facts before asking. Inspect related sources inline or split independent enquiries under [using-skills](../using-skills/SKILL.md). Put decisions to the user and wait.
 
-When the interview shapes domain terminology or architectural trade-offs, also invoke `domain-modeling` to maintain `GLOSSARY.md` and ADRs inline as decisions crystallise.
+When terminology or architecture comes up, use [domain modelling](../domain-modeling/SKILL.md). Record agreed terms and approved decisions only within authorised paths. Otherwise offer the wording in chat. Keep unresolved choices open.
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+Finish when the user confirms the shared understanding. Record the decisions and remaining uncertainties. Implementation needs its own authority.
