@@ -55,7 +55,7 @@ Before defining tasks, map every approved programme-design file to its created, 
 
 ## Write and check
 
-Use [the executable format](references/plan-format.md) for the full header, task fields, exact commit subjects and author checklist. Read the [worked task](references/representative-task.md) before drafting tasks. Check each extracted brief for independence and compare the complete plan with the approved design.
+Use [the executable format](references/plan-format.md) for the full header, task fields, exact commit subjects and author checklist. Read the [worked task](references/representative-task.md) before drafting tasks. Name the expected failures and passing controls for each changed behaviour. Check each extracted brief for independence and compare the complete plan with the approved design.
 
 Use [review selection](../shared/review.md). Self-check first. If independent review is required, run `requesting-document-review` with `type=plan` and the approved design path. Proceed on approved or converged within user authority. Stop dependent work on unresolved or unavailable and report the gap. Never hand off a materially revised plan on an old verdict.
 

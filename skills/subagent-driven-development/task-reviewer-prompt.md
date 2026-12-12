@@ -81,6 +81,7 @@ Subagent/delegation tool (general-purpose):
     **Tests:**
     - Do the new and changed tests verify real behaviour, not mocks?
     - Are the task's exact cases, edge boundaries and side effects covered with expectations derived independently of production code and its helpers?
+    - Is there initial failure evidence per changed behaviour, with passing controls retained and final outcomes verified? Reject setup errors as proof.
     - If implementation preceded tests, do the recovery tests trace to the original request and approved plan, rather than expectations altered to match the code? Verify detection evidence for missing or incorrect requested behaviour; do not accept retrospective test-first claims.
     - Are inputs for the same behaviour parameterised, with distinct behaviours kept in separate tests? Check that assertions establish the specified result and side effects rather than merely reproducing implementation decisions.
     - For prose/configuration under TDD's exception, does the report provide applicable inspection/validation and required project-check evidence?

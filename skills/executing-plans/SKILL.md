@@ -35,7 +35,7 @@ For each task in order:
 2. Keep `@` undescribed with the feature bookmark at `@-`.
 3. Follow the plan's skills and TDD steps. Use `verification-before-completion` for required checks; send long output to a file under `.agents/sdd/` and read its tail.
 4. Accept the task, and any agreed blocking repair, only when:
-   - each specified test was seen failing before implementation and passes in a focused run, or the inspection a prose-exception task names has been done;
+   - each changed behaviour has observed failure evidence under TDD, passing controls are retained and all required cases now pass, or the applicable inspection or recovery evidence is recorded;
    - each `Verification` expected result matches actual output;
    - each required project check named by `../shared/verification.md` passes; a failure blocks acceptance until fixed within scope or escalated;
    - each reported substitution or extraction is recorded as `Task N note: <what>`.

@@ -42,7 +42,7 @@ Subagent/delegation tool (general-purpose):
     Work from: [directory]
 
     1. Implement exactly what the task specifies as one coherent reviewable unit.
-    2. Follow TDD: write or update the failing test from the specified cases, observe it fail for the expected reason, then implement the minimal fix. Where no useful executable test exists, use TDD's prose/configuration exception; required project checks still apply.
+    2. Follow TDD: record each changed behaviour’s failing assertion and reason before implementation. Retain passing controls. Apply the minimal fix and verify all cases together. Where no useful executable test exists, use TDD's prose/configuration exception; required project checks still apply.
     3. Verify the implementation works by running tests that exercise the changed behaviour and the project's required checks. Use `verification-before-completion` for evidence reuse; broaden or repeat checks only for relevant changes, failures, or concrete unresolved doubts.
     4. Self-review your own diff (see below), fix issues you find, then report back.
 

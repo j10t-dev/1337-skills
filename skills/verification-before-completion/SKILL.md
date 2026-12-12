@@ -25,7 +25,9 @@ Use [the shared verification policy](../shared/verification.md) for evidence reu
 | Linter clean | Applicable linter output with zero errors |
 | Build succeeds | Build command exits zero, not merely a passing linter |
 | Bug fixed | Original symptom's test passes |
-| Regression test works | Observed red-green cycle, not a single pass |
+| Corrected behaviour | Requirement, meaningful initial failure and reason, passing controls and final integrated result |
+| Prose change | Inspect the text and references and trace representative requests to actual decisions |
+| Accepted limitation | User acceptance, affected scope and what remains unproved |
 | Agent completed | Reported check results and required review verdicts |
 | Requirements met | Check each binding requirement, not just test results |
 | Feature works for a user | A drive through `<repo>/.agents/skills/verify-<app>/` where it exists, with evidence at the location that skill names |
