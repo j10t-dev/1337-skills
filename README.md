@@ -155,7 +155,7 @@ Deliberate deltas from obra/superpowers. Anything not listed here that differs f
   - Charts always render through `drawing-diagrams` with `references/marks.css`, which replaces `references/render.md`.
   - `fast-check` uses a caret range, and the `test` script runs `test-tla2tools` and supplies `TLA2TOOLS`.
   - `test/render.test.ts` uses `drawing-diagrams`' Pele, unpinned Mermaid and jsdom, and `marks.css`.
-  - The `SKILL.md` prose is in UK English, and identifiers keep upstream's spelling.
+  - The entry point explains exits, output files and the 500-state chart limit. [TLC interpretation](skills/statechart/references/tlc.md) covers warnings, bounds and unchecked rules. UK prose retains upstream identifier spelling.
   - `scripts/statechart` runs `tla2tools` through `sh`, and `SKILL.md` invokes `statechart` and `render` through `sh`, so neither depends on executable bits.
 
   Upstream's scripts are not type-checked here.
