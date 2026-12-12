@@ -5,7 +5,7 @@ description: Use when implementing any feature or bugfix, before writing impleme
 
 # Test-driven development
 
-New features, behaviour changes and bug fixes require a failing test before implementation. Throwaway prototypes and other exceptions to test-first require user permission.
+Observe a meaningful failing assertion for each new or corrected behaviour before implementation. Record the requirement, failing cases and reason. Keep passing control cases that protect existing behaviour. All required cases must pass afterwards. Throwaway prototypes and other exceptions to test-first require user permission.
 
 If implementation was written first, preserve it and immediately derive tests from the original request and approved plan, independently of the implementation. Confirm that assertions cover those requirements rather than merely matching the code. Demonstrate that the tests detect missing or incorrect requested behaviour, then verify the implementation. Preserve work and permissions when temporarily removing or mutating the implementation to establish that evidence. Do not claim test-first compliance retrospectively. Independent review must check requirement-to-test alignment and whether the tests were adapted merely to make the implementation pass.
 
@@ -40,7 +40,7 @@ Write the wished-for API and assertion first; ask your human partner if needed. 
 Track applicable items using the current harness's task tracker, following `using-skills`:
 
 - [ ] New behaviour and bug fixes have meaningful coverage, including edge cases and errors.
-- [ ] Each required test failed for the expected reason before implementation.
+- [ ] Each changed behaviour failed for the expected reason before implementation. Record already-passing controls separately.
 - [ ] Implementation was minimal and tests exercise real code.
 - [ ] Applicable tests and required project checks pass; unexpected output is explained.
 

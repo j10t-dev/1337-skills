@@ -47,5 +47,5 @@ Explain what the investigation established and repair only the demonstrated defe
 - `root-cause-tracing.md` traces backwards to the original trigger.
 - `defence-in-depth.md` protects independent entry paths and live hazards under `principle-boundary-discipline`.
 - `condition-based-waiting.md` replaces arbitrary timeouts with polling.
-- `find-polluter.sh` bisects test pollution.
+- For unexpected files, follow [the sequential search](root-cause-tracing.md#finding-which-test-causes-pollution). From the project root run `bash <skill dir>/find-polluter.sh watched 'src/**/*.test.ts'` with an absent watch.
 - `condition-based-waiting-example.ts` demonstrates condition-based waiting.

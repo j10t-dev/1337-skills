@@ -1,6 +1,6 @@
 # UI prototype
 
-Generate **several radically different UI variations** on a single route, switchable from a floating bottom bar. The user flips between variants in the browser, picks one (or steals bits from each), then throws the rest away.
+Generate **several radically different UI variations** on a single route, switchable from a floating bottom bar. The user flips between variants in the browser, picks one (or steals bits from each), then records the choice.
 
 If the question is about logic/state rather than what something looks like, this is the wrong branch. Use [LOGIC.md](LOGIC.md).
 
@@ -17,7 +17,7 @@ A UI prototype is much easier to judge when it's **butting up against the rest o
 
 ### Sub-shape A: adjustment to an existing page (preferred)
 
-The route already exists. Variants are rendered **on the same route**, gated by a `?variant=` URL search param. The existing data fetching, params, and auth all stay. Only the rendering swaps. This is the default; pick it unless there's a specific reason not to.
+The route already exists. Variants are rendered **on the same route**, only in development with an explicit allowed `?variant=` URL parameter. The existing data fetching, params, and auth all stay. Only the rendering swaps. This is the default; pick it unless there's a specific reason not to.
 
 If the prototype is for something that doesn't yet have a page but *would naturally live inside one* (a new section of the dashboard, a new card on the settings screen, a new step in an existing flow), it's still sub-shape A. Mount the variants inside the host page.
 
@@ -55,11 +55,14 @@ Variants must be **structurally different**: different layout, different informa
 
 ### 3. Wire them together
 
-Create a single switcher component on the route:
+Use the project’s positive development-mode check. Keep existing authentication and data loading. Gate both the variants and the switcher together.
 
 ```tsx
 // pseudo-code, adapt to the project's framework
-const variant = searchParams.get('variant') ?? 'A';
+const variant = searchParams.get('variant')
+if (!isDevelopment || (variant !== 'A' && variant !== 'B' && variant !== 'C')) {
+  return <OriginalPage {...data} />
+}
 return (
   <>
     {variant === 'A' && <VariantA {...data} />}
@@ -72,7 +75,7 @@ return (
 
 For sub-shape A (existing page): keep all the existing data fetching above the switcher; only the rendered subtree changes per variant.
 
-For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher.
+For a throwaway page, register the route only in development. Without a valid explicit key, return the normal missing-route response.
 
 ### 4. Build the floating switcher
 
@@ -87,26 +90,21 @@ Behaviour:
 - Clicking an arrow updates the URL search param (use the framework's router, e.g. `router.replace` on Next, `navigate` on React Router, etc.) so the variant is shareable and reload-stable.
 - Keyboard: `←` and `→` arrow keys also cycle. Don't intercept arrow keys when an `<input>`, `<textarea>`, or `[contenteditable]` is focused.
 - Visually distinct from the page (e.g. high-contrast pill, subtle shadow) so it's obviously not part of the design being evaluated.
-- Hidden in production builds: gate on `process.env.NODE_ENV !== 'production'` or an equivalent check, so a stray prototype merge can't ship the bar to users.
+- Keep keyboard listeners and controls inside the gated subtree.
 
 Put the switcher in a single shared component so both sub-shapes can reuse it. Locate it wherever shared UI lives in the project.
 
 ### 5. Hand it over
 
-Surface the URL (and the `?variant=` keys). The user will flip through whenever they get to it. The interesting feedback is usually **"I want the header from B with the sidebar from C"**, which is the actual design they want.
+Show the actual variants or mock-ups and share the development URL with explicit keys such as `?variant=B`. Ask which behaviour works and why.
 
-### 6. Capture the answer and clean up
+### 6. Record the choice
 
-Once a variant has won, capture the answer (which variant and why), then capture the prototype the way [SKILL.md](SKILL.md) describes. Fold the winner into the real code and, with the user's VCS instruction, move the rest onto a separate throwaway `jj` change or bookmark outside `main`:
-
-- **Sub-shape A**: fold the winner into the existing page; drop the losing variants and the switcher from `main`.
-- **Sub-shape B**: promote the winning variant to a real route; drop the throwaway route and the switcher from `main`.
-
-The full set of variants is the primary source, so it lands on the throwaway change rather than the bin, since variant components and the switcher left in `main` rot fast and confuse the next reader.
+Follow [the handoff rules](SKILL.md). Keep the winning behaviour and rationale as a decision. Wait for implementation authority before changing the product. Preserve the demonstration until cleanup is authorised.
 
 ## Anti-patterns
 
 - **Variants that differ only in colour or copy.** That's a tweak, not a prototype. Real variants disagree about structure.
 - **Sharing too much code between variants.** A shared `<Header>` is fine; a shared `<Layout>` defeats the point. Each variant should be free to throw out the layout.
 - **Wiring variants to real mutations.** Read-only prototypes are fine. If a variant needs to mutate, point it at a stub: the question is "what should this look like", not "does the backend work".
-- **Promoting the prototype directly to production.** The variant code was written under prototype constraints (no tests, minimal error handling). Rewrite it properly when you fold it in.
+- Apply normal development and test requirements to an authorised product change.

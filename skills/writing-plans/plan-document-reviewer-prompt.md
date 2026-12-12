@@ -15,6 +15,8 @@ Subagent/delegation tool (general-purpose):
     **Plan to review:** [PLAN_FILE_PATH]
     **Design doc for reference:** [DESIGN_FILE_PATH]
 
+    For a requested outline only, check the supplied scope, behaviour, order and dependencies against the request and any design. Return the same response format without executable-plan requirements. All checks below apply to executable plans.
+
     ## What to Check
 
     | Category | What to Look For |

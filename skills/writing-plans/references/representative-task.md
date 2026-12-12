@@ -54,5 +54,5 @@ def accept_invitation(
 
 **Exclusions:** Persistence, invitation revocation, new dependencies and additional validation.
 **Concrete cases:** The test supplies exact timestamps, return values and resulting accepted state for before/equal/after expiry. No additional layer participates in this example.
-**Verification:** Run `uv run pytest tests/invitations/test_acceptance.py -v` before implementation and observe the two expired rows fail. After implementation, the same command passes all three rows and checks the returned result and state together. Run the project's required checks.
+**Verification:** Run `uv run pytest tests/invitations/test_acceptance.py -v` before implementation and record two failures because the original function accepts expired invitations. The future row must already pass with `accepted=True`. Preserve it as a regression control. After implementation, the same command passes all three rows and checks the returned result and state together. Run the project's required checks.
 ````

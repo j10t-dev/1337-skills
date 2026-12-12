@@ -10,13 +10,22 @@ The chart shows how a system moves between states, in the words of the person wh
 
 ## Run
 
-Work in a scratch folder outside the repo. Write a TLA+ spec and its config. Then run:
+In an authorised scratch directory, write the [spec](#write-the-spec) and its config (`SPEC.cfg` by default). Supply a [view](#pick-the-chart) for reader-facing labels. Run from that directory.
 
 ```sh
 sh <skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-The wrapper runs `scripts/statechart.ts` using a runtime that executes TypeScript.
+Use a new or empty output directory (default `SPEC-chart`). Only exits 0 and 1 write results.
+
+| Exit | Meaning |
+|---|---|
+| 0 | All rules hold in the checked model. |
+| 1 | A rule breaks. Check for additional unchecked rules in the report. |
+| 2 | The command or check failed. Diagnose the reported error before drawing conclusions. |
+| 130 or 143 | Interrupted by SIGINT or SIGTERM. |
+
+Read `report.md` and `tlc.out`. The command also writes `tlc-RULE.out` for each broken property and each broken rule off the chart. Up to and including 500 states, show `chart.mmd`. Above 500, only failing paths are drawn. If all rules hold above 500, hand off the report and state count without a chart.
 
 The first run downloads the latest stable `tla2tools.jar` into `$XDG_CACHE_HOME/1337-skills/tla2tools/`, which defaults to `~/.cache`, and needs the network, `curl` and `jq`. TLC runs on the system `java`, Java 11 or later. Set `TLA2TOOLS` to use another jar.
 
@@ -61,17 +70,13 @@ Aim for about 20 arrows or fewer, because a busier chart is hard to read. First 
 
 ## Read the report
 
-- **Marks and legend.** A state breaking a rule gets class `breaks`; when only some underlying model states break it, the class is `mayBreak`. The legend names each mark's rules; if two rules share one mark, state in the hand-off which state breaks which rule. In a regions chart, a state gets marked when every region combination including it can break a rule, or when a breaking combination has no individually marked state (marking all states in that combination).
-- **States after a bug.** TLC explores past a rule-breaking state, so the chart includes states after a bug.
-- **Bounding state space.** Because TLC continues past bugs, an unbounded model can run indefinitely; keep constants small or add a `CONSTRAINT`.
-- **`VIEW` and `SYMMETRY`.** TLC collapses equivalent states into one; an arrow can lead to that collapsed state rather than the step's direct target, and the report notes this.
-- **`CONSTRAINT` and `ACTION_CONSTRAINT`.** TLC checks rules in states past a `CONSTRAINT` or `ACTION_CONSTRAINT` without exploring them or checking them for deadlock. When the shortest bug path ends in such a state, the chart draws it and the report gives the path, while omitting other states past the bound (deadlocks there do not show). TLC also checks rules after steps excluded by `ACTION_CONSTRAINT` (even when reached another way), drawing such a step when it ends a shortest bug path.
-- **Multi-rule runs and the 100,000-state bound.** The command runs TLC on the config as written with one worker, removing each broken rule and re-running until none break. After the first break, each run caps at 100,000 distinct states. If a run hits that bound or errors, unchecked rules appear under "Rules not checked" (unmarked in the chart, able to hold or break); remove broken rules from the config or shrink the model to check them. The bound adds a module that changes TLC's variable order, which can yield a different property counterexample than an unbounded run.
-- **`tlc.out` and warnings.** `tlc.out` holds TLC's output on the config as written; when the chart omits a broken rule's bug path, `tlc-RULE.out` holds that run's output. When TLC repeats its first warning, plain TLC prints it twice, while `tlc.out` shows it once because TLC omits the second copy from the output this command reads. That happens only when Java runs with `-XX:+UseParallelGC`; otherwise TLC's first warning is its advice to pass that flag, which it prints once.
+Trace each shortest bug path. A `breaks` mark identifies a broken rule, while `mayBreak` means only some underlying states break it. Name the rule for each state when a mark covers several rules. Report unchecked rules separately and leave their outcome open.
+
+For multi-rule runs, warnings, constraints, continued exploration after failure, state collapse or the 100,000-state follow-up limit, read [TLC interpretation](references/tlc.md) before reporting.
 
 ## Show the chart
 
-Render `chart.mmd` via `../drawing-diagrams/SKILL.md`: run `sh <skill dir>/../drawing-diagrams/scripts/render chart.mmd --css <skill dir>/references/marks.css`, then show the user the rendered SVG and the Mermaid text. The chart has a budget of 500 states, counted by TLC on the config as written. Above that, the chart draws only the paths to the rules that break, and when no rule breaks, the command writes no `chart.mmd`. It still checks each rule, and the report gives the state count and each bug path. To see the whole graph, make the model smaller.
+When a chart exists, run `sh <skill dir>/../drawing-diagrams/scripts/render chart.mmd --css <skill dir>/references/marks.css` from the output directory. Follow [drawing diagrams](../drawing-diagrams/SKILL.md) for rendering and show both the SVG and Mermaid text.
 
 `references/marks.css` colours each group class, the `breaks` and `mayBreak` marks, `bugPath` on each state of the shortest path to a bug, and `repeats` on each state that a PROPERTY counterexample repeats forever. Use another renderer only when the user asks for it.
 

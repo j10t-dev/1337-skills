@@ -37,7 +37,7 @@ If `{FILES_CHANGED}` is provided instead:
 
 ## The Verdict Is Yours
 
-You are the only reviewer this boundary gets. Reach your verdict from your own reading. A reviewer you commission repeats your work at full cost and its verdict counts for nothing here. If the boundary is too large for one pass, read it in several passes yourself and say so in your report.
+Reach your verdict independently from the supplied requirements and evidence. Do not commission another reviewer. State uncertainty, missing evidence and any uninspected scope. For a named costly failure, assess whether the supplied check and observed outcome actually address it.
 
 ## Task Parameters
 
@@ -155,19 +155,11 @@ Reuse inspected test evidence for the current code/configuration under `verifica
    - Issue: The approved cancellation path returns before its owned write stops
    - Fix: Join the existing write's cancellation before returning
 
-2. **Date validation missing**
-   - File: search.ts:25-27
-   - Issue: Invalid dates silently return no results
-   - Fix: Validate ISO format, throw error with example
-
 #### Minor
-1. **Progress indicators**
-   - File: indexer.ts:130
-   - Issue: No "X of Y" counter for long operations
-   - Impact: Users don't know how long to wait
+None.
 
 ### Recommendations
-- No additional features recommended.
+Keep progress indicators outside this cancellation fix. Recheck that cancellation joins the write and ordinary completion still succeeds.
 
 ### Declined to judge
 - Concurrent indexers on one directory: not in the requirements; locking would be a design decision
@@ -176,5 +168,5 @@ Reuse inspected test evidence for the current code/configuration under `verifica
 
 **Ready for user review: With fixes**
 
-**Reasoning:** Cancellation and date validation need fixes before the implementation meets its approved requirements.
+**Reasoning:** Cancellation needs a fix before the implementation meets its approved requirements.
 ```

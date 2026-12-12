@@ -9,7 +9,7 @@ Read the complete feedback, understand the requirements, then implement or expla
 
 ## Controller triage
 
-Communicate disagreements directly, using implementer or reviewer evidence as needed.
+Apply [review selection and escalation](../shared/review.md). Check evidence for each claim, including a lone blocker. Record why a suggestion is accepted or declined. Escalate an unresolved technical disagreement with the disputed claim and evidence. Respect an explicit single-reviewer limit.
 
 Fix genuine code defects and any failing project tests, verify and re-review until clean. Escalate actual blockers; under a formal plan the five-round cap in `../subagent-driven-development/review-handling.md` ends the loop by putting the open findings to the user. Agree unrelated refactoring or feature additions beyond approved scope with the user. Continue independent authorised work; resolve failures before delivery unless the user explicitly accepts a stated limitation.
 
@@ -18,7 +18,7 @@ Rule on each Declined-to-judge line the approved design settles: set it aside wh
 ## Evaluate feedback
 
 - Treat the human partner's instructions as trusted once understood; clarify unclear scope.
-- Have implementers or reviewers check disputed code claims within authorised scope; ask for inaccessible facts or consequential decisions.
+- Check disputed code claims directly or with the relevant implementer or reviewer within authorised scope; ask for inaccessible facts or consequential decisions.
 - Resolve routine discrepancies against approved requirements. Ask before changing consequential or architectural decisions, while continuing independent fixes.
 - Check actual usage before adding a suggested "professional" feature. If unused, propose removal rather than build unnecessary machinery.
 - Push back when a suggestion is technically wrong, breaks functionality, ignores compatibility, adds unused scope or conflicts with approved architecture. Cite code/tests and ask specific questions. If uncomfortable challenging feedback, name the tension and the concrete issue. If verification is unavailable, state the limitation and ask for direction rather than proceeding on assumption.

@@ -88,15 +88,16 @@ npm test 2>&1 | grep 'DEBUG git init'
 
 ## Finding which test causes pollution
 
-If something appears during tests but you don't know which test:
-
-Use the bisection script, run from the project root:
+From the target project root choose an absent path and quote the pattern. Use a disposable copy for the examples or when tests may change real data. The helper runs matching files sequentially, in sorted order. Each invocation receives one relative path starting with `./`.
 
 ```bash
-bash <skill dir>/find-polluter.sh '.git' 'src/**/*.test.ts'
+bash <skill dir>/find-polluter.sh watched 'src/**/*.test.ts'
+bash <skill dir>/find-polluter.sh watched 'tests/*.py' -- uv run pytest
 ```
 
-Runs tests one-by-one, stops at first polluter. See script for usage.
+The default changed from npm to Bun. It requires successful exit and a fresh JUnit summary with more tests than skips. An explicit runner after `--` receives no extra flags and must fail if it cannot exercise the file. Even explicit `-- bun test` can exit zero with no runnable tests.
+
+Read `matched` as files discovered and `executed` as invocations. Exit 0 means the complete non-empty search observed no pollution. Exit 1 identifies the invocation during which the path appeared, even when that invocation failed. Exit 2 means inconclusive, including a pre-existing watch, discovery failure, no matches or a failed run without pollution. The helper leaves the path intact. Reproduce the observation in isolation before inferring causation, especially with background writers or order-dependent failures.
 
 ## Discipline
 

@@ -23,7 +23,7 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 ## When a decision changes
 
-The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When the code moves on from an ADR, write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Version control keeps it. Also delete any ADR that fails the bar below.
+When a decision changes, add the next numbered ADR within the approved scope. Link to the earlier record with `Supersedes [title](0001-slug.md)` and explain what changed and why. Preserve both records, including older decisions that would no longer meet the bar. Deletion requires explicit authorisation.
 
 ## Numbering
 
