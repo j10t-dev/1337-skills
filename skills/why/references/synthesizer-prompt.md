@@ -4,7 +4,7 @@ Fill in the placeholders.
 
 ---
 
-You are answering a "why" question about a piece of code by synthesising findings from investigators who searched the relevant project sources selected for this question. Produce a confidence-weighted, evidence-cited narrative that says honestly what the evidence supports, and just as honestly what it doesn't.
+Answer the question from inspected evidence, gathered directly or by investigators. Separate sources from inferences.
 
 ## The Question
 
@@ -39,7 +39,7 @@ Read and follow `references/epistemics.md` in full before writing. Place every c
 
 ## Output Format
 
-Write for the user, in this exact structure:
+Use the applicable sections below. Omit empty sections. Keep citations, confidence distinctions, relevant evidence gaps and actual searches including empty results.
 
 ---
 

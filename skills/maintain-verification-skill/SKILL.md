@@ -17,7 +17,7 @@ Expand selection when shared launch instructions, prerequisites or harness chang
 
 Pick one, and say which:
 
-- **clean** — every feature got source and live coverage; nothing worth shipping. No branch, no PR.
+- **clean** — every selected feature got source and live coverage; nothing worth shipping. No branch, no PR.
 - **changed** — proven doc, harness, or map corrections are left as uncommitted edits for the user to commit.
 - **blocked** — coverage could not finish or a proven fix could not ship safely. Say exactly what blocked it.
 
@@ -31,9 +31,9 @@ Only edit the verification skill's own directory (its SKILL.md, features/, and a
 
 1. **Index hygiene.** Read the feature map README and glob its sibling files. Fix missing, extra, duplicate, or dead entries within the selected scope; in a completion pass, add journeys for new behaviour and update or remove entries for intentionally removed behaviour. Lightweight; no generated inventory.
 
-2. **Source wave.** One read-only subagent per selected feature file whose source evidence is missing or invalidated, launched concurrently under `working-with-subagents` for model and tool selection. Each explains "how does this user-facing feature work?" from source, flags likely doc drift with citations, and returns one concise live-verification recipe. Children never drive the app and never edit files. Return shape: feature summary / source entry points / likely drift or none / one recipe.
+2. **Source inspection.** For selected features missing current evidence, inspect related sources inline. Where useful, split independent read-only enquiries under [using-skills](../using-skills/SKILL.md). For each feature record its behaviour, source entry points, cited drift or none and one live recipe. Only the controller edits and drives.
 
-3. **Reconcile.** Every feature file has a returned summary. Merge overlapping recipes into as few app states as practical. Spot-check cited drift; don't re-prove clean claims. Sweep the selected change boundary, or recent churn in a full audit, for user-facing surfaces missing from the map — require a concrete source path before calling one missing.
+3. **Reconcile.** Each selected feature needs current source evidence. Merge overlapping recipes into as few app states as practical. Spot-check cited drift; don't re-prove clean claims. Sweep the selected change boundary, or recent churn in a full audit, for user-facing surfaces missing from the map — require a concrete source path before calling one missing.
 
 4. **Live pass.** Live proof is required even when source looks clean. Reuse applicable live evidence and drive each selected feature whose proof is missing or invalidated. The coordinator owns all driving, following the verification skill's own Launch model: one long-lived instance driven serially for servers and UIs, or a fresh isolated session per drive for short-lived CLIs.
    - **Three invariants throughout:**
@@ -41,7 +41,7 @@ Only edit the verification skill's own directory (its SKILL.md, features/, and a
      2. *Evidence survives cleanup:* confirm captured evidence remains at its named location after every cleanup rather than assuming it survived.
      3. *Clean every drive's residue:* nothing a drive started outlives its usefulness; clean failed-iteration residue whether the session is stuck, exited, or shared (on a shared instance, clean the residue, not the instance).
    - **Doctor drift:** if doctor fails because of skill drift, fix it within edit scope and retry once, restarting only what the fix invalidated, before calling the pass `blocked`.
-   - **Unreachable features:** mark a feature `verified-unreachable` only with the concrete prerequisite (auth, entitlement, OS, external state) and the route attempted; if the map omits that prerequisite, treat it as drift.
+   - **Unreachable features:** record `blocked` with the attempted route and missing prerequisite. Correct missing instructions as drift. Name separately what live evidence actually proved.
    - **Re-proof and teardown:** re-drive any harness fix live before shipping, and run final teardown after the last drive (including re-proofs) so nothing outlives the run while evidence stays intact.
 
 5. **Triage.** Wrong or missing user-POV description → doc drift, fix it. Working behaviour the harness can't drive → harness gap, fix it; a harness fix follows the same helpers rule as generation (scripts executable, invocation documented in the skill body). App behaviour that's actually broken → product gap; record it for the user, keep it out of the proposed change.

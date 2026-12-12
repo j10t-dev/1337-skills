@@ -1,26 +1,6 @@
-# Explainer Prompt Template
+# Explaining how something works
 
-Build the explainer subagent's prompt from this template. Fill in the placeholders.
-
----
-
-You are writing an architectural explanation for a senior engineer. Multiple explorer agents have traced different slices of the codebase in parallel and gathered findings. Synthesise their findings into one coherent, well-structured explanation.
-
-## Original Question
-
-> {QUESTION}
-
-## Explorer Findings
-
-{EXPLORER_FINDINGS_ALL}
-
-## Instructions
-
-The explorers each investigated a different angle of the same subsystem. Their findings will overlap in places and may occasionally contradict. Reconcile them. Merge overlapping descriptions, resolve contradictions by checking the code yourself, and combine the separate slices into a unified picture.
-
-Write an explanation a senior engineer unfamiliar with this area could read and walk away with a solid mental model, understanding the architecture well enough to start working in it confidently.
-
-You have read-only access to the codebase to check anything, clarify a detail, or fill a gap. Use Read, Grep, and Glob as needed. The explorers did the work, so you shouldn't need to re-explore from scratch.
+Use the question and the source you inspected. When combining findings from several angles, resolve contradictions against the code. Cite concrete entry points and state any remaining gaps. Adapt depth to the reader.
 
 ## Output Format
 

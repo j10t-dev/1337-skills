@@ -4,7 +4,7 @@ How to reason about confidence when evidence is historical, fragmentary, and som
 
 ## Confidence Tiers
 
-Every claim in the output must sit in one tier. The tier sets its section and its phrasing.
+Every claim in the output must sit in one tier. Match the wording to that tier. Omit empty sections while retaining relevant gaps and evidence.
 
 ### 1. Direct
 
