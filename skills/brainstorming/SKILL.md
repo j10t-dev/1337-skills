@@ -21,7 +21,7 @@ Track these items in the current harness's task tracker and complete the applica
 2. **Clarify only what is needed.** Establish purpose, constraints, success criteria, task boundaries, and consequential design choices.
 3. **Assess scope internally.** Evaluate full-path triggers and investigate unknown files.
 4. **Direct path.** Proceed within the request and agreed clarifications, with no compulsory classification or brief output.
-5. **Direct execution.** Invoke `test-driven-development`, then mandatory `requesting-code-review`, then `finishing-development` at Step 3.
+5. **Direct execution.** Apply TDD, then hand checks and scope to `finishing-development`.
 6. **Full path.** Play back the understanding, compare approaches, present and approve the design, write and review it, then invoke `writing-plans`.
 7. **Upgrade when needed.** Stop direct work that fires a trigger and re-enter at clarification.
 
@@ -62,19 +62,7 @@ Investigate unknown affected files and verification needs. Uncertainty calls for
 
 Within the user request and agreed clarifications:
 
-```text
-1. test-driven-development
-   EXECUTION_CONTEXT: main session
-2. requesting-code-review
-   JJ_BOUNDARY: @
-   DESCRIPTION: direct-path implementation
-   REQUIREMENTS: <inline the user request and agreed clarifications as the complete requirements>
-   REVIEW_EXIT: fix and re-review Critical or Important findings until none remain
-3. finishing-development
-   Entry: Step 3
-```
-
-The user request and agreed clarifications are the complete requirement boundary; no separate brief is required. Independent code review is unconditional. `REQUIREMENTS` replaces `PLAN_REFERENCE`; a direct path has no plan. Enter `finishing-development` at Step 3 because TDD plus the mandatory review already supplied verification and review.
+Use `test-driven-development` in the main session, including its inspection exception. Pass `finishing-development` the checked scope, evidence, `JJ_BOUNDARY: @` when that covers exactly the work, and the user request plus agreed clarifications as `REQUIREMENTS`. No plan or separate brief is needed. Enter Step 2 with complete verification or Step 1 to fill gaps. Follow [review selection](../shared/review.md) through delivery.
 
 Keep these four facts in the task record; report only those useful to the user:
 

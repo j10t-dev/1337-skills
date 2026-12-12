@@ -5,17 +5,13 @@ description: Use when executing implementation plans with independent tasks in t
 
 # Subagent-driven development
 
-Follow `working-with-subagents` for all model selection, tool bounds and delegation mechanics.
-
-Dispatch a fresh implementer and task reviewer for each task, then a final whole-branch council review through `finishing-development` after implementation.
+Use a fresh implementer per task. Follow [delegation bounds](../using-skills/SKILL.md) and [review selection](../shared/review.md). The controller inspects every task against its brief before acceptance.
 
 The approved design is the source of truth. Follow the plan; ask before adding behaviour or architecture. Execute authorised tasks without routine continuation prompts.
 
 Rule on conflicts, ambiguities and reviewer findings that the approved design settles, and log each as a `ruling` row in `.agents/sdd/decisions.tsv` under `../show-me-your-work/SKILL.md`. A ruling never adds behaviour. Ask the user about anything the design leaves open, about a `BLOCKED` you cannot resolve, and at the fix cap.
 
 ## Dispatch
-
-Every implementer, fixer, and task-reviewer dispatch explicitly supplies a model and reasoning effort selected under `working-with-subagents`. Use known inheritance when no explicit model is exposed. Final whole-branch review routes through `finishing-development` (`council`).
 
 Keep implementation serial in a shared working copy. Independent read-only work may run concurrently. Only the controller performs VCS operations.
 
@@ -62,11 +58,10 @@ Create the file when starting a plan and update it as work progresses. The task 
 
 1. Mark the next task `in progress` and keep its undescribed `@` directly above the feature bookmark.
 2. Dispatch a fresh implementer using [implementer-prompt.md](implementer-prompt.md).
-3. For `DONE`, send the task, implementer response and diff to a fresh reviewer using [task-reviewer-prompt.md](task-reviewer-prompt.md). For `DONE_WITH_CONCERNS`, include the concerns. For `NEEDS_CONTEXT` or `BLOCKED`, supply the missing context or resolve the blocker before continuing. A `NEEDS_CONTEXT`, `BLOCKED` or `DONE_WITH_CONCERNS` status is handled under step 4's re-read rule.
-4. Require passing checks and both spec-compliance and code-quality verdicts. Read [review-handling.md](review-handling.md) each time review feedback or a non-`DONE` status arrives, even when you read it earlier: it holds the fix cap, and your memory of it does not survive compaction. Handle the feedback under it; fix genuine defects and re-review.
-5. Accept the task using the sequence below, mark it complete and continue.
-
-The controller uses the reviewers' verdicts and reported check results; it does not conduct an additional code review.
+3. Resolve `NEEDS_CONTEXT` and `BLOCKED` before proceeding. For `DONE_WITH_CONCERNS`, address the concerns explicitly. Read [review-handling.md](review-handling.md) for each non-`DONE` status or finding.
+4. Inspect the actual diff against the brief. Verify integrated evidence, filling gaps. For any defect follow [review handling](review-handling.md) and verify the repair before acceptance.
+5. When the user requests review or a named uncertainty could invalidate dependent work, send the extracted brief, response, concerns and diff with [task-reviewer-prompt.md](task-reviewer-prompt.md) to the selected reviewer(s). Require both spec compliance and code quality. Verify and re-review fixes. Otherwise record inspection and checks only.
+6. Accept once checks and required verdicts pass.
 
 ### Accepting a task
 
@@ -98,7 +93,7 @@ Never:
 - Let a task-scoped subagent locate or read the parent plan, neighbouring tasks, progress ledger, prior-task materials or session history.
 - Dispatch parallel implementers into the shared working copy.
 - Let an implementer commission its own reviewer or perform VCS operations.
-- Skip task review or accept unresolved correctness defects without an explicit user exception.
+- Skip a required review or accept unresolved correctness defects without an explicit user exception.
 - Ask the user to settle a routine matter already answered by the approved requirements.
 
 ## Integration

@@ -73,10 +73,11 @@ A stop is any end of a turn that awaits the user: delivery, a blocker or fix-cap
 - **`evidence`:** key artefact paths.
 - **`result`:**
   - `reviewed: <n> flags` after a successful review;
+  - `unreviewed: independent trail review not required` after an audit alone, or `unreviewed: no transcript` when that audit was unavailable;
   - `unreviewed: <reason>` when review was skipped or failed (`no transcript`, `review failed twice`, `no cross-family reviewer`, `reviewer provider unknown`);
   - `awaiting: <reason>` for non-delivery stops, where `<reason>` is `blocker`, `fix cap`, `design question`, or `pause`.
 
-- **Order at stop.** Non-delivery stops run no audit and no review. At delivery, run in order: audit, cross-model review, then log the `stop` row.
+- **Order at stop.** Non-delivery stops run no audit and no review. At delivery, run in order: audit, any required cross-model review, then log the `stop` row.
 - **Resuming.** Under a formal run, follow `recovery.md`. Without `progress.md`, resume the request the user names, or the scope of the newest ad-hoc `stop` row. Redo nothing already recorded as done in that scope, and verify any inherited "verified" claim against the real artefact before building on it.
 
 ## Audit the log against the transcript
@@ -93,7 +94,9 @@ Whenever `finishing-development` runs for the work, its Step 3 owns this audit a
 
 ## Cross-model review of the trail
 
-Before handing back, dispatch a strongest-tier subagent from a different model family under `working-with-subagents` to review the trail. A different family means a different model provider from the model that did the work; self-review is not a substitute. The subagent reads the trail and transcript and flags what the user should notice, without redoing the work.
+Request a separate trail review only on explicit request or for a concrete unresolved concern about the trail. Otherwise record the audit-only outcome above, disclose missing evidence directly and omit the byline and Attention block. If no transcript was found, do not claim an audit.
+
+When triggered, dispatch a fresh subagent from a different model family under [using-skills](../using-skills/SKILL.md) to review the trail. A different family means a different model provider from the model that did the work; self-review is not a substitute. The subagent reads the trail and transcript and flags what the user should notice, without redoing the work.
 
 Pass [references/trail-reviewer-prompt.md](references/trail-reviewer-prompt.md), the log, its path, the transcript path, and the run id; the reviewer checks only rows matching that run id.
 

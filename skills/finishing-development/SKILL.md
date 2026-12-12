@@ -7,7 +7,7 @@ description: Use when implementation is complete, all tests pass, and you need t
 
 ## Overview
 
-Verify tests, run final code review, and deliver a concise completion report without performing integration.
+Verify the work, apply the required review, and deliver a concise completion report without performing integration.
 
 For formal plans, read `.agents/sdd/progress.md` on entry and update it as finishing progresses.
 
@@ -41,26 +41,9 @@ Stop affected delivery unless the user explicitly accepts the stated limitation.
 
 Complete the [verification maintenance gate](../shared/verification-maintenance.md) before dispatching the final reviewer, including when execution enters directly at this step. Pass its result and maintenance edits with the review.
 
-Reuse a completed review of unchanged code; otherwise fan out the whole-feature review from its run base (including uncommitted fixes) through `council` (all three default providers, read-only, fresh context, in parallel) and synthesise the findings into one round verdict. Use a single strongest-tier reviewer under `working-with-subagents` only if the user explicitly asks for one or accepts proceeding when fewer providers are available. Independent review is mandatory before delivery unless the user explicitly waives it.
+Apply [review selection](../shared/review.md) to the complete verified change including maintenance. Reuse matching evidence. Record inspection for a mechanical change or an explicit waiver where granted. Otherwise use `requesting-code-review` for the selected review. Supply the run base through the feature bookmark (through `@` for pending fixes), or the exact ad hoc diff, with requirements, checks and risk evidence. A missing required verdict blocks delivery.
 
-Dispatch `council` with the `requesting-code-review/code-reviewer.md` template and an explicit jj boundary:
-```
-Council review (code-reviewer template):
-  roster: default council providers (high reasoning effort)
-  prompt: |
-    Use the template at requesting-code-review/code-reviewer.md.
-
-    Review scope:
-    - JJ_BOUNDARY: [use `@`, a specific jj change ID, bookmark, or explicit range]
-    - PLAN_REFERENCE: [absolute path to the relevant plan document, if available]
-    - DESCRIPTION: completion review for the implemented work
-
-    Do not infer scope from session history or auto-detect from ambient repository state.
-```
-
-If a documentation path needs resolution before dispatch, read `../shared/docs-root.md`.
-
-Without a subagent tool, read `../requesting-code-review/code-reviewer.md` and perform that review yourself as a separate pass over the same boundary. Label it a self-review in the delivery report and ask whether that is enough; under a formal plan, keep `Final review -> in progress` until the user accepts, then write `Final review -> complete (self-review: no subagent tool)`. If the user rejects, dispatch a reviewer when one is available.
+When independent review is required and no subagent tool exists, read `../requesting-code-review/code-reviewer.md` and perform that review yourself as a separate pass over the same boundary. Label it a self-review in the delivery report and ask whether that is enough; under a formal plan, keep `Final review -> in progress` until the user accepts, then write `Final review -> complete (self-review: no subagent tool)`. If the user rejects, dispatch a reviewer when one is available.
 
 **Handling review findings:**
 
@@ -76,13 +59,13 @@ After a clean final review of a formal plan, absorb fixes into its task commits 
 
 Deliver only when required checks pass and review is complete, or state the limitations the user explicitly accepted.
 
-Confirm the maintenance gate's result covers the final state. If it is missing or invalidated, complete it and review any resulting edits before delivery; entering directly at Step 3 does not bypass the gate.
+Confirm the review decision, required verdicts and evidence cover the delivered scope. Return to Step 2 for gaps. Confirm the maintenance gate's result covers the final state. If it is missing or invalidated, complete it and review any resulting edits before delivery; entering directly at Step 3 does not bypass the gate.
 
 When `.agents/sdd/decisions.tsv` holds a row for this run's id, run the closing sequence under `../show-me-your-work/SKILL.md` ("Stopping and resuming") before writing the report:
 
 1. Audit this run's rows against the transcript.
 2. Derive the scope's operative ruling rows.
-3. Run the cross-model trail review.
+3. Apply the trail skill’s independent review trigger and record the actual outcome.
 4. Log the `stop` row.
 
 Keep the report concise and include:
@@ -90,7 +73,7 @@ Keep the report concise and include:
 - the outcome and checked scope;
 - the scope's operative ruling rows in order (or, without a trail, the rulings stated during review);
 - any Declined-to-judge lines left for the user;
-- when a trail exists for this run, the closing `reviewed by` line and `Attention` block.
+- when independent trail review was requested or triggered, the closing `reviewed by` line and `Attention` block.
 
 **Do not perform integration operations** (rebase shared work, move bookmarks, submit externally, create or update PRs, or advance the target bookmark) unless the user explicitly asks. The user controls final jj/git-colocated integration.
 

@@ -1,12 +1,10 @@
 # Implementer Subagent Prompt Template
 
-Use this template when dispatching an implementer subagent. If the harness exposes only a known inherited model, omit the model and reasoning-effort fields under SDD's inheritance exception.
+Use this template when dispatching an implementer subagent. Follow the router’s delegation rules. Inherit a suitable role or supply an explicit model and effort together.
 
 ```
 Subagent/delegation tool (general-purpose):
   description: "Implement Task N: [task name]"
-  model: [MODEL — REQUIRED: select via working-with-subagents]
-  reasoning effort: [EFFORT — REQUIRED: set together with the model via working-with-subagents]
   prompt: |
     You are implementing Task N: [task name]
 
@@ -62,7 +60,7 @@ Subagent/delegation tool (general-purpose):
 
     ## Before Reporting Back: Self-Review
 
-    Self-review means reading your own diff, not commissioning a reviewer. The controller dispatches a fresh reviewer as soon as you report, so any reviewer you dispatch duplicates that work at full cost and its verdict counts for nothing. If you catch yourself thinking an independent check would strengthen your report, report instead. The verdict on your own work belongs to the controller.
+    Read your own diff. Report any remaining concern to the controller, who decides whether independent input is required. Do not commission another reviewer.
 
     Check your diff before reporting:
     - **Completeness:** every spec requirement and edge case implemented?
@@ -88,7 +86,5 @@ Subagent/delegation tool (general-purpose):
 ```
 
 **Placeholders:**
-- `[MODEL]` — REQUIRED: implementer model selected via `working-with-subagents`
-- `[EFFORT]` — REQUIRED: reasoning effort set together with the model via `working-with-subagents`
 - `[TASK_BRIEF]` — complete task text and shared requirements; the SDD skill's `bash <skill dir>/scripts/task-brief PLAN N`, run by absolute path, can extract them when a file is useful
 - `[directory]` — working directory for the task
