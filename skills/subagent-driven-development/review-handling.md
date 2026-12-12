@@ -1,10 +1,10 @@
 # Review handling
 
-Use the controller's inspection and any independent findings to decide the next action. The `ruling` rows in `.agents/sdd/decisions.tsv` are the only decision record.
+Use the controller's inspection and any independent findings to decide the next action.
 
 ## Rulings and escalations
 
-- **Design-settled findings.** Rule on any finding the approved design settles: fix it when the design requires the behaviour, set it aside when the design excludes it, and log a `ruling` row. A ruling never adds behaviour. Put any finding the design leaves open to the user.
+- **Design-settled findings.** Fix a finding when the design requires the behaviour and set it aside when the design excludes it. Record the [decision](../shared/execution.md#progress-and-decisions). A ruling never adds behaviour. Put any finding the design leaves open to the user.
 - **Wrong findings or missing context.** Explain mistaken findings directly; ask the user when a consequential disagreement cannot be resolved. If the reviewer lacks context, supply it and let the reviewer finish the assessment.
 - **`NEEDS_CONTEXT` and `BLOCKED`.** For `NEEDS_CONTEXT`, supply the missing requirements or code without enlarging the task. For `BLOCKED`, resolve the blocker under the approved design or ask the user; retry only when something relevant has changed.
 - **Failures and repairs.** Investigate failures against the baseline under `../shared/verification.md`. Assign repairs for failing project tests regardless of cause (stopping and reporting only on external dependencies, missing environments or destructive scope); require user agreement before unrelated refactoring or feature expansion. Verify a blocking repair together with its task, including it in any required review, and update the unaccepted task's plan instructions if necessary.
