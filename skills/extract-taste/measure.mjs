@@ -497,8 +497,12 @@ const CHECK = `(async () => {
   if (vars.length < 4) problems.push('Put the taste’s values in :root (--taste-ink, --taste-ground, --taste-sans, --taste-ease…), at least 4, and use them in the pieces.')
   const named = (re) => tpls.some((t) => re.test(t.dataset.name || ''))
   if (!named(/^Palette\\b/i)) problems.push('No “Palette · …” piece: a swatch for every colour in use, with hex, role and where it appears.')
-  if (!named(/^Fonts?\\b/i)) problems.push('No “Fonts · …” piece: a card per family with its weights and uses (skip only for a still without text).')
-  if (!named(/^Type scale\\b/i)) problems.push('No “Type scale · …” piece: every text style in use, labelled role · weight · size/line · tracking.')
+  const lettering = document.documentElement.getAttribute('data-lettering') ?? 'multiple'
+  if (!['none', 'single', 'multiple'].includes(lettering)) {
+    problems.push('Invalid data-lettering on <html>. Use none, single or multiple.')
+  }
+  if ((lettering === 'single' || lettering === 'multiple') && !named(/^Fonts?\\b/i)) problems.push('No “Fonts · …” piece: a card per family with its weights and uses (skip only for a still without text).')
+  if (lettering === 'multiple' && !named(/^Type scale\\b/i)) problems.push('No “Type scale · …” piece: every text style in use, labelled role · weight · size/line · tracking.')
   if (!named(/^Signature\\b/i)) problems.push('No “Signature · …” piece: the moment people remember from the source, drawn at full fidelity, up to 960 wide.')
   if (!named(/^Application\\b/i)) problems.push('No “Application · …” piece: the taste on an element the source does not have.')
   const kind = (t) => (/^(Layout|Signature)\\b/i.exec(t.dataset.name || '') || [''])[0].toLowerCase()
