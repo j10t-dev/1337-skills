@@ -13,7 +13,7 @@ Place validation, type narrowing, and error handling at system boundaries. Trust
 ## The pattern
 
 - **At boundaries** (CLI args, config files, external APIs, network protocols): validate, return errors, and handle defensively.
-- **Inside the system:** pass typed data, propagate errors, and skip re-validation, including one-line "just in case" guards when the port type already guarantees the fact. Never widen a known value to `unknown`, `object`, or a generic record to suit a downstream implementation, except inside a private store behind a typed API under the cast protocol in `principle-type-system-discipline`. Parameters and returns state what a function actually accepts and produces using the library's or domain's own type, never a hand-written local approximation.
+- **Inside the system:** pass typed data, propagate errors, and skip re-validation, including one-line "just in case" guards when the port type already guarantees the fact. Never widen a known value to `unknown`, `object`, or a generic record to suit a downstream implementation, except inside a private store behind a typed API under the cast protocol in [type system discipline](../principle-type-system-discipline/SKILL.md#patterns). Parameters and returns state what a function actually accepts and produces using the library's or domain's own type, never a hand-written local approximation.
 - **Across the boundary:** expose domain concepts rather than private boundary representations, keeping general mechanism inside and special-purpose policy at the edge. Keep each decoder private to its adapter and expose a domain-named parser over the input type callers actually hold (see provenance below).
 
 ## Provenance decides validation
@@ -38,7 +38,7 @@ Validation and error handling:
 - A safeguard that only gates a capability runs inside the opener that returns the capability (`openWriter(identity)`); core never reads the binding state behind it
 - Do not re-export transport, storage, framework, or wire types through the public surface
 - No redundant nil checks deep in call chains if the boundary already validated
-- Stored local data is a boundary: parse it where it is read, and report corrupt data there as a local failure
+- Stored local data is a boundary: parse it where it is read, and report corrupt data there as a local failure. Preserve the data. Resetting it requires explicit permission.
 - An application error's identity, user-facing diagnostic and persisted representation are separate contracts. Translate each at its owning boundary. Preserve an already-correct error unchanged; wrap it only when the operation adds meaning that changes handling.
 
 Code organisation:
@@ -48,7 +48,7 @@ Code organisation:
 - Scoring and assessment: pure transforms from state to results
 
 **Review blockers:** a breach of the widening, approximation or generic-check rules above, and:
-- A chained `as unknown as` or `as any as`, outside a cast that follows the protocol in `principle-type-system-discipline`
+- A chained `as unknown as` or `as any as`, outside a cast that follows the protocol in [type system discipline](../principle-type-system-discipline/SKILL.md#patterns)
 - An assertion right after an explicit widening
 - Repeated parsing or narrowing of a value that already crossed its boundary
 - An internal function returning `unknown` without a new external boundary
