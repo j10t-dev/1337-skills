@@ -9,7 +9,7 @@ description: Use when implementation is complete, all tests pass, and you need t
 
 Verify the work, apply the required review, and deliver a concise completion report without performing integration.
 
-For formal plans, read `.agents/sdd/progress.md` on entry and update it as finishing progresses.
+For formal plans, follow [formal execution](../shared/execution.md#finish). Check progress on entry and mark final review in progress before dispatch.
 
 **Core principle:** Verify -> Review -> Deliver.
 
@@ -43,7 +43,7 @@ Complete the [verification maintenance gate](../shared/verification-maintenance.
 
 Apply [review selection](../shared/review.md) to the complete verified change including maintenance. Reuse matching evidence. Record inspection for a mechanical change or an explicit waiver where granted. Otherwise use `requesting-code-review` for the selected review. Supply the run base through the feature bookmark (through `@` for pending fixes), or the exact ad hoc diff, with requirements, checks and risk evidence. A missing required verdict blocks delivery.
 
-When independent review is required and no subagent tool exists, read `../requesting-code-review/code-reviewer.md` and perform that review yourself as a separate pass over the same boundary. Label it a self-review in the delivery report and ask whether that is enough; under a formal plan, keep `Final review -> in progress` until the user accepts, then write `Final review -> complete (self-review: no subagent tool)`. If the user rejects, dispatch a reviewer when one is available.
+When independent review is required and no subagent tool exists, read `../requesting-code-review/code-reviewer.md` and perform that review yourself as a separate pass over the same boundary. Label it a self-review in the delivery report and ask whether that is enough; under a formal plan, keep `Final review -> in progress` until the user accepts, then record the self-review route at closure. If the user rejects, dispatch a reviewer when one is available.
 
 **Handling review findings:**
 
@@ -53,7 +53,9 @@ When independent review is required and no subagent tool exists, read `../reques
 - For ad-hoc work without a trail, the user's request settles findings; state the reason in the delivery report.
 - Explain mistaken findings directly, escalate blockers, and put anything still open at the cap to the user.
 
-After a clean final review of a formal plan, absorb fixes into its task commits with `jj absorb --from @ --into '<run-base>..<Feature Bookmark>'`. List what remains with `jj diff --summary -r @`: squash task files into their task commit, ask if ownership is unclear, and put files that belong to no task (notes, scratch output) to the user. Refresh completed commit IDs in the progress file; leave the run base and other features untouched. Reuse verification and review when the code is unchanged.
+After a clean final review of a formal plan, if authorised and fixes remain, absorb them into its task commits with `jj absorb --from @ --into '<run-base>..<Feature Bookmark>'`. List what remains with `jj diff --summary -r @`: squash task files into their task commit, ask if ownership is unclear, and put files that belong to no task (notes, scratch output) to the user. Refresh completed commit IDs in the progress file; leave the run base and other features untouched. Reuse verification and review when the code is unchanged.
+
+For every satisfied formal route, [close final review](../shared/execution.md#finish) once the delivered range and checks match the reviewed work. Record the actual outcome even when inspection, waiver or accepted self-review replaces a verdict.
 
 ### Step 3: Deliver completion report
 
