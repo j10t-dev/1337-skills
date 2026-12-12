@@ -7,7 +7,7 @@ description: Use when asked to create, add, or change any feature, component, or
 
 ## Overview
 
-Explore and clarify a requested change, then route it by capacity. Work that is one reviewable task, fits the current session, and has no unresolved consequential design choice takes the direct path. Everything else keeps the full design and planning path.
+Explore the requested change and apply the scope assessment below. A request for an outline alone goes to the outline branch of `writing-plans` and ends there.
 
 <HARD-GATE>
 Full-path implementation needs design approval. Implementation includes product code, scaffolding, installing dependencies, creating projects and invoking implementation skills; reading and exploration are not. The user's request authorises direct work within its scope; ask before adding scope or at a requested checkpoint.
@@ -50,7 +50,7 @@ Follow the existing stack by default, and state each significant how-choice (pla
 
 ## Internal scope assessment
 
-Capacity decides the path, not perceived difficulty. The direct path is the default. Use the full path when any of these conditions holds:
+Use the direct path for one reviewable task that fits this session and has no unresolved consequential choice. Take the full path if it exceeds this capacity or any of these conditions holds:
 
 1. The work decomposes into more than one task that must land as separate commits.
 2. More than one defensible approach remains, and the choice has consequences beyond this change.
@@ -109,8 +109,8 @@ Before sharing the written design, self-review it for:
 - conformance to `design-document-template.md`, including its programme-design and change-control checks;
 - enough detail for a plan writer with no session history.
 
-Fix any issue found by self-review. Then load `requesting-document-review` and run it with `type=design` and no design reference. This review is mandatory.
+Fix defects found by self-review. Use [review selection](../shared/review.md). Self-check first. If independent review is required, run `requesting-document-review` with `type=design`, the template and approval context. Proceed within user approval on approved or converged. On unresolved or unavailable, report the outstanding issues and pause dependent work.
 
-Present the written design alongside the review report's list of calls settled without the user so the user can check them while reading. Existing approval covers unchanged decisions; ask for approval of material revisions, apply corrections, and repeat affected checks.
+Present the written design with any calls settled without the user and any required review outcome so the user can check them while reading. Existing approval covers unchanged decisions; ask for approval of material revisions, apply corrections, and repeat affected checks.
 
 Once approved, invoke `writing-plans`. This is the full path's terminal state.
