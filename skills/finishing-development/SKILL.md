@@ -49,8 +49,7 @@ When independent review is required and no subagent tool exists, read `../reques
 
 - Triage findings under `receiving-code-review`, within the rounds and five-round cap of `../subagent-driven-development/review-handling.md`; re-read `review-handling.md` before each fix pass.
 - Under a formal plan, record `Final review -> in progress (fix round N of 5)` in `.agents/sdd/progress.md`.
-- Under a formal plan or when a trail exists, log to `.agents/sdd/decisions.tsv` under `../show-me-your-work/SKILL.md`: a `ruling` row for each finding or Declined-to-judge line the approved design settles, a `fix` row when a fix round opens, and a `review` row with the final outcome.
-- For ad-hoc work without a trail, the user's request settles findings; state the reason in the delivery report.
+- Record formal [decisions and outstanding actions](../shared/execution.md#progress-and-decisions) for findings and Declined-to-judge lines. For ad-hoc work, use the user's request to settle findings and state the reasons in the delivery report.
 - Explain mistaken findings directly, escalate blockers, and put anything still open at the cap to the user.
 
 After a clean final review of a formal plan, if authorised and fixes remain, absorb them into its task commits with `jj absorb --from @ --into '<run-base>..<Feature Bookmark>'`. List what remains with `jj diff --summary -r @`: squash task files into their task commit, ask if ownership is unclear, and put files that belong to no task (notes, scratch output) to the user. Refresh completed commit IDs in the progress file; leave the run base and other features untouched. Reuse verification and review when the code is unchanged.
@@ -63,19 +62,7 @@ Deliver only when required checks pass and review is complete, or state the limi
 
 Confirm the review decision, required verdicts and evidence cover the delivered scope. Return to Step 2 for gaps. Confirm the maintenance gate's result covers the final state. If it is missing or invalidated, complete it and review any resulting edits before delivery; entering directly at Step 3 does not bypass the gate.
 
-When `.agents/sdd/decisions.tsv` holds a row for this run's id, run the closing sequence under `../show-me-your-work/SKILL.md` ("Stopping and resuming") before writing the report:
-
-1. Audit this run's rows against the transcript.
-2. Derive the scope's operative ruling rows.
-3. Apply the trail skill’s independent review trigger and record the actual outcome.
-4. Log the `stop` row.
-
-Keep the report concise and include:
-
-- the outcome and checked scope;
-- the scope's operative ruling rows in order (or, without a trail, the rulings stated during review);
-- any Declined-to-judge lines left for the user;
-- when independent trail review was requested or triggered, the closing `reviewed by` line and `Attention` block.
+Report the outcome, checked scope, current rulings with reasons and any Declined-to-judge lines left for the user. Under a formal plan, keep delivery as the next action in `progress.md` until the report is ready. On resume, check whether the report was sent before repeating the handover.
 
 **Do not perform integration operations** (rebase shared work, move bookmarks, submit externally, create or update PRs, or advance the target bookmark) unless the user explicitly asks. The user controls final jj/git-colocated integration.
 

@@ -9,7 +9,7 @@ Use a fresh implementer per task. Follow [delegation bounds](../using-skills/SKI
 
 The approved design is the source of truth. Follow the plan; ask before adding behaviour or architecture. Execute authorised tasks without routine continuation prompts.
 
-Rule on conflicts, ambiguities and reviewer findings that the approved design settles, and log each as a `ruling` row in `.agents/sdd/decisions.tsv` under `../show-me-your-work/SKILL.md`. A ruling never adds behaviour. Ask the user about anything the design leaves open, about a `BLOCKED` you cannot resolve, and at the fix cap.
+Rule on conflicts, ambiguities and reviewer findings that the approved design settles. Record each [decision](../shared/execution.md#progress-and-decisions). A ruling never adds behaviour. Ask the user about anything the design leaves open, about a `BLOCKED` you cannot resolve, and at the fix cap.
 
 ## Dispatch
 

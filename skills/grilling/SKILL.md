@@ -28,6 +28,6 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
 
 Look up available facts before asking. Inspect related sources inline or split independent enquiries under [using-skills](../using-skills/SKILL.md). Put decisions to the user and wait.
 
-When terminology or architecture comes up, use [domain modelling](../domain-modeling/SKILL.md). Record agreed terms and approved decisions only within authorised paths. Otherwise offer the wording in chat. Keep unresolved choices open.
+When a term or design choice is ambiguous, test it against a concrete example. Record agreed terms and approved decisions only within authorised paths. Otherwise offer the wording in chat. Keep unresolved choices open.
 
 Finish when the user confirms the shared understanding. Record the decisions and remaining uncertainties. Implementation needs its own authority.

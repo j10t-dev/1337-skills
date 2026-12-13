@@ -41,6 +41,6 @@ A skill reads the section for the harness it is running in; no canonical skill n
 
 When the harness exposes an active conversation id directly (as in Antigravity), resolve it through the id-to-path rule immediately. Otherwise, the active session is the newest candidate whose opening prompt, trimmed, is a prefix of or equal to the active session's first live user request, trimmed, excluding the injected context listed above. Harnesses may expand slash commands or append attachments after the typed text. Read candidate metadata and opening prompts only; avoid unrelated conversation bodies.
 
-Look up the session once, when writing the first trail row. Keep its id and absolute transcript path in working context. Later turns, compaction and harness resume use the id-to-path rule instead of repeating the opening-prompt lookup. Strip a run suffix such as `-2` or `-3` before resolving the session id; keep the native session id intact. If the log already contains the session id and the controller has lost its run id, take the next unused suffix.
+Keep the native session id and absolute transcript path in working context. Later turns, compaction and harness resume use the id-to-path rule instead of repeating the opening-prompt lookup.
 
-When no candidate matches, `reflect` stops and says so; a trail run uses the label `<yyyy-mm-dd>-<request slug>-<uuid>` with a fresh random UUID from `uuidgen --random` for each new run, and its hand-back records that the audit and review were unavailable. Treat an unlisted harness the same way rather than guessing its transcript layout.
+When no candidate matches, report the missing transcript and stop work that requires one. Treat an unlisted harness the same way rather than guessing its transcript layout.

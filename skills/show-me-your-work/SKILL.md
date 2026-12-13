@@ -32,13 +32,13 @@ Use the helper `bash <skill dir>/scripts/log.sh <absolute logfile> <run> <scope>
 
 Log decision points and checkpoints, not every action: a fork chosen, a unit completed with its verification result, a pivot or revert with its trigger, a blocker surfaced, a gate fixed. For loop runs, one row per iteration. Skip the trivial and self-evident.
 
-Every checkpoint row carries a why or evidence that the plan ledger lacks: verdict summaries, commit IDs, elapsed times, reasons.
+Each checkpoint adds evidence or reasoning beyond the plan's progress record. Log the baseline, verified task outcomes, fix rounds, blockers and review verdicts as they occur. For a pending dispatch, log a `wait` row with its role, ID and elapsed time after the previous dispatch duration for that role in this run, or 15 minutes for the first, then at each doubling.
 
 A run is one session transcript, including its later turns, a compaction of it and a harness-level resume of the same session; a new session or a replacement agent is a new run. Plan scope is every row whose scope is the plan path; run scope is every row whose run is the id. Two sessions may write at once; attribution never reads a neighbouring row.
 
 ### Rulings
 
-A ruling row has phase `ruling`, decision `<what>`, why `<design clause>`, evidence `<design path>#<section>`, and result `applied` or `set aside`. These rows are the only ruling record. Ad-hoc work with no trail states rulings in the report instead.
+A ruling row has phase `ruling`, decision `<what>`, why `<design clause>`, evidence `<design path>#<section>`, and result `applied` or `set aside`. Use `open` until the outcome is known. The log explains the history. Formal plans recover from [progress and decisions](../shared/execution.md#progress-and-decisions) independently of this log.
 
 ## Where it lives
 

@@ -29,7 +29,7 @@ ts	run	scope	phase	decision	why	evidence	result
 
 ## Audit the log against the transcript
 
-At the end of the run, before handing back, check the log told the truth. Find this run's transcript through [../../shared/transcripts.md](../../shared/transcripts.md); read only its first line, its last 200 lines or 64 KB (whichever is smaller), and search hits for each in-scope row's decision text. Walk this run's rows (those whose `run` cell is this run's id) against what actually happened:
+At delivery, find this run's transcript through [session lookup](../../shared/transcripts.md). Resolve the native session id without any suffix added to distinguish runs. Read only its first line, its last 200 lines or 64 KB (whichever is smaller), and search hits for each in-scope row's decision text. Walk this run's rows (those whose `run` cell is this run's id) against what actually happened:
 
 - Every row maps to a real decision or action.
 - Every row's evidence resolves and shows what the row claims.
@@ -37,7 +37,7 @@ At the end of the run, before handing back, check the log told the truth. Find t
 
 Correct the log, not the story. Never edit or remove a row, even an invented one: supersede any row whose decision, claim, or evidence is wrong with what actually happened and a resolving pointer. If this run's own work shows an event is wrong, supersede it like any wrong call.
 
-Whenever `finishing-development` runs for the work, its Step 3 owns this audit and the review below, audit first; run them yourself only when the run ends without it.
+When this skill is active, the controller owns closure. After the work's checks and required verdicts, complete this audit, any required trail review and the delivery `stop` row before sending the final report. Do this once, whether or not a separate finishing workflow runs.
 
 ## Cross-model review of the trail
 
@@ -66,4 +66,4 @@ Read top to bottom, follow the evidence pointers, spot-check. GitHub renders a c
 
 ## Composing this skill
 
-Other skills route their audit trail here instead of inventing one. Reference it by name and let it own the format. Don't restate the columns.
+This skill owns the audit format and closes its own log. Other workflows can keep their own progress records without reading or writing this file.
