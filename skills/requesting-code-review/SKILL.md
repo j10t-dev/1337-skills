@@ -39,16 +39,19 @@ Reuse reviews of unchanged code and requirements. Use `verification-before-compl
 
 Before a final feature or ad-hoc completion review, complete the [verification maintenance gate](../shared/verification-maintenance.md). Include its result and all maintenance edits in the review boundary. Intermediate task reviews do not trigger this gate.
 
-**2. Dispatch code-reviewer subagent:**
+**2. Dispatch reviewer(s):**
 
-Use the current harness's subagent/delegation tool with the code-reviewer type if available, filling the template at `code-reviewer.md`. Supply `CODE_PRINCIPLES` as absolute skill paths and the decisions they bear on, or None.
+Fill the template at `code-reviewer.md`, supplying `CODE_PRINCIPLES` as absolute skill paths and the decisions they bear on, or None.
+
+- **Final feature and ad-hoc reviews:** fan out the filled prompt through `council` (all three default providers, read-only, fresh context, in parallel) and synthesise the findings into one round verdict. Use a single reviewer only if the user explicitly asks for one or accepts fewer providers after `council` reports unavailability.
+- **Per-task SDD reviews:** dispatch one fresh task reviewer under `subagent-driven-development` and `working-with-subagents`.
 
 Use absolute paths. Expand `$DOCS_ROOT`, `$projectName` and `~` before dispatch; reviewers do not inherit your environment. See `../shared/docs-root.md` for docs-root rules.
 
 **3. Act on feedback:**
 - Communicate disagreements directly, using implementer or reviewer evidence as needed.
-- Fix genuine code defects and re-review the smallest scope that proves resolution until clean. Escalate actual blockers; under a formal plan the five-round cap in `../subagent-driven-development/review-handling.md` ends the loop by putting the open findings to the user.
-- Broader repair scope requires user agreement, not merely a review finding.
+- Fix genuine code defects and any failing project tests, then re-review the smallest scope that proves resolution until clean. Escalate actual blockers; under a formal plan the five-round cap in `../subagent-driven-development/review-handling.md` ends the loop by putting the open findings to the user.
+- Unrelated refactoring or feature additions require user agreement, not merely a review finding.
 - Return reviews in responses, not forced files.
 
 ## Example

@@ -1,6 +1,7 @@
 ---
 name: maintain-formal-verification-skill
-description: "Use when the completion gate selects affected formal properties or covered code, or for /maintain-formal-verification-skill and requests to check whether a model still describes the code."
+description: Audit and update project-local formal verification models and properties against code changes.
+disable-model-invocation: true
 ---
 
 # Maintain a formal verification skill

@@ -46,7 +46,7 @@ Assess scope before detailed questions. If the request spans independent subsyst
 
 ### Choices and visuals
 
-Follow the existing stack by default, and state each significant how-choice (platform, language, library, dependency, storage) in one line. When a decision concerns something the user will see (a screen, layout, CLI output, flow, or structure), show it as a text mockup or a `drawing-diagrams` diagram.
+Follow the existing stack by default, and state each significant how-choice (platform, language, library, dependency, storage) in one line. When a decision concerns something the user will see (a screen, layout, CLI output, flow, or structure), show it as a text mockup or a diagram rendered via `../drawing-diagrams/SKILL.md`.
 
 ## Internal scope assessment
 

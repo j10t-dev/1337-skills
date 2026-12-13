@@ -1,6 +1,7 @@
 ---
 name: why
-description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Investigates repository history, project documents and relevant linked discussions, then returns cited findings with explicit confidence. Use how for runtime behaviour."
+description: Investigate design rationale, history and regressions with cited evidence and explicit confidence levels.
+disable-model-invocation: true
 ---
 
 # Why
@@ -29,7 +30,7 @@ jj log -p -r 'files(root:"<file>")'                        # file history with p
 jj log -r 'files(root:"<file>")' -n 20                     # recent commits with PR numbers
 jj log -r <commit> --no-graph -T description               # extract PR numbers from description
 
-# GitHub repositories when gh is available (otherwise use the repo's existing host tools)
+# Pull requests and issues: prefer the harness's built-in PR/issue tools; fall back to gh only when none are exposed
 gh pr view <number> --json title,body,author,createdAt,mergedAt,labels,closingIssuesReferences,comments,reviews
 ```
 

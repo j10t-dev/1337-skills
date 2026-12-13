@@ -9,7 +9,7 @@ description: Use when design is complete and you need detailed implementation ta
 
 Write implementation plans for an engineer with no session history. Specify the simplest implementation that satisfies the approved design using whichever form is clearest and most compact: code, precise instructions, or references to inspected existing code. Settle implementation choices during planning. Supply exact files, interfaces, concrete tests, and verification for each reviewable task. DRY, YAGNI, TDD.
 
-@../shared/docs-root.md
+Read `../shared/docs-root.md` for document locations and naming before writing the plan.
 
 **Before writing:**
 - Read the design file to understand architecture and design decisions.
@@ -125,7 +125,7 @@ Make every extracted brief self-sufficient: copy exact values, signatures, cases
 - **Binding.** Behaviour, scenario, observable outcome, dependencies, files, public contracts, security properties, architectural boundaries, exclusions, and explicitly required decisions or snippets constrain implementation. Include exact consumed and produced names, parameters, return and error contracts, and boundary decisions. Escalate consequential redesign for controller resolution and any required user approval.
 - **Implementation choices.** Specify the approach, components to reuse, integration edits, and consequential algorithm, dependency, or ordering decisions. Use code when it is clearest and most compact; use exact edit instructions or named existing implementations when copying bodies adds repetition. Keep short, useful snippets, supply concrete test bodies and fixtures with independent expectations, and avoid prose that repeats the code. Missing production bodies are acceptable when the rest of the specification settles the choices.
 - **Implementation discretion.** Implementers may extract small local helpers for demonstrated duplication or reuse suitable existing code the planner missed after checking its contract and reporting the substitution. Adjustments must preserve approved behaviour, responsibilities, interfaces, and dependency constraints; escalate consequential changes or unresolved conflicts to the controller.
-- **Cases and verification.** Specify actual inputs, preconditions, expected results, and side effects. Use one parameterised case table for inputs exercising the same behaviour and separate tests for distinct behaviours. Derive expectations independently of implementation (see @../test-driven-development/writing-good-tests.md). Require TDD RED before implementation, focused GREEN, and integrated outcome verification with exact commands and expected results; label illustrative commands clearly. Apply TDD's prose/configuration exception where no useful executable test exists, keeping required project checks.
+- **Cases and verification.** Specify actual inputs, preconditions, expected results, and side effects. Use one parameterised case table for inputs exercising the same behaviour and separate tests for distinct behaviours. Derive expectations independently of implementation (see ../test-driven-development/writing-good-tests.md). Require TDD RED before implementation, focused GREEN, and integrated outcome verification with exact commands and expected results; label illustrative commands clearly. Apply TDD's prose/configuration exception where no useful executable test exists, keeping required project checks.
 
 ### Representative task
 

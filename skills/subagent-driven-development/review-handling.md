@@ -7,7 +7,7 @@ Use the reviewer's technical findings to decide the next action. The `ruling` ro
 - **Design-settled findings.** Rule on any finding the approved design settles: fix it when the design requires the behaviour, set it aside when the design excludes it, and log a `ruling` row. A ruling never adds behaviour. Put any finding the design leaves open to the user.
 - **Wrong findings or missing context.** Explain mistaken findings directly; ask the user when a consequential disagreement cannot be resolved. If the reviewer lacks context, supply it and let the reviewer finish the assessment.
 - **`NEEDS_CONTEXT` and `BLOCKED`.** For `NEEDS_CONTEXT`, supply the missing requirements or code without enlarging the task. For `BLOCKED`, resolve the blocker under the approved design or ask the user; retry only when something relevant has changed.
-- **Failures and repairs.** Investigate failures against the baseline and agree out-of-scope repairs with the user before assigning them. Review an agreed blocking repair together with its task, and update the unaccepted task's plan instructions if necessary.
+- **Failures and repairs.** Investigate failures against the baseline under `../shared/verification.md`. Assign repairs for failing project tests regardless of cause (stopping and reporting only on external dependencies, missing environments or destructive scope); require user agreement before unrelated refactoring or feature expansion. Review a blocking repair together with its task, and update the unaccepted task's plan instructions if necessary.
 
 ## Fix rounds
 

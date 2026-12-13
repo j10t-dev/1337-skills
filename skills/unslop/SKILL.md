@@ -1,15 +1,12 @@
 ---
 name: unslop
-description: Use when writing or editing any human-facing prose, including ordinary conversational replies, docs, designs, plans, commit messages and PR descriptions.
+description: Clean AI tells, puffery and style bloat from docs, designs, plans, PR descriptions and substantial human-facing prose.
+disable-model-invocation: true
 ---
 
 # Unslop
 
-Scan, rewrite while preserving meaning and intended tone, then self-audit for AI tells. Apply this to ordinary replies as well as substantial prose.
-
-## Voice
-
-Have opinions and react to facts. Vary sentence rhythm, acknowledge complexity, use "I" when it fits, and allow some informal structure. Be specific rather than sterile or generically concerned.
+Scan, rewrite while preserving meaning and intended tone, then self-audit for AI tells. Use this for docs, designs, plans, commit messages, PR descriptions and substantial human-facing prose; standing project instructions govern ordinary conversational tone.
 
 ## Content and language
 
