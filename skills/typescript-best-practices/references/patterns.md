@@ -75,17 +75,19 @@ Even length, as pairs. TypeScript has no refinement types (no `arr.length % 2 ==
 type Pairs<T> = [T, T][];
 ```
 
-A time range, as start plus duration:
+A raw number permits negative and non-finite durations. Only successful results from this constructor guarantee a finite, non-negative duration at construction.
 
 ```ts
-// Don't: start <= end holds only by convention
-type TimeRange = { start: Date; end: Date };
+import { Option } from "effect";
 
-// Do: a negative range can't be written; derive end when needed
 type TimeRange = { start: Date; durationMs: number };
-```
 
-Keep `durationMs` a plain number. Brand it (per Branded types) only if a raw number could be passed where a duration is expected, not by reflex. A `Pairs<T>` is an even-length list under the interpretation you give it, the same way `{ start, durationMs }` is a range. Pick the representation that makes the bad state unconstructable, then expose the reading you need on top (`pairs.flat()`, a `rangeEnd()` helper).
+function makeTimeRange(start: Date, durationMs: number): Option.Option<TimeRange> {
+  return Number.isFinite(durationMs) && durationMs >= 0
+    ? Option.some({ start, durationMs })
+    : Option.none();
+}
+```
 
 ## Simplest total type
 
@@ -164,7 +166,7 @@ function parseUser(data: unknown): Effect.Effect<User, Schema.SchemaError> {
 }
 ```
 
-Where TypeScript cannot express an invariant the code already holds, the cast follows the protocol in `principle-type-system-discipline`. `// SAFETY:` says where the value comes from, which invariant guarantees it and why TypeScript cannot see it; `Verified by:` names the test that fails if the invariant breaks; an `// oxlint-disable-next-line <rule>` line is added only where a configured rule fires, and the baseline configuration has no assertion rule. Here a registry holds values of different types, one per key, and a Map cannot tie a stored value's type to its key's type parameter. `Key` is invariant in `T` through `valueType`, a member that exists only in the type, so a `Key<number>` cannot be widened to `Key<string | number>` to store a string:
+Follow the [cast protocol](../../principle-type-system-discipline/SKILL.md#patterns). Here a registry holds values of different types, one per key, and a Map cannot tie a stored value's type to its key's type parameter. `Key` is invariant in `T` through `valueType`, a member that exists only in the type, so a `Key<number>` cannot be widened to `Key<string | number>` to store a string:
 
 ```ts
 import { Option, type Types } from "effect";

@@ -11,6 +11,14 @@ Before responding or acting, invoke skills requested by the user, matching the c
 
 Use process skills before implementation skills. Invoke `brainstorming` before entering plan mode if brainstorming has not already occurred. Follow skills without announcing invocation. Track applicable checklists in the harness, or briefly in chat if no tracker exists, unless the active skill specifies a durable progress file.
 
+## Delegation
+
+Work inline unless independent judgement, isolated context or parallel investigation improves the result. Follow [review selection](../shared/review.md) when a workflow needs a verdict.
+
+1. Give each worker a bounded assignment, necessary tools, writable paths, exclusions, applicable principles and checks. Start independent work with a clean context. Reviewers are read-only. Further delegation needs controller permission.
+2. Inherit a suitable role. Respect named models and effort. For an override check the available catalogue and set the model and a supported effort together. Report unavailable choices.
+3. Keep shared-copy writes serial. Use completion events and bounded waits while continuing independent work. Retrieve missing or truncated reports and reconcile live state before accepting or redispatching. Never duplicate active work. Inspect the result and required verdicts.
+
 ## Code principles
 
 Before making or reviewing code decisions, map the task's concerns to the applicable principles:

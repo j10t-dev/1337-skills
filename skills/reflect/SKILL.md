@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: "Review the active session transcript with three parallel reviewers and route durable learnings into skill edits."
+description: "Review the active session transcript through three lenses and route durable learnings into skill edits."
 disable-model-invocation: true
 ---
 
@@ -14,21 +14,13 @@ Invoke when the user says "reflect" or "/reflect". Skip when the conversation is
 
 Locate this conversation's transcript with the rules in [../shared/transcripts.md](../shared/transcripts.md), applying that reference's active-session selection rule. If none matches, stop and say so.
 
-## 2. Spawn three reviewers in parallel
+## 2. Examine the evidence
 
-Dispatch three reviewers in parallel under `working-with-subagents`; reviewers need the tools the harness exposes to look up what the transcript references.
-
-| Lens | Tier | Prompt template |
-|---|---|---|
-| Judgement | strongest | `references/judgment-reviewer.md` |
-| Tooling | standard | `references/tooling-reviewer.md` |
-| Divergent | strongest | `references/divergent-reviewer.md` |
-
-Pass each template verbatim, substituting the transcript path where marked. Reviewers return findings in their responses.
+Apply [review rules](references/review-rules.md) across all three lenses, [judgement](references/judgment-reviewer.md), [tooling](references/tooling-reviewer.md) and [divergent](references/divergent-reviewer.md). Work inline or use [bounded delegation](../using-skills/SKILL.md) for independent perspectives. Supply each reader with the shared rules, the chosen prompt and the resolved transcript path. No further delegation.
 
 ## 3. Synthesise
 
-Dispatch one synthesiser on the strongest tier with `references/synthesizer.md`, inlining each reviewer's full output where marked. It returns an Accepted / Rejected / Backlog list.
+Apply [the synthesis criteria](references/synthesizer.md) to all three sets of findings. Supply the shared rules, evidence and outputs if a separate context helps. Do not count three passes by one reader as independent corroboration.
 
 ## 4. Structural enforcement check
 
@@ -36,7 +28,7 @@ Move any Accepted item that a lint rule, script, metadata flag, or runtime check
 
 ## 5. Apply
 
-Present the synthesiser's full Accepted / Rejected / Backlog output and wait for explicit approval before applying any Accepted edit. The user picks the subset and may redirect routings. Skill changes affect every future agent in the org. Do not auto-apply.
+Present the full Accepted / Rejected / Backlog output and wait for explicit approval before applying any Accepted edit. The user picks the subset and may redirect routings. Skill changes affect every future agent in the org. Do not auto-apply.
 
 List each Backlog item in your reply; only the Accepted list waits for approval.
 

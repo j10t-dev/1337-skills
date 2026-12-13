@@ -10,8 +10,10 @@ Code explains itself to the long-term maintainer. The bar is whether a strong de
 
 Read the disclosed references only when their branch applies:
 
-- New modules, non-trivial implementation, code review, refactoring, API design or failure-handling design: [references/details.md](references/details.md)
-- Choosing, questioning or reviewing names: [naming-examples.md](naming-examples.md)
+- Structure and responsibility decisions use [flow and layout](references/details.md#flow-and-layout).
+- Naming decisions use [naming rules](references/details.md#naming-rules) and [examples](naming-examples.md).
+- Before introducing an abstraction, check [reuse and cost](references/details.md#abstraction-cost-and-reuse) and [scope](references/details.md#scope-and-size). Keep migrations within the approved scope.
+- For errors, recovery, stored data or compatibility, use [failures and compatibility](references/failures-and-compatibility.md).
 - Writing, changing or reviewing tests: [writing-good-tests.md](../test-driven-development/writing-good-tests.md)
 
 ## Core defaults
@@ -19,7 +21,7 @@ Read the disclosed references only when their branch applies:
 1. **Entry point first, phases at a glance.** Put the exported operation or public contract right after imports wherever the language allows either order, with its body reading like a table of contents in requirement order and helpers plus supporting types following in call order below.
 2. **Public doc comments, no inline clutter.** Give every exported symbol and public member a concise doc block stating caller-visible constraints, failures, side effects or invariants (never restating the name or describing past code); re-exports rely on the original's block. Treat inline comments as a last resort for facts code cannot express.
 3. **One concept, one literal name.** Use literal domain nouns and whole-job verbs everywhere (types, fields, tests, errors, stored keys, glossary). Avoid metaphors, generic lifecycle verbs (`prepare`, `bootstrap`), and unnecessary qualifiers.
-4. **Reuse first, one idiom per mechanism.** Check existing codebase, runtime and installed libraries before writing code. Keep one import form and one error/result idiom everywhere; delete unused wrappers, redundant fields and misusable parameters rather than renaming them.
+4. **Reuse first, one idiom per mechanism.** Check existing codebase, runtime and installed libraries before writing code. Keep the established import and error conventions. Limit simplification and style changes to the authorised scope.
 5. **Typed, actionable failures.** Catch only expected failures, tag each variant with typed context, map failures to exit codes and messages in one place, and write calm, searchable error messages naming the failed operation, reason and next step.
 6. **Earned size and zero speculative compatibility.** Build for the requirement and shown threats only. Fewer lines and more readable is the tiebreaker; before a first release with no external users, rename directly rather than adding migrations or shims. Keep tolerances for third-party data and point-of-effect guards for live authorisation, resource state or destructive targets.
 7. **Tests read as specifications.** Nested `describe` groups, `GIVEN … WHEN … THEN …` names matching assertions, whole-value assertions, and local scenario fixtures.

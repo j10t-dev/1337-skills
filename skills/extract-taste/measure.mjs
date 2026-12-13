@@ -100,12 +100,25 @@ async function withPage(fn) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-const timeout =(p, ms) => Promise.race([p, sleep(ms).then(() => undefined)])
 
 async function go(send, events, url) {
   const loaded = events('Page.loadEventFired')
-  await send('Page.navigate', { url })
-  await timeout(loaded, 30_000)
+  const navigation = await send('Page.navigate', { url })
+  if (navigation.errorText) {
+    const target = new URL(url)
+    let location = target.origin
+    if (target.protocol === 'file:') location = target.href.split(/[?#]/)[0]
+    else if (location === 'null') location = `scheme ${target.protocol}`
+    throw new Error(`Could not navigate to ${location} (${navigation.errorText})`)
+  }
+  // Fragment navigation can keep the previous viewport's DOM and never emit load.
+  if (!navigation.loaderId) await send('Page.reload')
+  let timer
+  try {
+    await Promise.race([loaded, new Promise(resolve => { timer = setTimeout(resolve, 30_000) })])
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 async function evaluate(send, expression) {
@@ -243,23 +256,29 @@ function digestMarkdown(d) {
   ].join('\n')
 }
 
-// A consent banner covers the page in every screenshot: accept it once, if one is obvious
-const CONSENT = `(() => {
-  // any language: accept first, else reject (either clears the banner), else hide it
-  const accept = /^(accept|allow|agree|i agree|got it|ok|okay|accepter|tout accepter|j'accepte|autoriser|d'accord|akzeptieren|alle akzeptieren|zustimmen|einverstanden|aceptar|acepto|accetta|accetto|aceitar|accepteren|akkoord|godkänn|hyväksy)\\b/i
-  const reject = /^(reject|decline|deny|refuser|tout refuser|ablehnen|alle ablehnen|rechazar|rifiuta|rejeitar|weigeren)\\b/i
-  const btns = [...document.querySelectorAll('button, a[role=button], [role=button], input[type=button], input[type=submit]')]
-    .filter((el) => el.getBoundingClientRect().width > 0)
-    .map((el) => ({ el, t: (el.textContent || el.value || '').trim().replace(/\\s+/g, ' ') }))
-    .filter((b) => b.t.length <= 40)
-  const b = btns.find((b) => accept.test(b.t)) || btns.find((b) => reject.test(b.t))
-  if (b) { b.el.click(); return b.t }
-  const banners = [...document.querySelectorAll('body *')].filter((el) => {
-    const cs = getComputedStyle(el)
-    return (cs.position === 'fixed' || cs.position === 'sticky') && /cookie|consent|gdpr|rgpd|privacy|datenschutz|confidentialit/i.test(el.textContent || '') && el.getBoundingClientRect().height > 40 && el.getBoundingClientRect().top > 60
-  })
-  banners.forEach((el) => el.style.setProperty('display', 'none', 'important'))
-  return banners.length ? 'hid a consent banner' : ''
+// Hide confirmed consent overlays locally, then scroll and settle before measuring the view.
+const SETTLED_VIEW = String.raw`(async () => {
+  const identifiers = new Set(['cookie-consent', 'cookie-banner', 'consent-dialog'])
+  const adjusted = []
+  for (const dialog of document.querySelectorAll('dialog, [role="dialog"]')) {
+    const tokens = [dialog.id, ...dialog.classList]
+    if (!tokens.some(token => identifiers.has(token.toLowerCase()))) continue
+    const style = getComputedStyle(dialog)
+    if (style.position !== 'fixed' && style.position !== 'sticky') continue
+    const {width, height} = dialog.getBoundingClientRect()
+    if (!width || !height || style.visibility !== 'visible' || style.opacity === '0') continue
+    if (dialog.checkVisibility && !dialog.checkVisibility({opacityProperty: true, visibilityProperty: true})) continue
+    if (!/\b(cookies?|privacy)\b/i.test(dialog.innerText)) continue
+    dialog.style.setProperty('visibility', 'hidden', 'important')
+    // Finish only the visibility transition we triggered, including any delay.
+    for (const animation of dialog.getAnimations()) {
+      if (animation.transitionProperty === 'visibility') animation.finish()
+    }
+    adjusted.push(dialog)
+  }
+  const height = await ${SETTLE}
+  const hidden = adjusted.some(dialog => getComputedStyle(dialog).visibility === 'hidden')
+  return {height, overlay: hidden ? 'hidden' : 'unchanged'}
 })()`
 
 // The first screen's actions, at rest and hovered: states the digest can only list
@@ -364,12 +383,7 @@ async function site(url, out) {
     await viewport(send, 1440, 900)
     await go(send, events, url)
     await sleep(2500)
-    const consent = await evaluate(send, CONSENT)
-    if (consent) {
-      await sleep(800)
-      await evaluate(send, 'document.activeElement?.blur?.()') // a closed banner hands focus to the page: no stray ring in the shots
-    }
-    const height = await evaluate(send, SETTLE)
+    const {height, overlay: desktop} = await evaluate(send, SETTLED_VIEW)
     const files = []
     const slices = Math.min(8, Math.ceil(height / 900))
     for (let i = 0; i < slices; i++) {
@@ -380,20 +394,21 @@ async function site(url, out) {
     const hovers = await hoverShots(send, out)
     const digest = await evaluate(send, DIGEST)
     writeFileSync(join(out, 'digest.json'), JSON.stringify(digest, null, 2))
-    const md = digestMarkdown(digest)
-    writeFileSync(join(out, 'digest.md'), md)
 
+    const desktopMarkdown = digestMarkdown(digest) + `\n\n## Consent overlays\n\ndesktop: ${desktop}\n`
+    writeFileSync(join(out, 'digest.md'), desktopMarkdown)
     await viewport(send, 390, 844, true, 2)
     await go(send, events, url)
     await sleep(2500)
-    const mh = await evaluate(send, SETTLE)
+    const {height: mh, overlay: phone} = await evaluate(send, SETTLED_VIEW)
     for (let i = 0; i < Math.min(2, Math.ceil(mh / 844)); i++) {
       const f = join(out, `phone-${i + 1}.png`)
       await screenshot(send, f, { x: 0, y: i * 844, width: 390, height: Math.min(844, mh - i * 844) })
       files.push(f)
     }
+    const md = desktopMarkdown + `\nphone: ${phone}\n`
+    writeFileSync(join(out, 'digest.md'), md)
     console.log(md)
-    if (consent) console.log(`\nClicked "${consent}" on a consent banner before capturing.`)
     if (hovers.length) console.log('\nHover, before and after (element · its transition):\n' + hovers.join('\n'))
     console.log(`\nScreens (${height}px desktop page; ${slices} slices of 900px${height > slices * 900 ? ', rest not captured' : ''}):\n` + files.join('\n'))
     console.log(`Digest: ${join(out, 'digest.json')}`)
@@ -482,8 +497,12 @@ const CHECK = `(async () => {
   if (vars.length < 4) problems.push('Put the taste’s values in :root (--taste-ink, --taste-ground, --taste-sans, --taste-ease…), at least 4, and use them in the pieces.')
   const named = (re) => tpls.some((t) => re.test(t.dataset.name || ''))
   if (!named(/^Palette\\b/i)) problems.push('No “Palette · …” piece: a swatch for every colour in use, with hex, role and where it appears.')
-  if (!named(/^Fonts?\\b/i)) problems.push('No “Fonts · …” piece: a card per family with its weights and uses (skip only for a still without text).')
-  if (!named(/^Type scale\\b/i)) problems.push('No “Type scale · …” piece: every text style in use, labelled role · weight · size/line · tracking.')
+  const lettering = document.documentElement.getAttribute('data-lettering') ?? 'multiple'
+  if (!['none', 'single', 'multiple'].includes(lettering)) {
+    problems.push('Invalid data-lettering on <html>. Use none, single or multiple.')
+  }
+  if ((lettering === 'single' || lettering === 'multiple') && !named(/^Fonts?\\b/i)) problems.push('No “Fonts · …” piece: a card per family with its weights and uses (skip only for a still without text).')
+  if (lettering === 'multiple' && !named(/^Type scale\\b/i)) problems.push('No “Type scale · …” piece: every text style in use, labelled role · weight · size/line · tracking.')
   if (!named(/^Signature\\b/i)) problems.push('No “Signature · …” piece: the moment people remember from the source, drawn at full fidelity, up to 960 wide.')
   if (!named(/^Application\\b/i)) problems.push('No “Application · …” piece: the taste on an element the source does not have.')
   const kind = (t) => (/^(Layout|Signature)\\b/i.exec(t.dataset.name || '') || [''])[0].toLowerCase()

@@ -35,17 +35,18 @@ Track each subskill at levels 0-5:
     0 unaware . 1 heard of it . 2 can follow along . 3 can do with help
     4 can do independently . 5 can teach it / handle edge cases
 
-Render the map as ASCII after every level change, and whenever the user asks for
-progress:
+After each level change or progress request, divide the sum of levels by five times the
+number of subskills. Weight each subskill equally. Round the displayed percentage once.
+For each ten-block bar, round ten times its unrounded fraction to the nearest whole block.
 
-    Topic: <topic>                          overall: ######.... 58%
+    Topic: <topic>                          overall: █████░░░░░ 53%
     -----------------------------------------------------------------
-    subskill A            [########..]  4/5  * independent
-    subskill B            [######....]  3/5  <- current focus
-    subskill C            [##........]  1/5
+    subskill A            [████████░░]  4/5  * independent
+    subskill B            [██████░░░░]  3/5  <- current focus
+    subskill C            [██░░░░░░░░]  1/5
     -----------------------------------------------------------------
 
-Use solid/light block characters (U+2588 / U+2591) for the bars when rendering.
+The example gives 8/15. All fives give 100% and ten filled blocks.
 
 ## Teaching loop (repeat per subskill)
 

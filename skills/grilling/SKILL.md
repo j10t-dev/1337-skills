@@ -26,8 +26,8 @@ Word each question so "yes" accepts your recommended answer.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), follow `working-with-subagents` and dispatch a subagent with a fresh context window to find it before asking the round; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
+Look up available facts before asking. Inspect related sources inline or split independent enquiries under [using-skills](../using-skills/SKILL.md). Put decisions to the user and wait.
 
-When the interview shapes domain terminology or architectural trade-offs, also invoke `domain-modeling` to maintain `GLOSSARY.md` and ADRs inline as decisions crystallise.
+When terminology or architecture comes up, use [domain modelling](../domain-modeling/SKILL.md). Record agreed terms and approved decisions only within authorised paths. Otherwise offer the wording in chat. Keep unresolved choices open.
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+Finish when the user confirms the shared understanding. Record the decisions and remaining uncertainties. Implementation needs its own authority.

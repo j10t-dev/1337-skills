@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Investigate the motivation and intent behind code. The companion `how` skill answers what the code does and how it works. `why` answers what forces led to its shape.
 
-Investigators are standard-tier subagents and the synthesiser a strongest-tier subagent, selected under `working-with-subagents`. Investigators remain read-only.
+Investigate inline by default. Use [delegation bounds](../using-skills/SKILL.md) for independent read-only enquiries.
 
 ## Operating posture
 
@@ -22,7 +22,7 @@ If the target is vague ("why do we do it this way?" with no clear referent), mak
 
 ## Step 2. Establish the code anchor
 
-Before spawning investigators, build the seed context inline: file paths and line ranges, key symbols (functions, classes, constants), recent commits touching the target, PR numbers from merge commits (pattern `(#1234)` in the subject line), and linked ticket IDs. Pass this anchor to every investigator and to the synthesiser.
+Build the seed context inline: file paths and line ranges, key symbols (functions, classes, constants), recent commits touching the target, PR numbers from merge commits (pattern `(#1234)` in the subject line), and linked ticket IDs. Pass this anchor to every investigator and to the synthesiser.
 
 ```bash
 jj file annotate <file>                                    # last-touch commits
@@ -42,13 +42,13 @@ Use sources already in use by the project or explicitly supplied for this questi
 
 Use [references/source-playbook.md](references/source-playbook.md) to select the relevant search guidance. For defensive code, also use [references/sources/incident-postmortem.md](references/sources/incident-postmortem.md) to look for the triggering bug in the existing record.
 
-For a narrow question, investigate and answer inline when the available evidence suffices, applying the confidence framework and output contract below. For a broader question, split the selected sources into non-overlapping assignments and run read-only investigators in parallel. Give each `references/investigator-prompt.md`, the applicable playbook, the code anchor and the user's question.
+For a narrow question, investigate and answer inline when the available evidence suffices, applying the confidence framework and output contract below. If parallel investigation helps, split the selected sources into non-overlapping assignments and run read-only investigators in parallel. Give each `references/investigator-prompt.md`, the applicable playbook, the code anchor and the user's question.
 
 Record sources actually searched, including searches that returned nothing. Report unavailable evidence when a concrete reference or the question makes it relevant, such as a linked PR that cannot be read. Unused services are not missing coverage and require no skipped-source checklist.
 
 ## Step 4. Synthesise
 
-After parallel investigation, spawn one synthesiser. For an inline investigation, apply the same synthesis guidance yourself. The synthesiser receives:
+Synthesise inline unless a separate context adds value. The synthesiser receives:
 1. The investigator findings, including empty searches and relevant evidence that could not be retrieved
 2. The code anchor
 3. The user's original question
@@ -61,6 +61,6 @@ Present the synthesiser's output to the user. You may lightly edit for clarity o
 
 ## Output format
 
-The structure is the one in `references/synthesizer-prompt.md`: The Question, The Code in Question, What We Found, What We Can Reasonably Infer, Competing Hypotheses, What We Don't Know, Sources Consulted, Confidence Summary. Adapt as needed, but keep the confidence separation intact, and keep Sources Consulted as one line per source searched, including empty searches and relevant retrieval failures, with the reason.
+The structure is the one in `references/synthesizer-prompt.md`: The Question, The Code in Question, What We Found, What We Can Reasonably Infer, Competing Hypotheses, What We Don't Know, Sources Consulted, Confidence Summary. Omit empty sections, but keep the confidence separation intact, and keep Sources Consulted as one line per source searched, including empty searches and relevant retrieval failures, with the reason.
 
 After Sources Consulted, if the user's `why` question is a precursor to changing this code, convert the lineage findings into a Preserve / Change / Avoid / Risk constraint set for planning the change.

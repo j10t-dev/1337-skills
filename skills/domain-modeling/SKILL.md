@@ -5,7 +5,7 @@ description: Use when discussing codebase terminology, building or sharpening a 
 
 # Domain modelling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Challenge terminology with scenarios and code evidence. Record agreed terms or accepted ADRs only where writing is authorised. Otherwise give the proposed wording in chat. Agreement on language leaves open decisions and implementation on hold.
 
 ## File structure
 
@@ -37,7 +37,7 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 │       └── docs/adr/
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed. In-repo `docs/adr/` records durable architectural decisions; feature designs and implementation plans stay in `$DOCS_ROOT` (see `../shared/docs-root.md`).
+Within authorised paths, create the glossary at the first agreed term and the ADR directory at the first approved decision. Keep feature designs and plans in the [docs repository](../shared/docs-root.md).
 
 ## During the session
 
@@ -59,7 +59,7 @@ When the user states how something works, check whether the code agrees. If you 
 
 ### Update GLOSSARY.md inline
 
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+Record a resolved term using [the glossary format](GLOSSARY-FORMAT.md) as soon as you have writing authority.
 
 `GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 

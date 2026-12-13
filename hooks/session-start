@@ -24,7 +24,7 @@ escape_for_json() {
 }
 
 using_skills_escaped=$(escape_for_json "$using_skills_content")
-session_context="<EXTREMELY_IMPORTANT>\nYou have 1337-skills.\n\n**Below is the full content of your 'using-skills' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_skills_escaped}\n</EXTREMELY_IMPORTANT>"
+session_context="Use the following guidance to select relevant skills.\n\n${using_skills_escaped}"
 
 # Output context injection as JSON.
 # Uses printf instead of heredoc to work around a bash 5.3+ bug where

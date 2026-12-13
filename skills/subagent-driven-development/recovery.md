@@ -1,14 +1,16 @@
-# Recovery
+# Resume a formal plan
 
-Read `.agents/sdd/progress.md` and use jj state to resume the active plan without repeating completed tasks.
+Read `.agents/sdd/progress.md`, the plan and its scoped `.agents/sdd/decisions.tsv` rows. Follow [trail corrections](../show-me-your-work/references/trail-details.md#supersession) to the latest operative ruling in each chain. Retain the run ID from context or establish a new one under [trail rules](../show-me-your-work/SKILL.md).
 
-- Confirm the plan, run base and feature bookmark match the active work; ask if they do not.
-- If a completed task's commit exists but the progress file or bookmark lags, update them from jj.
-- Resume an unfinished task with its existing edits, any agreed repair and its recorded `fix round N of 5` count; do not start a second implementer over it or reset the count.
-- After reviewed fixes have been absorbed, use the stable change IDs to refresh completed commit IDs in the progress file.
-- Recorded operative `ruling` rows in the plan's scope stand (rows whose scope is the plan path, with supersession chains resolved to their latest row); apply them rather than re-deciding. Read the last row in that scope for the last checkpoint, and check any inherited "verified" claim against the real artefact before building on it.
-- Keep the run id from context; a controller with no run id is a new run (see `../show-me-your-work/SKILL.md`).
-- If all tasks are complete, resume `finishing-development`, including any unfinished final-review fixes and their recorded fix-round count.
-- Stop on unexplained edits, conflicts or history changes rather than guessing how to repair them.
+Verify plan path, method, review requirements, base IDs, recorded subjects, ancestry, bookmark and working copy against [formal execution](../shared/execution.md). Restore original instructions for a self-editing run. Verify inherited claims against actual artefacts and checks. Stop affected operations on unexplained edits, conflicts, ambiguous rewrites or identity mismatches. Ask before any repair outside existing authority.
 
-SDD resumes its implementation or task review; inline execution resumes implementation and verification only.
+| Verified state | Next action |
+|---|---|
+| Pending or unfinished task above the accepted tip | Preserve edits, fixes and the current round. Reconcile live workers first. Resume the recorded implementation, verification or review step. |
+| Open pre-commit row, no commit | Match its full change ID to the working copy, and subject to the plan. Recheck evidence and required verdicts before continuing acceptance. |
+| Task committed, bookmark behind | Require the exact recorded change ID and subject, checks, verdicts and single parent at the previous tip, with an empty undescribed child above the task. Advance only the authorised feature bookmark to that task. |
+| Bookmark aligned, records behind | Verify the same proof and ancestry. Fill missing IDs, checks and acceptance rows only. Never repeat a commit or duplicate a logged decision. |
+| Reviewed, authorised rewrite | Resolve each stable change ID uniquely. Verify the new range and coverage before refreshing commit IDs. |
+| All tasks complete under either method | Return to [finishing](../finishing-development/SKILL.md) at the first incomplete step, including any outstanding delivery work. |
+
+Preserve pending decisions and task and final fix counts. Continue an interrupted round before counting another. After a fifth unsuccessful round apply [the cap](review-handling.md#fix-rounds). A missing verdict keeps required review open.

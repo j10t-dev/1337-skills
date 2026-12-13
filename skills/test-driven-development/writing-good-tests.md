@@ -160,7 +160,7 @@ const failure = await Effect.runPromise(Effect.flip(quoteShipping(parcel)));
 expect(failure.toJSON()).toEqual({ _tag: "ParcelTooHeavy", weightKg: 80, limitKg: 70 });
 ```
 
-**Keep accepted and rejected inputs in separate tables.** One parameterised table lists the inputs the code accepts with their results; another lists the inputs it rejects with their errors.
+**Group by behaviour.** Keep successful and rejected cases for one operation together. In the expiry example an initially permissive implementation fails the before and equal rows. Future expiry is a passing control throughout.
 
 **Fakes as Layers.** Each service the code yields gets one in-memory fake: a function that returns the fake's Layer and the state a test inspects. A fake for one test file's subject lives in that file's fixtures file; a fake shared across test files lives in a `test-support/` module named for it (`test-support/in-memory-mailer.ts`). The test provides the Layer (`Effect.provide(mailer.layer)`) and asserts what happened through that state: the `shipParcel` test above compares the receipt whole, then `mailer.sent`; "nothing was sent" is `expect(mailer.sent).toEqual([])`. A `bun:test` `mock` wraps a fake's method only where its arguments, call count or order are the contract. Module mocking stays out.
 

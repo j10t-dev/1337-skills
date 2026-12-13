@@ -1,0 +1,13 @@
+# Interpreting TLC results
+
+Use this reference for warnings, bounds, collapsed states or missing rule results. Return to [chart rendering and handoff](../SKILL.md#show-the-chart) after interpreting the report.
+
+## Read the report
+
+- **Marks and legend.** A state breaking a rule gets class `breaks`; when only some underlying model states break it, the class is `mayBreak`. The legend names each mark's rules; if two rules share one mark, state in the hand-off which state breaks which rule. In a regions chart, a state gets marked when every region combination including it can break a rule, or when a breaking combination has no individually marked state (marking all states in that combination).
+- **States after a bug.** TLC explores past a rule-breaking state, so the chart includes states after a bug.
+- **Bounding state space.** Because TLC continues past bugs, an unbounded model can run indefinitely; keep constants small or add a `CONSTRAINT`.
+- **`VIEW` and `SYMMETRY`.** TLC collapses equivalent states into one; an arrow can lead to that collapsed state rather than the step's direct target, and the report notes this.
+- **`CONSTRAINT` and `ACTION_CONSTRAINT`.** TLC checks rules in states past a `CONSTRAINT` or `ACTION_CONSTRAINT` without exploring them or checking them for deadlock. When the shortest bug path ends in such a state, the chart draws it and the report gives the path, while omitting other states past the bound (deadlocks there do not show). TLC also checks rules after steps excluded by `ACTION_CONSTRAINT` (even when reached another way), drawing such a step when it ends a shortest bug path.
+- **Multi-rule runs and the 100,000-state bound.** The command runs TLC on the config as written with one worker, removing each broken rule and re-running until none break. After the first break, each run caps at 100,000 distinct states. If a run hits that bound or errors, unchecked rules appear under "Rules not checked" (unmarked in the chart, able to hold or break); remove broken rules from the config or shrink the model to check them. The bound adds a module that changes TLC's variable order, which can yield a different property counterexample than an unbounded run.
+- **`tlc.out` and warnings.** `tlc.out` holds TLC's output on the config as written; when the chart omits a broken rule's bug path, `tlc-RULE.out` holds that run's output. When TLC repeats its first warning, plain TLC prints it twice, while `tlc.out` shows it once because TLC omits the second copy from the output this command reads. That happens only when Java runs with `-XX:+UseParallelGC`; otherwise TLC's first warning is its advice to pass that flag, which it prints once.

@@ -1,14 +1,12 @@
 # Task Reviewer Prompt Template
 
-Use this template when dispatching a task reviewer subagent. The reviewer reads the task's diff once and returns two verdicts: spec compliance and code quality. If the harness exposes only a known inherited model, omit the model and reasoning-effort fields under SDD's inheritance exception.
+Use this template when dispatching a task reviewer subagent. The reviewer reads the task's diff once and returns two verdicts: spec compliance and code quality. Follow the router’s delegation rules. Inherit a suitable role or supply an explicit model and effort together.
 
 **Purpose:** Verify one task's implementation matches its requirements (nothing more, nothing less) and is well-built (clean, tested, maintainable)
 
 ```
 Subagent/delegation tool (general-purpose):
   description: "Review Task N (spec + quality)"
-  model: [MODEL — REQUIRED: select via working-with-subagents]
-  reasoning effort: [EFFORT — REQUIRED: set together with the model via working-with-subagents]
   prompt: |
     You are reviewing one task's implementation: first whether it matches its requirements, then whether it is well-built. This is a task-scoped gate, not a merge review — a broad whole-branch review happens separately after all tasks are complete.
 
@@ -48,7 +46,7 @@ Subagent/delegation tool (general-purpose):
 
     ## The Verdict Is Yours
 
-    You are the only reviewer this diff gets. Reach your verdict from your own reading. A reviewer you commission repeats your work at full cost and its verdict counts for nothing here. If the diff is too large for one pass, read it in several passes yourself and say so in your report.
+    Reach both verdicts independently. Report uncertainty and missing evidence. Do not delegate.
 
     ## Do Not Trust the Report
 
@@ -83,6 +81,7 @@ Subagent/delegation tool (general-purpose):
     **Tests:**
     - Do the new and changed tests verify real behaviour, not mocks?
     - Are the task's exact cases, edge boundaries and side effects covered with expectations derived independently of production code and its helpers?
+    - Is there initial failure evidence per changed behaviour, with passing controls retained and final outcomes verified? Reject setup errors as proof.
     - If implementation preceded tests, do the recovery tests trace to the original request and approved plan, rather than expectations altered to match the code? Verify detection evidence for missing or incorrect requested behaviour; do not accept retrospective test-first claims.
     - Are inputs for the same behaviour parameterised, with distinct behaviours kept in separate tests? Check that assertions establish the specified result and side effects rather than merely reproducing implementation decisions.
     - For prose/configuration under TDD's exception, does the report provide applicable inspection/validation and required project-check evidence?
@@ -131,8 +130,6 @@ Subagent/delegation tool (general-purpose):
 ```
 
 **Placeholders:**
-- `[MODEL]` — REQUIRED: reviewer model selected via `working-with-subagents`
-- `[EFFORT]` — REQUIRED: reasoning effort set together with the model via `working-with-subagents`
 - `[TASK_BRIEF]` — the requirements supplied to the implementer
 - `[GLOBAL_CONSTRAINTS]` — the binding requirements copied verbatim from the plan's Global Constraints section or the spec: exact values, formats, and stated relationships between components (not process rules — those are already in this template)
 - `[IMPLEMENTER_RESULT]` — the implementer's response, including check results
