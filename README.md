@@ -94,6 +94,12 @@ See the [trial catalogue](evaluating/README.md) for examples. Trials keep their 
 **Writing**
 - `unslop` (user-invoked: `/unslop`)
 
+**Version control**
+- `using-jj`
+
+**Interface design**
+- `designing-cli-output`
+
 **Language practice**
 - `typescript-best-practices`
 
