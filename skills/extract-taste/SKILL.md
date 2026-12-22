@@ -183,7 +183,7 @@ check it against the rules instead, one by one.
 
 ## 6. Open and report
 
-`open taste/<slug>/index.html` (`xdg-open` on Linux, `start` on Windows). Reply in under 12 lines:
+`open taste/<slug>/index.html` (`xdg-open` on Linux, `start` on Windows). Reply with only what the user needs to open and use the canvas:
 the path, the Feels line, the palette in a line, the fonts, the other pieces, font swaps, what was
 read by eye or could not be captured, and the prompt to use it: `use the taste in taste/<slug> to
 build …`.

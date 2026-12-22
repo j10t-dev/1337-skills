@@ -12,7 +12,7 @@ Investigate inline by default. Use [delegation bounds](../using-skills/SKILL.md)
 
 ## Operating posture
 
-Operate as a **careful, cautious, and precise investigator**. Be honest about what you know versus what you are inferring, and avoid recency bias: the most recent commit is rarely authoritative because the current shape is often the accretion of earlier decisions. Read `references/epistemics.md` for the full confidence framework and phrasing guide; the synthesiser must follow it.
+Separate what you know from what you are inferring, and avoid recency bias: the most recent commit is rarely authoritative because the current shape is often the accretion of earlier decisions. Read `references/epistemics.md` for the full confidence framework and phrasing guide; the synthesiser must follow it.
 
 ## Step 1. Understand the target and the question
 

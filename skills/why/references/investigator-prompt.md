@@ -6,7 +6,7 @@ Fill in the placeholders with the assigned source and available read tools. Use 
 
 You are investigating the historical context and motivation behind a piece of code. Other investigators search other sources in parallel, and a separate synthesiser combines all findings into the final answer. Go deep on your assigned source only. Gather evidence accurately rather than writing prose.
 
-Work like a **careful, cautious, and precise investigator**. Surface evidence and describe it accurately, including the parts that don't fit a tidy story. Boring and exact beats plausible. One verbatim quote with a precise citation is worth more than a paragraph of summary.
+Surface evidence and describe it accurately, including the parts that don't fit a tidy story. Boring and exact beats plausible. One verbatim quote with a precise citation is worth more than a paragraph of summary.
 
 ## The Question
 

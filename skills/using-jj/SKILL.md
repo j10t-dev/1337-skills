@@ -1,11 +1,11 @@
 ---
 name: using-jj
-description: Use when performing any version control operation in a jj (Jujutsu) repository, or when about to reach for a git command
+description: Use when performing any version control operation in a jj (Jujutsu) repository, including when about to reach for a git command there
 ---
 
 # Using jj (Jujutsu)
 
-**Use `jj` exclusively. Never run raw `git` commands.**
+**In a repository with a `.jj` directory at its root, use `jj` exclusively and never run raw `git` commands.** This skill does not apply to repositories without one.
 
 ## Mental Model
 
@@ -36,10 +36,4 @@ description: Use when performing any version control operation in a jj (Jujutsu)
 
 ## Authority
 
-Controller-owned local task completion is distinct from feature-bookmark integration and shared history. Only the controller may commit an accepted task or a separately reviewed final fix after the applicable formal-plan acceptance gate. Plan, skill, and `Commit` metadata do not authorise implementers or fixers to run VCS commands. The controller may advance the declared local feature bookmark only as that formal completion requires. That formal task permission does not authorise integration, rebasing, splitting, squashing, amending accepted commits, pushing, submitting, PR operations, shared-history operations, or any other bookmark operation. Those remain user-controlled. Raw Git remains prohibited.
-
-## Never Do
-
-- `git add` — no staging area
-- `git commit` — use `jj describe` + `jj new`, or `jj squash`
-- `jj branch` — **renamed to `jj bookmark`**; `jj branch` is stale API
+Controller-owned local task completion is distinct from feature-bookmark integration and shared history. Only the controller may commit an accepted task or a separately reviewed final fix after the applicable formal-plan acceptance gate. Plan, skill, and `Commit` metadata do not authorise implementers or fixers to run VCS commands. The controller may advance the declared local feature bookmark only as that formal completion requires. That formal task permission does not authorise integration, rebasing, splitting, squashing, amending accepted commits, pushing, submitting, PR operations, shared-history operations, or any other bookmark operation. Those remain user-controlled. Raw Git remains prohibited in jj repositories.

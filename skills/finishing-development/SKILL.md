@@ -1,6 +1,6 @@
 ---
 name: finishing-development
-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
+description: Use when implementation is complete, to verify it, obtain any required review and deliver a completion report without integrating
 ---
 
 # Finishing development work
@@ -18,11 +18,6 @@ For formal plans, follow [formal execution](../shared/execution.md#finish). Chec
 ### Step 1: Verify tests
 
 Use `verification-before-completion` to reuse existing results and fill gaps. If verification and review are complete, enter Step 3, retaining its outstanding-work gate.
-
-```bash
-# Run project's test suite
-npm test / cargo test / pytest / go test ./...
-```
 
 **If tests fail:**
 ```

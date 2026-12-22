@@ -39,7 +39,7 @@ Principles guide work within the approved requirements and scope. Surface confli
 
 ## Harness and authority
 
-If temporary files are useful, use `/tmp`.
+If temporary files are useful, use the scratch directory the harness provides, or `/tmp` if it provides none.
 
 References name this pack's skills. Use the loader's exact name and namespace, such as `1337-skills:brainstorming`; without a loader, read the discovered `SKILL.md`.
 
