@@ -1,6 +1,6 @@
 # Evaluating
 
-These skills are on trial. Each link opens the installed skill. Use the command shown with your installation's usual prefix. The model can also select `domain-modeling`, `prototype` and `show-me-your-work` automatically.
+These skills are on trial. Each link opens the installed skill. Use the command shown with your installation's usual prefix. The model can also select `blood`, `domain-modeling`, `prototype` and `show-me-your-work` automatically.
 
 | Try it when… | Skill | Source |
 |---|---|---|
@@ -16,6 +16,7 @@ These skills are on trial. Each link opens the installed skill. Use the command 
 | You want a rendered Mermaid diagram | [`/drawing-diagrams`](../skills/drawing-diagrams/SKILL.md) | Local |
 | You want to check a state machine and see the shortest path to a failure | [`/statechart`](../skills/statechart/SKILL.md) | [PStack statechart] |
 | You want a decision trail for a plan, unattended work or a handoff | [`/show-me-your-work`](../skills/show-me-your-work/SKILL.md) | [PStack] |
+| You want to write, test or debug Blood code | [`/blood`](../skills/blood/SKILL.md) | [Anomaly] |
 | A project needs its first end-to-end verification guide and feature map | [`/create-verification-skill`](../skills/create-verification-skill/SKILL.md) | [PStack] |
 
 ## Maintenance
@@ -24,6 +25,7 @@ This table defines which skill directories to exclude from routine maintenance. 
 
 Before promotion, check dependencies. For example, `statechart` uses the renderer in `drawing-diagrams`. Promote the renderer first or make the chart independent of it. Move the approved entry to [Core](../README.md#core), update the automatic selection list above and keep the source and revision in the upstream notes. Files, names and invocation settings stay in place.
 
+[Anomaly]: https://github.com/anomalyco/blood/tree/0d07ddcf89721ce27cff19f8a346029fc0f28937/skills/blood
 [PStack]: https://github.com/cursor/plugins/tree/fd268b808c786469e6dd8c8d9db864d0de4d669e/pstack/skills
 [PStack statechart]: https://github.com/cursor/plugins/tree/519d36aa98955bf680db01bcde5fdfba686dc901/pstack/skills/statechart
 [Jane Street]: https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor
