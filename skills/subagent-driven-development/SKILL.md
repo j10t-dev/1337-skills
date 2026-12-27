@@ -22,7 +22,7 @@ Every implementer, fixer, and task-reviewer dispatch includes:
 - relevant baseline commands, results and elapsed times;
 - the task-scoped context boundary from the prompt template.
 
-Supply this context directly or by reference when a file is useful. `bash <skill dir>/scripts/task-brief PLAN_FILE N` (run from any directory; paths are absolute) extracts common plan requirements and the selected task, ignoring headings inside code blocks. Check handoff completeness before dispatch. Further delegation requires controller permission.
+Supply this context directly or by reference when a file is useful. `bash <skill dir>/scripts/task-brief PLAN_FILE N` (run from any directory; paths are absolute) extracts common plan requirements and the selected task, ignoring headings inside code blocks. The last task's brief stops at the next plan-level heading. Read the sections after it before the first dispatch: supply any constraint, non-goal, contract or amendment that binds a task with that task's brief, and run any gate at the point it names. Closing checks wait for [finish](../shared/execution.md#finish). Check handoff completeness before dispatch. Further delegation requires controller permission.
 
 ## Start or resume
 

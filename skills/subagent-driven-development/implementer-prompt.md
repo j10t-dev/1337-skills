@@ -72,7 +72,7 @@ Subagent/delegation tool (general-purpose):
 
     ## Response
 
-    Return your status, what changed, test commands and results with elapsed times (including observed RED and GREEN results when TDD applies), and any concerns. Reference a file only when output is lengthy.
+    Return your status, what changed, test commands, exit statuses and results with elapsed times and any log paths (including observed RED and GREEN results when TDD applies), and any concerns. Reference a file only when output is lengthy.
 
     **Status:** DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT
 

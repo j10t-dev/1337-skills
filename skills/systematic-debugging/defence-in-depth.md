@@ -52,13 +52,17 @@ A separate external importer must construct these same validated types before ca
 Check live facts where the operation needs them. A parsed type cannot guarantee that filesystem state or permissions have not changed. Use appropriate atomic or handle-based operations when a separate pre-check would leave a race. The prefix check below illustrates a test guard, not a complete security boundary.
 
 ```typescript
+import { tmpdir } from 'node:os';
+import { normalize, resolve, sep } from 'node:path';
+
 async function gitInit(directory: string) {
   // In tests, refuse git init outside temp directories
   if (process.env.NODE_ENV === 'test') {
     const normalized = normalize(resolve(directory));
     const tmpDir = normalize(resolve(tmpdir()));
+    const tmpDirPrefix = tmpDir.endsWith(sep) ? tmpDir : tmpDir + sep;
 
-    if (!normalized.startsWith(tmpDir)) {
+    if (normalized !== tmpDir && !normalized.startsWith(tmpDirPrefix)) {
       throw new Error(
         `Refusing git init outside temp dir during tests: ${directory}`
       );

@@ -39,9 +39,9 @@ Assess scope before detailed questions. If the request spans independent subsyst
 - Ask only when the answer changes what gets built and neither the request nor the repository answers it. Otherwise state your call and reason as a proposal and continue.
 - Own process steps yourself: exploration depth, file placement within the repository layout, and presentation. Follow `../shared/docs-root.md` for document locations and the active VCS rules for VCS actions.
 - Ask one decision per question. Never bundle optional features into a clarification or treat one answer as approval for several additions.
-- On the full path, if the purpose is unstated, ask why first as one open question with no options.
+- On the full path, if the purpose is unstated but the request and repository make it plain, state it in one line as your reading for the user to correct. Otherwise ask why first, as one open question with no options.
 - Ask full-path questions in numbered rounds: put every question whose prerequisites are settled in the same round, each with your recommended answer, and hold dependent questions for the next round.
-- Give each nameable choice concretely with its trade-offs and your recommendation. Build each question on a previous answer or finding, state what the answer changes, and surface any constraint, conflict, or cheaper path found during exploration.
+- Give each nameable choice concretely with its trade-offs and your recommendation. Build each question on a previous answer or finding, state what the answer changes, and surface any constraint, conflict, or cheaper path found during exploration. Ask about a finding that defeats the request's purpose or changes what gets built; note any other limit in one line and keep the requested scope.
 - Look up facts yourself; open questions block only dependent work. Never reopen a decision the user has already made.
 
 ### Choices and visuals

@@ -2,10 +2,12 @@
 # Extract the shared plan preamble and one task into a self-contained brief.
 # The preamble carries global constraints, shared contracts and required context.
 # A task includes its deeper contiguous sub-tasks (7 keeps 7a and 7.1, not 70).
+# The last task ends at the next heading of equal or shallower depth. Sections from
+# there on are left for the controller to read, and stderr names the first one.
 #
 # Usage: task-brief PLAN_FILE TASK_ID [OUTFILE]
 # Default OUTFILE: a new /tmp/task-brief.* file
-# Prints the output path and nothing else.
+# Stdout is the output path and nothing else.
 # Exit: 2 usage or bad argument, 3 no such task, 4 an unclosed fence hid a task heading,
 #       5 the brief could not be written.
 set -euo pipefail
@@ -64,9 +66,13 @@ brief=$(awk -v n="$n" -v plan="$plan" '
     id = task_id($0)
     if (id != "") {
       seen_task = 1
+      closing_heading = ""               # a later task means that section sat between tasks
       if (nseen < 5) seen[++nseen] = id
       if (id == n) { intask = 1; found = 1; level = depth($0) }
       else intask = intask && is_sub_task_of_selected(id, $0)
+    } else if (intask && closing_heading == "" && $0 ~ /^#+[ \t]+[^ \t]/ && depth($0) <= level) {
+      closing_heading = $0
+      task_length = length(task)
     }
   }
   !seen_task { preamble = preamble $0 "\n" }
@@ -83,6 +89,10 @@ brief=$(awk -v n="$n" -v plan="$plan" '
     if (!found) {
       print "task " n " not found in " plan "; task headings seen: " (nseen ? joined : "none") > "/dev/stderr"
       exit 3
+    }
+    if (closing_heading != "") {
+      task = substr(task, 1, task_length)
+      printf "task %s ends before \"%s\"; the controller must read that section and the rest of %s\n", n, closing_heading, plan > "/dev/stderr"
     }
     printf "%s%s", preamble, task
   }

@@ -17,7 +17,7 @@ Write every executable task with these exact bold fields in order:
 
 ## Plan document header
 
-Keep global constraints, shared contracts, and required repository context before the first task heading so the SDD `task-brief` helper includes them in every handoff. List shared principles under `Skills to Use` and task-specific principles in their owning tasks, with absolute skill paths and the decisions they bear on.
+Keep global constraints, plan-wide non-goals, shared contracts, and required repository context before the first task heading so the SDD `task-brief` helper includes them in every handoff. Put only controller work after the last task, such as closing checks or release steps, and never start a heading there with `Task N`. The helper leaves those sections out of every brief. List shared principles under `Skills to Use` and task-specific principles in their owning tasks, with absolute skill paths and the decisions they bear on.
 
 Start every plan with this header:
 
@@ -50,6 +50,10 @@ Start every plan with this header:
 ## Global Constraints
 
 [The spec's project-wide requirements (version floors, dependency limits, naming and copy rules, platform requirements): one line each, with exact values copied verbatim from the spec. Every task's requirements implicitly include this section.]
+
+## Non-goals
+
+[Plan-wide exclusions copied from the design, or "None".]
 
 ## Shared contracts
 

@@ -32,13 +32,19 @@ Keep the plan's current state in `progress.md`. Record the baseline, checks and 
 
 ## Accept one task
 
-Mark the next task in progress. Before acceptance confirm the expected non-empty, undescribed, conflict-free `@` has the feature bookmark as sole parent. Inspect its diff against the brief, verify integrated checks and require [applicable verdicts](review.md). Record the evidence, including `Task N check: <command> -> <last non-blank output line>` and any `Task N note: <substitution>`.
+Mark the next task in progress. Before acceptance confirm the expected non-empty, undescribed, conflict-free `@` has the feature bookmark as sole parent. Inspect its diff against the brief, verify integrated checks and require [applicable verdicts](review.md). Record the evidence, including `Task N check: <command> -> exit <status>, <result>` with the log path when output was saved, and any `Task N note: <substitution>`.
 
 1. Before committing, record `Task N -> accepting change <full working-copy change ID>, subject <exact planned subject>` in `progress.md` alongside the checks and verdicts. Retain the fix count until acceptance completes.
 2. Run `jj commit -m "<exact planned subject>"`, then `jj bookmark set "<feature>" -r @-`. On interruption or error use recovery before any further transition.
 3. Read `jj log -r @- --no-graph -T 'change_id ++ " " ++ commit_id'`. Verify the change ID, aligned bookmark and empty child. Mark the task complete with both full IDs, retaining its subject and evidence.
 
 ## Finish
+
+Read the plan's sections after its last task. Before final review, run the checks they assign to this stage, compare each expected result and record `Closing check: <command> -> exit <status>, <result>`. Self-review records and handoff notes are not steps.
+
+- **A check fails:** treat the repair as a final-review fix. Record `Final review -> in progress (fix round N of 5)` first, keep the edits in `@` and rerun the check. These rounds count towards the final-review cap.
+- **A check needs the user:** ask before final review. If the user declines or defers it, ask whether they accept the unverified gap, then record their answer and name the gap in the delivery report.
+- **Release steps such as deploying or publishing:** keep them pending until the user authorises them and list them in the delivery report.
 
 Pass the run base, bookmark, progress and evidence to [finishing](../finishing-development/SKILL.md). Record `Final review -> in progress` before dispatch. Preserve the active `(fix round N of 5)` and record each round before starting it. Keep pending verdicts, fixes or user decisions open. Retain the next step and any live dispatch ID with the current checkpoint so recovery can reconcile the worker before retrying.
 
