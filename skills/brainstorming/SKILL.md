@@ -109,8 +109,8 @@ Before sharing the written design, self-review it for:
 - conformance to `design-document-template.md`, including its programme-design and change-control checks;
 - enough detail for a plan writer with no session history.
 
-Fix defects found by self-review. Use [review selection](../shared/review.md). Self-check first. If independent review is required, run `requesting-document-review` with `type=design`, the template and approval context. Proceed within user approval on approved or converged. On unresolved or unavailable, report the outstanding issues and pause dependent work.
+Fix defects found by self-review. Then run `requesting-document-review` with `type=design`, the template and approval context, unless the user waived it. [Review selection](../shared/review.md) sets the reviewer. Bring the user only the planning questions that need their decision. Proceed within user approval on approved or converged. On unresolved or unavailable, including when no subagent tool exists, report the outstanding issues or that the design was only self-checked, and ask before starting the plan.
 
-Present the written design with any calls settled without the user and any required review outcome so the user can check them while reading. Existing approval covers unchanged decisions; ask for approval of material revisions, apply corrections, and repeat affected checks.
+Present the written design with any calls settled without the user and the review outcome or waiver so the user can check them while reading. Existing approval covers unchanged decisions; ask for approval of material revisions and apply corrections. A correction that changes what gets built or planned goes back through self-review and `requesting-document-review` before planning, unless review is waived.
 
 Once approved, invoke `writing-plans`. This is the full path's terminal state.

@@ -7,7 +7,7 @@ description: Use for a requested work breakdown or an executable plan after desi
 
 ## Choose the deliverable
 
-For an outline only, give behaviour, order and dependencies. Check those against the request and stop before execution. Self-check against the agreed scope without bookmarks or task metadata. If the user requests independent review, use `requesting-document-review` with the outline and agreed scope. Report the outcome and stop.
+For an outline only, give behaviour, order and dependencies. Check those against the request and stop before execution. Self-check against the agreed scope without bookmarks or task metadata. If [review selection](../shared/review.md) calls for independent review, use `requesting-document-review` with the outline and agreed scope. Report the outcome and stop.
 
 For an executable plan follow the steps below. Read [plan format](references/plan-format.md) before authoring or checking it.
 

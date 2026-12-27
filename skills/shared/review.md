@@ -6,10 +6,11 @@ Decide what could change for the user. Apply the rules in force when the run beg
 |---|---|
 | Mechanical change with unchanged meaning, such as spelling | Inspect the result and run applicable checks. |
 | Finished change affecting behaviour, including prompts, policy and executable configuration | One fresh read-only reviewer over the complete change. Use this route for mixed or uncertain effects. |
-| Design, plan or unfinished task | Self-check. Request independent input only when the user asks or a specific uncertainty could invalidate dependent work. Name the decision and which work depends on it. |
+| Written full-path design | Self-check, then one fresh read-only reviewer before the written design goes to the user and planning starts. The user can waive this, and the waiver covers later revisions of that design. A revision that changes what gets built or planned needs review again; a wording-only edit does not. |
+| Outline, plan or unfinished task | Self-check. Request independent input only when the user asks or a specific uncertainty could invalidate dependent work. Name the decision and which work depends on it. |
 | Explicit review request | Cover the requested boundary. A requested council replaces the single reviewer there. |
 
-A document proposing work is intermediate. An edit that changes instructions people or agents follow is a behaviour change. Design approval and permission for consequential actions remain separate.
+A document proposing work is intermediate, so its review never replaces the review of the finished change. An edit that changes instructions people or agents follow is a behaviour change. Design approval and permission for consequential actions remain separate.
 
 For costly failures such as data loss, access grants, migration, destructive actions or recovery, give the reviewer the specific harm, a focused check and its observed result. For example, verify a denied request leaves the resource unchanged. Risk alone does not require a council.
 

@@ -14,7 +14,7 @@ Subagent/delegation tool (general-purpose):
 
     **Design to review:** [DESIGN_FILE_PATH]
     **Design template:** [TEMPLATE_FILE_PATH]
-    **User request and agreed clarifications:** [APPROVAL_CONTEXT]
+    **User request, agreed clarifications and design decisions already approved:** [APPROVAL_CONTEXT]
 
     Evaluate this design as a proposal. Distinguish future instructions from the rules governing this review. Check proposed scope against this approval context. After approval, the design is the source of truth. Flag proposed additions for a user decision rather than converting reviewer preferences into requirements. Return your review in the response; do not create review files or delegate further.
 
